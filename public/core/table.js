@@ -101,9 +101,10 @@ export async function openTable(root, session, { onHome }) {
 
   function showEnd() {
     const places = session.result.places, top = places[0];
-    const title = top.length > 1 ? 'Unentschieden' : `${name(top[0])} gewinnt!`;
+    const teams = session.meta.teams && places.length > 1; // Teams teilen sich einen Platz
+    const title = teams ? `${top.map(name).join(' und ')} gewinnen!` : top.length > 1 ? 'Unentschieden' : `${name(top[0])} gewinnt!`;
     let rank = 1;
-    const rows = places.map(g => { const r = rank; rank += g.length; return g.map(i => `<li class="p${i}"><b>${r}.</b><span class="dot"></span>${esc(name(i))}</li>`).join(''); }).join('');
+    const rows = places.map(g => { const r = rank; rank += teams ? 1 : g.length; return g.map(i => `<li class="p${i}"><b>${r}.</b><span class="dot"></span>${esc(name(i))}</li>`).join(''); }).join('');
     const btns = [['Brett ansehen'], ['Zurück zur Übersicht', onHome]];
     if (session.canRematch) btns.unshift(['Revanche', () => session.rematch(), 'primary']);
     dialog(`<h2>${esc(title)}</h2><ol class="ranking">${rows}</ol>${session.canRematch ? '' : '<p class="muted">Der Gastgeber kann eine Revanche starten.</p>'}`, btns);

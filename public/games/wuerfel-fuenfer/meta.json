@@ -1,0 +1,22 @@
+{
+  "id": "wuerfel-fuenfer",
+  "order": 9,
+  "name": "Würfel-Fünfer",
+  "symbol": "⚄",
+  "categories": ["wuerfel"],
+  "players": [2, 3, 4],
+  "pace": 1300,
+  "short": "Mit fünf Würfeln die besten Kombinationen sammeln",
+  "rules": [
+    "Wenn du dran bist, darfst du bis zu dreimal würfeln. Nach jedem Wurf kannst du Würfel antippen, um sie zu behalten.",
+    "Danach trägst du das Ergebnis in ein freies Feld ein. Passt nichts, musst du ein Feld mit 0 Punkten streichen.",
+    "Oben zählen nur die passenden Augen. Bei mindestens 63 Punkten im oberen Teil gibt es einen Bonus.",
+    "Klassisch: Dreierpasch, Viererpasch und Chance zählen alle Augen, Full House 25, kleine Strasse 30, grosse Strasse 40, fünf Gleiche 50 Punkte. Der Bonus beträgt 35.",
+    "Nordisch: Paare, drei und vier Gleiche zählen nur die passenden Augen, die kleine Strasse (1 bis 5) 15, die grosse (2 bis 6) 20, das Full House alle Augen. Der Bonus beträgt 50.",
+    "Sind alle Felder ausgefüllt, gewinnt die höchste Summe."
+  ],
+  "options": [
+    { "key": "variant", "label": "Wertung", "type": "choice", "default": "klassisch", "choices": [["klassisch", "Klassisch (13 Felder)"], ["nordisch", "Nordisch (15 Felder)"]] },
+    { "key": "extra", "label": "Weitere fünf Gleiche bringen 50 Zusatzpunkte", "type": "toggle", "default": false }
+  ]
+}

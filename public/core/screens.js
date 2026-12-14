@@ -18,6 +18,7 @@ export const optionsHTML = (meta, opts, off) => (meta.options || []).map(o => o.
   : choices('opt.' + o.key, o.label, o.choices, opts[o.key], off)).join('');
 const timerHTML = (value, off) => choices('timer', 'Zeit pro Zug', TIMERS.map(t => [t, t ? t + ' s' : 'ohne Limit']), value, off);
 const countHTML = (meta, n, off) => meta.players.length > 1 ? choices('n', 'Spielerzahl', meta.players.map(x => [x, String(x)]), n, off) : '';
+const noteHTML = meta => meta.note ? `<p class="muted">${esc(meta.note)}</p>` : '';
 const nameHTML = name => `<label class="field">Dein Spitzname<input class="input" data-set="name" maxlength="18" autocomplete="nickname" value="${esc(name)}"></label>`;
 
 export function homeHTML({ metas, filter, saves, name }) {
@@ -47,7 +48,7 @@ export function setupHTML({ meta, cfg, name, onlineReady, saved }) {
   };
   return `<div class="narrow"><header class="bar"><button class="btn" type="button" data-act="home">Zurück</button><h1>${esc(meta.name)}</h1><button class="btn" type="button" data-act="rules">Regeln</button></header>
   ${saved ? `<div class="panel"><p>Du hast eine angefangene Partie.</p><button class="btn" type="button" data-act="resume" data-id="${meta.id}">Fortsetzen</button></div>` : ''}
-  <section class="panel">${choices('mode', 'Spielmodus', MODES, cfg.mode)}${body[cfg.mode]()}</section>
+  <section class="panel">${choices('mode', 'Spielmodus', MODES, cfg.mode)}${body[cfg.mode]()}${noteHTML(meta)}</section>
   ${meta.options.length ? `<section class="panel"><h2>Hausregeln</h2>${optionsHTML(meta, cfg.opts)}</section>` : ''}
   <button class="btn primary big" type="button" data-act="start" ${cfg.mode === 'online' && !onlineReady ? 'disabled' : ''}>${cfg.mode === 'online' ? 'Raum erstellen' : 'Spiel starten'}</button></div>`;
 }
@@ -59,16 +60,17 @@ export function joinHTML(code, name) {
 export function lobbyHTML({ meta, room, me }) {
   const host = room.host === me, free = room.seats.some(s => !s), waiting = room.seats.some((s, i) => s && !s.bot && i !== room.host && (!s.ready || !s.online));
   const seat = (s, i) => {
+    const sit = meta.teams && (!s || s.bot) ? `<button class="btn" type="button" data-act="sit" data-seat="${i}">Hierhin setzen</button>` : '';
     const kick = host && s && i !== me ? `<button class="btn" type="button" data-act="kick" data-seat="${i}">Entfernen</button>` : '';
-    if (!s) return `<li class="seat p${i}"><span class="dot"></span><span class="name muted">Freier Platz</span>${host ? `<button class="btn" type="button" data-act="addBot" data-seat="${i}">Bot hinzufügen</button>` : ''}</li>`;
+    if (!s) return `<li class="seat p${i}"><span class="dot"></span><span class="name muted">Freier Platz</span>${host ? `<button class="btn" type="button" data-act="addBot" data-seat="${i}">Bot hinzufügen</button>` : ''}${sit}</li>`;
     const level = s.bot && (host ? `<select class="select" data-set="botLevel" data-seat="${i}" aria-label="Stärke von ${esc(s.name)}">${LEVELS.map(([v, l]) => `<option value="${v}" ${v === s.level ? 'selected' : ''}>${l}</option>`).join('')}</select>` : `<span class="tag">${LEVELS.find(l => l[0] === s.level)[1]}</span>`);
     const tag = s.bot ? level : !s.online ? '<span class="tag">getrennt</span>' : i === room.host ? '<span class="tag">Gastgeber</span>' : s.ready ? '<span class="tag ok">bereit</span>' : '<span class="tag">wartet</span>';
-    return `<li class="seat p${i}"><span class="dot"></span><span class="name">${esc(s.name)}${i === me ? ' (du)' : ''}</span>${tag}${kick}</li>`;
+    return `<li class="seat p${i}"><span class="dot"></span><span class="name">${esc(s.name)}${i === me ? ' (du)' : ''}</span>${tag}${sit}${kick}</li>`;
   };
   const hint = free ? 'Es sind noch Plätze frei.' : waiting ? 'Warte, bis alle bereit sind.' : 'Alle sind bereit.';
   return `<div class="narrow"><header class="bar"><h1>${esc(meta.name)}: Warteraum</h1><button class="btn" type="button" data-act="rules">Regeln</button><button class="btn" type="button" data-act="leave">Verlassen</button></header>
   <section class="panel"><h2>Raumcode</h2><p class="room-code">${esc(room.code)}</p><div class="row"><button class="btn" type="button" data-act="copy">Einladungslink kopieren</button><button class="btn" type="button" data-act="share" ${navigator.share ? '' : 'hidden'}>Teilen</button></div></section>
-  <section class="panel"><h2>Spieler</h2><ul class="seats">${room.seats.map(seat).join('')}</ul>
+  <section class="panel"><h2>Spieler</h2>${noteHTML(meta)}<ul class="seats">${room.seats.map(seat).join('')}</ul>
   ${host ? `<p class="muted">${hint}</p><button class="btn primary big" type="button" data-act="startOnline" ${free || waiting ? 'disabled' : ''}>Spiel starten</button>`
     : `<button class="btn big ${room.seats[me].ready ? '' : 'primary'}" type="button" data-act="ready">${room.seats[me].ready ? 'Doch nicht bereit' : 'Ich bin bereit'}</button><p class="muted">Der Gastgeber startet, sobald alle bereit sind.</p>`}</section>
   <section class="panel"><h2>Einstellungen</h2>${host ? '' : '<p class="muted">Diese legt der Gastgeber fest.</p>'}${countHTML(meta, room.n, !host)}${timerHTML(room.timer, !host)}${optionsHTML(meta, room.opts, !host)}</section></div>`;

@@ -80,7 +80,7 @@ async function start() {
     catch (e) { toast(e.message, true); }
     return;
   }
-  const seats = cfg.mode === 'bot' ? Array.from({ length: cfg.n }, (_, i) => i ? { name: BOT_NAMES[i], bot: cfg.level } : { name: A.name || 'Du', bot: false })
+  const seats = cfg.mode === 'bot' ? Array.from({ length: cfg.n }, (_, i) => i ? { name: BOT_NAMES[i], bot: cfg.level } : { name: A.name || 'Spieler', bot: false })
     : cfg.seats.slice(0, cfg.n).map(s => ({ ...s }));
   if (seats.every(s => s.bot)) return toast('Mindestens ein Mensch muss mitspielen.', true);
   const begin = () => { A.session = { id: meta.id, cfg: { players: seats, opts: cfg.opts } }; go('partie-' + meta.id); };
@@ -153,6 +153,7 @@ const ACTIONS = {
   ready: () => A.conn.send({ t: 'ready', ready: !A.room.seats[A.me].ready }),
   addBot: b => A.conn.send({ t: 'addBot', seat: +b.dataset.seat, level: 'normal' }),
   kick: b => A.conn.send({ t: 'kick', seat: +b.dataset.seat }),
+  sit: b => A.conn.send({ t: 'sit', seat: +b.dataset.seat }),
   startOnline: () => A.conn.send({ t: 'start' })
 };
 root.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b) ACTIONS[b.dataset.act](b); });

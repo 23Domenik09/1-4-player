@@ -6,7 +6,8 @@
      actions.<typ>     (s, p, a) prüft und verändert s; ungültig → fail('Grund')
      places(s)         Rangliste als Gruppen, z. B. [[1], [0]] oder [[0, 1]] bei Unentschieden
      actors(s)         wer handeln darf (Standard: nur s.cur)
-     mask(v, p)        verdeckte Infos für Spieler p entfernen (p = null: Zuschauer) */
+     mask(v, p)        verdeckte Infos für Spieler p entfernen (p = null: Zuschauer)
+   s.pause (ms) lässt Bots vor dem nächsten Zug länger warten, z. B. nach einem Stich. */
 
 export class RuleError extends Error {}
 export const fail = msg => { throw new RuleError(msg); };

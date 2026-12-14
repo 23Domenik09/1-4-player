@@ -74,15 +74,28 @@
   --die-bg: #ffffff;
   --die-pip: #22262c;
   --card-bg: #ffffff;
+  --card-w: 78px;
+  --card-edge: #9aa1ac;
   --card-back: #3b5b7a;
+  --card-back-2: #4d7095;
   --card-red: #b3362b;
   --card-black: #22262c;
+  --card-table: #d3ddd6;
+  --suit-rosen-color: #c8443a;
+  --suit-schellen-color: #d39a1e;
+  --suit-schilten-color: #34506e;
+  --suit-eicheln-color: #8a6234;
+  --suit-gold: #e3b94a;
+  --suit-line: #5a4312;
+  --suit-leaf: #3f7d4e;
 
   /* Bewegung */
   --speed-fast: .14s;
   --speed-move: .18s;
   --speed: .35s;
 }
+
+@media (max-width: 520px) { :root { --card-w: 62px; } }
 
 /* Spielerfarbe für Figuren, Namen und Markierungen */
 .p0 { --player: var(--player1-color); }

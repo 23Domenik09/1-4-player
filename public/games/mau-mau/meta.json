@@ -1,0 +1,29 @@
+{
+  "id": "mau-mau",
+  "order": 10,
+  "name": "Mau-Mau",
+  "symbol": "♣",
+  "categories": ["karten"],
+  "players": [2, 3, 4],
+  "hidden": true,
+  "pace": 1200,
+  "short": "Farbe oder Wert bedienen und alle Karten loswerden",
+  "rules": [
+    "Lege reihum eine Karte, die in Farbe oder Wert zur obersten Karte passt. Wer nicht legen kann oder will, zieht eine Karte und darf danach noch legen.",
+    "Sieben: Der nächste Spieler muss zwei Karten ziehen und setzt aus. Mit der Hausregel kann er stattdessen selbst eine Sieben legen, dann muss der Nächste zwei mehr ziehen.",
+    "Acht: Der nächste Spieler setzt aus.",
+    "Bube: Passt auf jede Karte ausser auf einen Buben. Wer ihn legt, wünscht sich eine Farbe.",
+    "Sage «Mau», bevor du deine zweitletzte Karte legst. Wer es vergisst, zieht zwei Strafkarten.",
+    "Wer zuerst keine Karten mehr hat, gewinnt die Runde. Dafür gibt es Punkte für alle Karten der anderen: Bube 20, Ass 11, Zehn 10, König 4, Dame 3, sonst die Zahl."
+  ],
+  "options": [
+    { "key": "target", "label": "Spielen bis", "type": "choice", "default": 0, "choices": [[0, "Eine Runde"], [100, "100 Punkte"], [200, "200 Punkte"]] },
+    { "key": "cards", "label": "Karten pro Spieler", "type": "choice", "default": 5, "choices": [[5, "5"], [6, "6"], [7, "7"]] },
+    { "key": "deck", "label": "Kartenspiel", "type": "choice", "default": 32, "choices": [[32, "32 Karten"], [52, "52 Karten"]] },
+    { "key": "stack", "label": "Sieben weitergeben", "type": "toggle", "default": true },
+    { "key": "mau", "label": "«Mau» sagen ist Pflicht", "type": "toggle", "default": true },
+    { "key": "again", "label": "Nach einem Ass nochmals spielen", "type": "toggle", "default": false },
+    { "key": "reverse", "label": "Neun ändert die Richtung (ab 3 Spielern)", "type": "toggle", "default": false },
+    { "key": "jacks", "label": "Bube auf Bube erlaubt", "type": "toggle", "default": false }
+  ]
+}

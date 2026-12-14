@@ -1,0 +1,16 @@
+.mau-others { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); width: 100%; }
+.mau-player { flex: 1 1 100px; max-width: 260px; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-1); padding: var(--space-2); border: 2px solid transparent; border-radius: var(--radius-m); background: var(--surface); text-align: center; overflow-wrap: anywhere; }
+.mau-player.active { border-color: var(--player); }
+.mau-fan { --card-w: 30px; display: flex; justify-content: center; width: 100%; min-height: 42px; }
+.mau-fan > * { flex: 0 1 14px; min-width: 0; }
+.mau-fan > :last-child { flex: 0 0 var(--card-w); }
+.mau-fan .card-corner { top: 0; left: 1px; width: auto; }
+.mau-fan .card-rank { font-size: var(--text-s); }
+.mau-fan .suit { display: none; }
+.mau-table { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-4); width: 100%; padding: var(--space-4); border-radius: var(--radius-m); background: var(--card-table); }
+.mau-pile { display: grid; justify-items: center; gap: var(--space-1); }
+.mau-pile .card.can { outline: var(--focus); outline-offset: 2px; }
+.mau-wish { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-m); background: var(--surface); font-weight: 600; }
+.mau-wishes { justify-content: center; }
+.mau-wishes b { width: 100%; text-align: center; }
+.btn.wish { display: inline-flex; align-items: center; gap: var(--space-2); }

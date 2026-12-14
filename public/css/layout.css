@@ -26,7 +26,7 @@ button, input, select { font: inherit; color: inherit; }
 .input, .select { min-height: 44px; width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
 .field { display: grid; gap: var(--space-1); font-weight: 600; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.panel { display: grid; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--shadow); }
+.panel { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--shadow); }
 .bar { display: flex; align-items: center; gap: var(--space-2); }
 .bar h1 { flex: 1; min-width: 0; }
 .choices { display: flex; flex-wrap: wrap; gap: var(--space-2); border: 0; margin: 0; padding: 0; }
@@ -113,6 +113,36 @@ button, input, select { font: inherit; color: inherit; }
 .die .off { visibility: hidden; }
 .die.rolling { animation: shake .15s linear infinite; }
 @keyframes shake { 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+
+/* ---------- Karten (core/cards.js) ---------- */
+.card { position: relative; flex: none; display: grid; place-items: center; width: var(--card-w); aspect-ratio: 5 / 7; padding: 0; border: 1px solid var(--card-edge); border-radius: var(--radius-s); background: var(--card-bg); box-shadow: var(--shadow); overflow: hidden; }
+.card.back { background: repeating-linear-gradient(45deg, var(--card-back) 0 6px, var(--card-back-2) 6px 12px); }
+.card-corner { position: absolute; top: 3px; left: 4px; display: grid; justify-items: center; width: 1.5rem; }
+.card-corner .suit { width: 1.05rem; }
+.card-rank { font: 700 var(--text-l)/1.1 var(--font-title); letter-spacing: -.06em; color: var(--suit); }
+.card > .suit { width: 46%; margin: 34% 0 0 18%; }
+.card-art { width: 100%; height: 100%; object-fit: cover; }
+.card.fresh { animation: card-in .25s ease-out; }
+@keyframes card-in { from { transform: scale(1.25); opacity: 0; } }
+.suit { display: block; width: 1.25rem; height: auto; }
+.suit .a { fill: var(--suit); }
+.suit .b { fill: var(--suit-2); }
+.suit-herz, .suit-karo { --suit: var(--card-red); }
+.suit-pik, .suit-kreuz { --suit: var(--card-black); }
+.suit-rosen { --suit: var(--suit-rosen-color); --suit-2: var(--suit-gold); }
+.suit-schellen { --suit: var(--suit-schellen-color); --suit-2: var(--suit-line); }
+.suit-schilten { --suit: var(--suit-schilten-color); --suit-2: var(--suit-gold); }
+.suit-eicheln { --suit: var(--suit-eicheln-color); --suit-2: var(--suit-leaf); }
+.hand { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); width: 100%; padding-top: var(--space-3); }
+.hand-row { display: flex; justify-content: center; }
+.hand-slot { flex: 0 1 calc(var(--card-w) + var(--space-1)); min-width: 0; }
+.hand-slot:last-child { flex: 0 0 var(--card-w); }
+button.card { cursor: pointer; transition: translate var(--speed-fast); }
+button.card:disabled { cursor: default; }
+.hand.active .card:disabled { filter: brightness(.82); }
+.hand.active .card:not(:disabled) { translate: 0 -6px; }
+.hand.active .card:not(:disabled):hover, .hand .card.sel { translate: 0 -14px; }
+.hand .card.sel { outline: var(--focus); }
 
 /* ---------- Meldungen ---------- */
 .dialog { width: min(520px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; padding: var(--space-5); border: 0; border-radius: var(--radius-m); background: var(--surface); color: var(--text); box-shadow: var(--shadow); }

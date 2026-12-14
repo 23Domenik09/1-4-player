@@ -98,7 +98,7 @@ export class Room {
   /* Nächsten Bot-Zug und Zeitlimit planen */
   schedule() {
     const d = this.d, now = this.io.now(), acts = this.game.rules.actors(d.state);
-    d.botAt = acts.some(i => d.seats[i].bot || d.seats[i].auto) ? now + (this.game.meta.pace || BOT_DELAY) : 0;
+    d.botAt = acts.some(i => d.seats[i].bot || d.seats[i].auto) ? now + (this.game.meta.pace || BOT_DELAY) + (d.state.pause || 0) : 0;
     d.deadline = d.timer && acts.some(i => !d.seats[i].bot && !d.seats[i].auto) ? now + d.timer * 1000 : 0;
   }
 
@@ -195,6 +195,13 @@ const OPS = {
     if (k === i || !s) return;
     r.d.seats[k] = null;
     if (s.conn) r.refuse(s.conn, 'Der Gastgeber hat dich aus dem Raum entfernt.');
+    r.broadcast();
+  },
+  /* Auf einen freien oder von einem Bot besetzten Platz wechseln (wichtig bei Teams) */
+  sit(r, i, m) {
+    inLobby(r); const k = seatArg(r, m), seats = r.d.seats, s = seats[k];
+    if (s && !s.bot) no('Dieser Platz ist besetzt.');
+    seats[k] = seats[i]; seats[i] = s; if (s) s.name = BOT_NAMES[i];
     r.broadcast();
   },
   setup(r, i, m) {

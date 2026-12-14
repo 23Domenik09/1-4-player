@@ -55,7 +55,7 @@ export class LocalSession {
       if (this.seat === null) this.cover = human; else this.coverT = setTimeout(show, LINGER); // letzten Zug noch kurz zeigen
     }
     const bot = acts.find(i => this.players[i].bot);
-    if (bot !== undefined) this.botT = setTimeout(() => this.botMove(bot), this.meta.pace || BOT_DELAY);
+    if (bot !== undefined) this.botT = setTimeout(() => this.botMove(bot), (this.meta.pace || BOT_DELAY) + (this.state.pause || 0));
     this.onchange();
   }
   uncover() { this.seat = this.cover; this.cover = null; this.onchange(); }

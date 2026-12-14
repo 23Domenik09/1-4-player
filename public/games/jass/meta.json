@@ -1,0 +1,30 @@
+{
+  "id": "jass",
+  "order": 11,
+  "name": "Jass (Schieber)",
+  "symbol": "♠",
+  "categories": ["karten"],
+  "players": [4],
+  "hidden": true,
+  "teams": true,
+  "pace": 1100,
+  "note": "Platz 1 und 3 spielen zusammen gegen Platz 2 und 4.",
+  "short": "Schweizer Klassiker, zwei gegen zwei",
+  "rules": [
+    "Zwei Teams zu zweit, 36 Karten, jeder bekommt neun. Die Partner sitzen sich gegenüber.",
+    "In der ersten Runde sagt an, wer die Schellen 7 (Ecken 7) hat, danach reihum. Man wählt Trumpf, Obenabe oder Undenufe oder schiebt die Wahl dem Partner zu. Ausspielen muss immer, wer zuerst an der Reihe war.",
+    "Die ausgespielte Farbe muss man angeben, darf aber immer mit Trumpf stechen. Wer die Farbe nicht hat, spielt eine beliebige Karte. Ist schon gestochen, darf man nur höher stechen, ausser man hat nur noch Trümpfe.",
+    "Den Trumpf-Under (Puur) muss man nicht zeigen, wenn Trumpf ausgespielt wird und er der einzige Trumpf ist.",
+    "Reihenfolge im Trumpf: Under (20 Punkte), Neun (Nell, 14), Ass 11, König 4, Ober 3, Zehn 10, dann 8, 7, 6 ohne Punkte. In den anderen Farben: Ass 11, König 4, Ober 3, Under 2, Zehn 10, Rest 0.",
+    "Obenabe sticht die höchste, Undenufe die tiefste Karte der ausgespielten Farbe. Dabei zählt die Acht 8 Punkte; bei Undenufe zählt die Sechs 11 und das Ass nichts.",
+    "Der letzte Stich gibt 5 Punkte extra, zusammen 157. Macht ein Team alle neun Stiche (Match), bekommt es 100 dazu.",
+    "Weisen läuft automatisch nach dem ersten Stich: drei Karten in Folge 20, vier 50, fünf 100, jede weitere 50 mehr; vier gleiche 100, vier Neuner 150, vier Under 200. Nur das Team mit dem höchsten Weis schreibt, dafür alle seine Weise. Jede Karte zählt nur für einen Weis. Stöck (Trumpf-König und -Ober) gibt 20.",
+    "Es gewinnt, wer zuerst die Zielpunktzahl erreicht. Das gilt sofort, auch mitten in einer Runde."
+  ],
+  "options": [
+    { "key": "target", "label": "Spielen bis", "type": "choice", "default": 1000, "choices": [[0, "Eine Runde"], [1000, "1000 Punkte"], [1500, "1500 Punkte"], [2500, "2500 Punkte"]] },
+    { "key": "deck", "label": "Karten", "type": "choice", "default": "schweiz", "choices": [["schweiz", "Schweizer Karten"], ["franz", "Französische Karten"]] },
+    { "key": "multi", "label": "Schwarz doppelt, Obenabe und Undenufe dreifach (Schellen und Schilten gelten als schwarz)", "type": "toggle", "default": false },
+    { "key": "weis", "label": "Weisen und Stöck", "type": "toggle", "default": true }
+  ]
+}

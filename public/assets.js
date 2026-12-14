@@ -6,6 +6,9 @@
      wuerfel.1 … 6         Würfelseiten
      figur.1 … 4           Spielfigur von Spieler 1 bis 4 (Ärgere-dich-nicht, Leiterspiel)
      stein.1 … 4           Spielstein von Spieler 1 bis 4 (Vier gewinnt, Dame, Mühle, Sternhalma, Reversi)
+     karte.<farbe>.<wert>  Spielkarten; Farben: herz, karo, pik, kreuz, rosen, schellen, schilten, eicheln;
+                           Werte: 2 … 10, b, d, k, a (Schweizer Karten: u = Under, o = Ober)
+     karte.rueckseite      Rückseite der Karten
      schach.weiss.<figur>  Schachfiguren: koenig, dame, turm, laeufer, springer, bauer (ebenso schach.schwarz.<figur>) */
 export const ASSETS = {
 };

@@ -35,4 +35,6 @@ Ohne Schritt 2 funktionieren Bots und lokales Spiel, der Online-Modus meldet „
 | `server/` | Cloudflare-Server, nutzt dieselben `rules.js` und `bot.js` |
 | `test/` | Tests für Regeln, Bots und Online-Raum |
 
-In `meta.json` verlängert `pace` (Millisekunden) die Pause der Bots bei Spielen mit langen Bewegungen. unter `public/games/` anlegen. `build.mjs` trägt es auf GitHub automatisch in `games/index.json` und `server/games.js` ein.
+In `meta.json` verlängert `pace` (Millisekunden) die Pause der Bots bei Spielen mit langen Bewegungen, `teams` kennzeichnet Spiele mit festen Partnern und `note` ist ein Hinweis beim Einrichten.
+
+Für ein neues Spiel einen Ordner mit diesen fünf Dateien unter `public/games/` anlegen. `build.mjs` trägt es auf GitHub automatisch in `games/index.json` und `server/games.js` ein.

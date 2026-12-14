@@ -5,6 +5,7 @@ import { Room, GRACE, EMPTY_TTL } from '../public/core/room.js';
 import * as ludo from '../public/games/aergere-dich-nicht/rules.js';
 import * as ships from '../public/games/schiffe-versenken/rules.js';
 import { boardTests } from './brettspiele.js';
+import { cardTests } from './karten.js';
 
 const ok = (x, m) => { if (!x) throw new Error(m || 'Erwartung nicht erfüllt'); };
 const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m || 'Wert'}: ${JSON.stringify(a)} statt ${JSON.stringify(b)}`);
@@ -12,7 +13,7 @@ const bad = (fn, m) => { try { fn(); } catch (e) { if (e instanceof RuleError) r
 const prng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 
 /* Bei diesen Spielen rechnet die schwere Stufe lange; ganze Partien laufen hier nur mit leicht und mittel */
-const SLOW = ['vier-gewinnt', 'dame', 'schach', 'muehle', 'reversi', 'kalaha'];
+const SLOW = ['vier-gewinnt', 'dame', 'schach', 'muehle', 'reversi', 'kalaha', 'jass'];
 
 export function tests(games) {
   const T = [], t = (name, fn) => T.push([name, fn]);
@@ -116,6 +117,7 @@ export function tests(games) {
   });
 
   boardTests({ t, ok, eq, bad, make, games });
+  cardTests({ t, ok, eq, bad, make, games });
 
   /* ---------- Alle Spiele ---------- */
   for (const [id, g] of Object.entries(games)) {
@@ -130,7 +132,7 @@ export function tests(games) {
           const p = g.rules.actors(s)[0], lv = LEVELS[(p + k) % (SLOW.includes(id) ? 2 : 3)][0], view = g.rules.view(s, p);
           ok(view.rs === undefined, 'Zufallsstand ist sichtbar');
           const l = g.rules.legal(view, p); eq(l, g.rules.legal(s, p), 'Züge aus der Spielersicht');
-          const a = g.bot.act(view, p, lv, { rand });
+          const a = g.bot.act(view, p, lv, { rand, online: true });
           if (l.length) ok(l.some(x => JSON.stringify(x) === JSON.stringify(a)), 'Bot-Zug nicht erlaubt: ' + JSON.stringify(a));
           s = g.rules.apply(s, p, a); ok(++steps < 20000, 'Partie endet nicht');
         }
@@ -167,6 +169,19 @@ export function tests(games) {
     for (let i = 0; i < 60 && r.d.status === 'play'; i++) { const s = r.d.state, p = s.cur; r.receive('ab'[p], { t: 'act', a: games.domino.bot.act(games.domino.rules.view(s, p), p, 'normal', { rand: () => .5 }) }); }
     ok(r.d.state.v > 20, 'Partie läuft nicht');
     for (const [c, q] of [['a', 1], ['b', 0]]) ok(out[c].filter(m => m.view && m.view.phase !== 'end').every(m => m.view.rs === undefined && [...m.view.hands[q], ...m.view.stock].every(x => x === null)), 'verdeckte Steine verschickt');
+  });
+  t('Raum: Karten der anderen und Stapel werden nie verschickt', () => {
+    for (const [id, opts] of [['mau-mau', { target: 100 }], ['jass', {}]]) {
+      const { r, out, join } = setup(id, { n: id === 'jass' ? 4 : 2, bots: id === 'jass' ? 2 : 0, opts }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+      for (let i = 0; i < 120 && r.d.status === 'play'; i++) { const s = r.d.state, p = s.cur, a = games[id].bot.act(games[id].rules.view(s, p), p, 'normal', { rand: () => .5 }); if (p < 2) r.receive('ab'[p], { t: 'act', a }); else r.apply(p, a); }
+      ok(r.d.state.v > 60, 'Partie läuft nicht');
+      for (const [c, q] of [['a', 0], ['b', 1]]) ok(out[c].filter(m => m.view && m.view.phase !== 'end').every(m => m.view.rs === undefined && m.view.hands.every((h, p) => p === q || h.every(x => x === null)) && (m.view.stock || []).every(x => x === null)), id + ': verdeckte Karten verschickt');
+    }
+  });
+  t('Raum: Platz wechseln', () => {
+    const { r, last, tail, join } = setup('jass', { n: 4, bots: 2 }); join('a'); join('b'); r.receive('b', { t: 'sit', seat: 0 }); eq(tail('b').t, 'room'); eq(last('b').me, 1, 'besetzter Platz');
+    r.receive('b', { t: 'sit', seat: 2 }); eq([last('b').me, last('a').me, last('a').room.seats.map(s => s.bot)], [2, 0, [false, true, false, true]]); eq(last('a').room.seats[1].name, 'Bot Beat'); eq(last('a').room.host, 0);
+    r.receive('a', { t: 'sit', seat: 3 }); eq([last('a').me, last('a').room.host], [3, 3]); r.receive('b', { t: 'sit', seat: 9 }); eq(last('b').me, 2);
   });
   t('Raum: Bots füllen Plätze, Gastgeber entfernt Spieler', () => {
     const { r, tail, last, join, wait } = setup('aergere-dich-nicht', { n: 4, bots: 1 }); join('a'); join('b'); r.receive('b', { t: 'kick', seat: 0 }); ok(r.d.seats[0]);
