@@ -1,0 +1,18 @@
+{
+  "id": "vier-gewinnt",
+  "order": 3,
+  "name": "Vier gewinnt",
+  "symbol": "●",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Vier Steine in eine Reihe bringen",
+  "rules": [
+    "Ihr lasst abwechselnd einen Stein in eine Spalte fallen. Er landet auf dem untersten freien Feld.",
+    "Wer zuerst vier eigene Steine waagrecht, senkrecht oder diagonal in einer Reihe hat, gewinnt.",
+    "Ist das Brett voll, ohne dass jemand vier in einer Reihe hat, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": "7x6", "choices": [["7x6", "7 × 6 (klassisch)"], ["8x7", "8 × 7"], ["9x7", "9 × 7"]] }
+  ]
+}

@@ -1,0 +1,181 @@
+/* Tests für Regeln, Bots und Online-Raum. Läuft in Node (test/run.mjs) und im Browser (test/index.html).
+   games = { id: { meta, rules, bot } } */
+import { RuleError, cleanOpts, LEVELS } from '../public/core/rules-kit.js';
+import { Room, GRACE, EMPTY_TTL } from '../public/core/room.js';
+import * as ludo from '../public/games/aergere-dich-nicht/rules.js';
+import * as ships from '../public/games/schiffe-versenken/rules.js';
+
+const ok = (x, m) => { if (!x) throw new Error(m || 'Erwartung nicht erfüllt'); };
+const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m || 'Wert'}: ${JSON.stringify(a)} statt ${JSON.stringify(b)}`);
+const bad = (fn, m) => { try { fn(); } catch (e) { if (e instanceof RuleError) return; throw e; } throw new Error(m || 'Ungültiger Zug wurde erlaubt'); };
+const prng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+export function tests(games) {
+  const T = [], t = (name, fn) => T.push([name, fn]);
+  const make = (id, n, opts, seed = 7) => games[id].rules.create(n, cleanOpts(games[id].meta, opts), seed);
+
+  /* ---------- Vier gewinnt ---------- */
+  const V = games['vier-gewinnt'].rules, drops = (s, cols) => cols.reduce((x, col) => V.apply(x, x.cur, { type: 'drop', col }), s);
+  t('Vier gewinnt: Stein fällt nach unten, Zug wechselt', () => { const s = drops(make('vier-gewinnt', 2), [3, 3]); eq([s.grid[38], s.grid[31], s.cur], [0, 1, 0]); });
+  t('Vier gewinnt: falscher Spieler, falsche und volle Spalte', () => {
+    const s = make('vier-gewinnt', 2);
+    bad(() => V.apply(s, 1, { type: 'drop', col: 0 })); bad(() => V.apply(s, 0, { type: 'drop', col: 7 })); bad(() => V.apply(s, 0, { type: 'drop', col: '1' })); bad(() => V.apply(s, 0, { type: 'toString' }));
+    bad(() => drops(s, [0, 0, 0, 0, 0, 0, 0]));
+  });
+  t('Vier gewinnt: waagrecht, senkrecht, diagonal', () => {
+    for (const l of [[0, 0, 1, 1, 2, 2, 3], [0, 1, 0, 1, 0, 1, 0], [0, 1, 1, 2, 2, 3, 2, 3, 3, 6, 3], [6, 5, 5, 4, 4, 3, 4, 3, 3, 0, 3]]) {
+      const s = drops(make('vier-gewinnt', 2), l); eq(V.result(s), { places: [[0], [1]] }, l.join()); eq(s.win.length, 4); bad(() => V.apply(s, 1, { type: 'drop', col: 5 }));
+    }
+  });
+  t('Vier gewinnt: volles Brett ist unentschieden', () => {
+    const s = make('vier-gewinnt', 2); // Muster ohne Viererreihe, ein Feld frei
+    s.grid = s.grid.map((_, c) => (Math.floor((c % 7) / 2) + Math.floor(c / 7)) % 2); s.grid[0] = null; s.cur = 0;
+    const e = V.apply(s, 0, { type: 'drop', col: 0 }); eq(V.result(e), { places: [[0, 1]] });
+  });
+  t('Vier gewinnt: Bot gewinnt und verteidigt', () => {
+    for (const lv of ['normal', 'hard']) {
+      let s = drops(make('vier-gewinnt', 2), [0, 6, 0, 6, 0, 5]); eq(games['vier-gewinnt'].bot.act(s, 0, lv).col, 0, 'gewinnt');
+      s = drops(make('vier-gewinnt', 2), [0, 6, 0, 5, 0]); eq(games['vier-gewinnt'].bot.act(s, 1, lv).col, 0, 'blockt');
+    }
+  });
+
+  /* ---------- Ärgere-dich-nicht ---------- */
+  const L = games['aergere-dich-nicht'].rules;
+  const set = (opts, n, o) => Object.assign(make('aergere-dich-nicht', n, opts), o);
+  const move = (s, i) => L.apply(s, s.cur, { type: 'move', i });
+  t('Ärgere: Laufbahn jedes Spielers endet vor seinem Ziel', () => {
+    for (const [variant, starts] of [['klassisch', [0, 10, 20, 30]], ['eile', [4, 21, 38, 55]]]) eq([0, 1, 2, 3].map(p => ludo.absPos(make('aergere-dich-nicht', 4, { variant }), p, 0)), starts);
+    eq(ludo.absPos(make('aergere-dich-nicht', 4, { variant: 'eile' }), 0, 63), 67); eq(ludo.absPos(make('aergere-dich-nicht', 2), 1, 0), 20);
+  });
+  t('Ärgere: heraus nur mit 6, danach nochmals', () => {
+    const s = set({}, 2, { die: 6 }); eq(ludo.movable(s, 0, 5), []); const a = move(s, 2);
+    eq([a.pieces[0], a.cur, a.die], [[-1, -1, 0, -1], 0, null]); bad(() => move(a, 2), 'ohne Würfeln'); bad(() => L.apply(s, 0, { type: 'roll' }), 'doppelt würfeln');
+  });
+  t('Ärgere: drei Versuche ohne bewegliche Figur', () => {
+    let n = 0;
+    for (let seed = 1; seed < 80; seed++) {
+      let s = make('aergere-dich-nicht', 2, {}, seed), k = 0;
+      while (s.cur === 0 && s.die === null) { s = L.apply(s, 0, { type: 'roll' }); k++; }
+      if (s.cur === 1) { eq(k, 3, 'Versuche'); n++; } else eq(s.die, 6);
+    }
+    ok(n > 10);
+  });
+  t('Ärgere: schlagen schickt ins Haus', () => {
+    const s = set({}, 2, { die: 3, pieces: [[17, -1, -1, -1], [0, 5, -1, -1]] }), a = move(s, 0); // Feld 20 = Start von Spieler 2
+    eq(a.pieces, [[20, -1, -1, -1], [-1, 5, -1, -1]]); eq(a.cur, 1);
+  });
+  t('Ärgere: eigene Figur blockiert, Startfeld räumen, Schlagzwang', () => {
+    eq(ludo.movable(set({}, 2, { pieces: [[5, 8, 20, 43], [-1, -1, -1, -1]] }), 0, 3), [1, 2]);
+    eq(ludo.movable(set({}, 2, { pieces: [[0, 8, -1, -1], [-1, -1, -1, -1]] }), 0, 4), [0]);
+    eq(ludo.movable(set({}, 2, { pieces: [[0, 8, -1, -1], [-1, -1, -1, -1]] }), 0, 6), [0]);
+    const p = [[17, 8, 30, 43], [0, -1, -1, -1]]; eq(ludo.movable(set({}, 2, { pieces: p }), 0, 3), [0, 1, 2]); eq(ludo.movable(set({ mustHit: true }, 2, { pieces: p }), 0, 3), [0]);
+  });
+  t('Ärgere: Ziel passend, überspringen nur als Hausregel', () => {
+    const p = [[39, 41, 43, 10], [-1, -1, -1, -1]]; eq(ludo.movable(set({}, 2, { pieces: p }), 0, 3), [3]); eq(ludo.movable(set({ goalJump: true }, 2, { pieces: p }), 0, 3), [0, 3]); eq(ludo.movable(set({}, 2, { pieces: p }), 0, 5), [3]);
+  });
+  t('Ärgere: Sieg und Rangliste', () => {
+    const s = set({}, 3, { die: 1, pieces: [[43, 42, 41, 39], [5, -1, -1, -1], [20, 3, -1, -1]] }); eq(L.result(move(s, 3)), { places: [[0], [2], [1]] });
+    const a = move(set({ playOut: true }, 3, { die: 1, pieces: s.pieces }), 3); eq([a.phase, a.done, a.cur], ['play', [0], 1]);
+  });
+  t('Eile mit Weile: 5 bringt heraus, 6 zählt 12, Bank ist sicher', () => {
+    const o = { variant: 'eile' }; eq(ludo.movable(set(o, 2), 0, 6), []); eq(ludo.movable(set(o, 2), 0, 5), [0, 1, 2, 3]);
+    const s = set(o, 2, { die: 6, pieces: [[0, -1, -1, -1], [-1, -1, -1, -1]] }); eq(move(s, 0).pieces[0][0], 12);
+    const bank = set(o, 2, { die: 4, pieces: [[30, -1, -1, -1], [0, -1, -1, -1]] }); eq(move(bank, 0).pieces, [[34, -1, -1, -1], [0, -1, -1, -1]]);
+  });
+  t('Eile mit Weile: Sperre, überholen, drei Sechser', () => {
+    const o = { variant: 'eile' }; eq(ludo.movable(set(o, 2, { pieces: [[30, -1, -1, -1], [0, 0, -1, -1]] }), 0, 4), []); eq(ludo.movable(set(o, 2, { pieces: [[33, -1, -1, -1], [0, 0, -1, -1]] }), 0, 2), []);
+    const p = [[35, -1, -1, -1], [2, -1, -1, -1]]; eq(move(set(o, 2, { die: 3, pieces: p }), 0).pieces[1][0], -1); eq(move(set({ ...o, passHit: false }, 2, { die: 3, pieces: p }), 0).pieces[1][0], 2);
+    let n = 0;
+    for (let seed = 1; seed < 60; seed++) { const a = L.apply(Object.assign(set(o, 2, { sixes: 2, pieces: [[20, 66, -1, 71], [-1, -1, -1, -1]] }), { rs: seed * 7919 }), 0, { type: 'roll' }); if (a.evs.at(-1).penalty) { n++; eq([a.pieces[0], a.cur], [[-1, 66, -1, 71], 1]); } }
+    ok(n > 0);
+  });
+
+  /* ---------- Schiffe versenken ---------- */
+  const S = games['schiffe-versenken'].rules, line = [5, 4, 3, 3, 2].map((len, k) => ({ c: k * 20, len, h: true }));
+  const battle = o => { let s = make('schiffe-versenken', 2, { fleet: 'klein', ...o }); s = S.apply(s, 1, { type: 'place', ships: line }); return S.apply(s, 0, { type: 'place', ships: line }); };
+  t('Schiffe: ungültige Flotten', () => {
+    const s = make('schiffe-versenken', 2, { fleet: 'klein' }), put = ships => S.apply(s, 0, { type: 'place', ships });
+    bad(() => put(line.slice(1)), 'zu wenige'); bad(() => put(line.map(x => ({ ...x, c: 0 }))), 'übereinander'); bad(() => put([{ ...line[0], c: 7 }, ...line.slice(1)]), 'über den Rand');
+    bad(() => put(line.map((x, k) => ({ ...x, c: k * 10 }))), 'berühren sich'); bad(() => put(line.map((x, k) => ({ ...x, len: 2, c: k * 20 }))), 'falsche Längen'); bad(() => put(null));
+    const u = make('schiffe-versenken', 2, { fleet: 'klein', touch: true }); ok(S.apply(u, 0, { type: 'place', ships: line.map((x, k) => ({ ...x, c: k * 10 })) }).ready[0]);
+  });
+  t('Schiffe: schiessen, nochmals nach Treffer, versenkt', () => {
+    let s = battle(); bad(() => S.apply(s, 1, { type: 'shoot', c: 0 })); bad(() => S.apply(s, 0, { type: 'shoot', c: 100 }));
+    s = S.apply(s, 0, { type: 'shoot', c: 80 }); eq([s.shots[0][80], s.cur], [2, 0]); bad(() => S.apply(s, 0, { type: 'shoot', c: 80 }));
+    s = S.apply(s, 0, { type: 'shoot', c: 81 }); eq([s.shots[0][80], s.shots[0][81]], [3, 3]); s = S.apply(s, 0, { type: 'shoot', c: 99 }); eq(s.cur, 1);
+    eq(S.apply(battle({ again: false }), 0, { type: 'shoot', c: 0 }).cur, 1);
+  });
+  t('Schiffe: Sieg', () => { let s = battle(); for (const x of line) for (const c of ships.cellsOf(x)) s = S.apply(s, 0, { type: 'shoot', c }); eq(S.result(s), { places: [[0], [1]] }); });
+  t('Schiffe: gegnerische Flotte bleibt verdeckt', () => {
+    let s = battle(); eq(S.view(s, 0).fleets, [line, []]); eq(S.view(s, null).fleets, [[], []]);
+    s = S.apply(S.apply(s, 0, { type: 'shoot', c: 80 }), 0, { type: 'shoot', c: 81 }); eq(S.view(s, 0).fleets[1], [line[4]]);
+  });
+
+  /* ---------- Alle Spiele ---------- */
+  for (const [id, g] of Object.entries(games)) {
+    t(`${g.meta.name}: Bots spielen ganze Partien (alle Spielerzahlen und Einstellungen)`, () => {
+      const variants = [{}];
+      for (const o of g.meta.options) for (const v of o.type === 'toggle' ? [true, false] : o.choices.map(c => c[0])) variants.push({ [o.key]: v });
+      if (id === 'aergere-dich-nicht') variants.push({ variant: 'eile', mustHit: true, playOut: true }, { variant: 'eile', passHit: false });
+      const rand = prng(42);
+      for (const n of g.meta.players) variants.forEach((opts, k) => {
+        let s = g.rules.create(n, cleanOpts(g.meta, opts), 1000 + k, k), steps = 0;
+        while (s.phase !== 'end') {
+          const p = g.rules.actors(s)[0], lv = LEVELS[(p + k) % (id === 'vier-gewinnt' ? 2 : 3)][0], view = g.rules.view(s, p);
+          ok(view.rs === undefined, 'Zufallsstand ist sichtbar');
+          const l = g.rules.legal(view, p); eq(l, g.rules.legal(s, p), 'Züge aus der Spielersicht');
+          const a = g.bot.act(view, p, lv, { rand });
+          if (l.length) ok(l.some(x => JSON.stringify(x) === JSON.stringify(a)), 'Bot-Zug nicht erlaubt: ' + JSON.stringify(a));
+          s = g.rules.apply(s, p, a); ok(++steps < 20000, 'Partie endet nicht');
+        }
+        eq(g.rules.result(s).places.flat().sort(), Array.from({ length: n }, (_, i) => i), 'Rangliste');
+      });
+    });
+  }
+
+  /* ---------- Online-Raum ---------- */
+  function setup(id, cfg) {
+    let now = 1e6; const out = {}, dead = {}, rand = prng(5), tok = x => 'token_' + x.repeat(16);
+    const io = { now: () => now, rand, seen: c => dead[c] || now, send: (c, m) => { (out[c] = out[c] || []).push(JSON.parse(JSON.stringify(m))); }, close: () => {} };
+    const r = new Room(games[id], io, Room.fresh('K7P2', games[id], cfg, now));
+    return { r, out, kill: c => { dead[c] = now; }, last: c => out[c].filter(m => m.t === 'room').at(-1), tail: c => out[c].at(-1), join: (c, x = c) => r.receive(c, { t: 'hello', token: tok(x), name: x }), wait: ms => { const end = now + ms; for (let w; (w = r.nextWake()) && w <= end;) { now = Math.max(now, w); if (!r.tick()) return false; } now = end; return true; } };
+  }
+  t('Raum: beitreten, bereit, starten', () => {
+    const { r, last, tail, join } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); join('c'); eq(tail('c').t, 'gone', 'voll');
+    r.receive('a', { t: 'start' }); eq(tail('a').room.status, 'lobby'); r.receive('b', { t: 'start' }); eq(r.d.status, 'lobby');
+    r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' }); eq([last('a').room.status, last('b').me], ['play', 1]);
+    ok(!JSON.stringify(last('b')).includes('token_'), 'Geheimnis verschickt');
+  });
+  t('Raum: Server weist ungültige Züge ab', () => {
+    const { r, out, last, join } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    r.receive('b', { t: 'act', a: { type: 'drop', col: 0 } }); eq(out.b.at(-2), { t: 'err', m: 'Du bist gerade nicht dran.' }); r.receive('x', { t: 'act', a: { type: 'drop', col: 0 } }); eq(last('a').view.last, null);
+    r.receive('a', { t: 'act', a: { type: 'drop', col: 0 } }); eq(last('b').view.grid[35], 0); r.receive('a', { t: '__proto__' }); r.receive('a', null);
+  });
+  t('Raum: verdeckte Flotte wird nie verschickt', () => {
+    const { r, out, join } = setup('schiffe-versenken', { n: 2, opts: { fleet: 'klein' } }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    r.receive('b', { t: 'act', a: { type: 'place', ships: line } }); r.receive('a', { t: 'act', a: { type: 'place', ships: line } });
+    ok(out.a.filter(m => m.view).every(m => !(m.view.fleets[1] || []).length && m.view.rs === undefined)); ok(out.b.filter(m => m.view).every(m => !(m.view.fleets[0] || []).length));
+  });
+  t('Raum: Bots füllen Plätze, Gastgeber entfernt Spieler', () => {
+    const { r, tail, last, join, wait } = setup('aergere-dich-nicht', { n: 4, bots: 1 }); join('a'); join('b'); r.receive('b', { t: 'kick', seat: 0 }); ok(r.d.seats[0]);
+    r.receive('a', { t: 'kick', seat: 1 }); eq(tail('b').t, 'gone'); r.receive('a', { t: 'addBot', seat: 1, level: 'hard' }); r.receive('a', { t: 'setup', n: 3 }); eq(last('a').room.seats.map(s => s.bot), [false, true, true]);
+    r.receive('a', { t: 'start' }); eq(r.d.status, 'play'); r.d.state.cur = 1; r.schedule(); const v = r.d.state.v; wait(5000); ok(r.d.state.v > v, 'Bot zieht');
+  });
+  t('Raum: Abbruch → Bot übernimmt → Rückkehr', () => {
+    const { r, last, join, wait } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    r.disconnect('a'); eq(last('b').room.seats[0].online, false); wait(GRACE.play - 1000); eq(r.d.state.last, null, 'zu früh übernommen'); wait(5000); ok(r.d.state.last !== null && r.d.seats[0].auto, 'Bot übernimmt'); eq(last('b').room.host, 1, 'Gastgeber wechselt');
+    join('a2', 'a'); eq([last('a2').me, last('a2').room.seats[0].auto], [0, false]);
+  });
+  t('Raum: stumme Verbindung wird erkannt', () => {
+    const { r, last, join, wait, kill } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    kill('a'); wait(60000); ok(r.d.seats[0].conn, 'zu früh getrennt'); wait(40000); eq(last('b').room.seats[0].online, false); wait(60000); ok(r.d.state.last !== null, 'Bot übernimmt nicht'); ok(r.d.seats[1].conn, 'falscher Spieler getrennt');
+    kill('b'); wait(120000); ok(r.d.emptyAt, 'leerer Raum nicht erkannt');
+  });
+  t('Raum: Zug-Timer, leerer Raum, Revanche', () => {
+    const { r, join, wait, last } = setup('vier-gewinnt', { n: 2, timer: 30 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    wait(29000); eq(r.d.state.last, null); wait(2000); ok(r.d.state.last !== null, 'Zeit abgelaufen'); for (let i = 0; i < 50 && r.d.status === 'play'; i++) wait(31000); eq(r.d.status, 'end');
+    r.receive('b', { t: 'rematch' }); eq(r.d.status, 'end'); r.receive('a', { t: 'rematch' }); eq([r.d.status, last('b').view.cur, last('b').room.round], ['play', 1, 2]);
+    r.disconnect('a'); r.disconnect('b'); const v = r.d.state.v; ok(wait(EMPTY_TTL - 1000)); eq(r.d.state.v, v, 'spielt ohne Menschen weiter'); eq(wait(2000), false, 'verfällt');
+  });
+  return T;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "brettspiele",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node test/run.mjs",
+    "test:online": "node test/online.mjs",
+    "deploy:server": "node build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

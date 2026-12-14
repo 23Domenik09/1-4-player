@@ -1,0 +1,11 @@
+/* Zentrale Grafik-Konfiguration. Ohne Eintrag zeichnet die Seite einfache Formen.
+   Bilder nach public/img/ legen und hier eintragen, z. B. 'spiel.vier-gewinnt': 'img/vier-gewinnt.webp'
+
+   Verfügbare Schlüssel:
+     spiel.<id>            Kachelbild auf der Startseite
+     wuerfel.1 … 6         Würfelseiten
+     figur.1 … 4           Spielfigur von Spieler 1 bis 4 (Ärgere-dich-nicht)
+     stein.1, stein.2      Spielstein von Spieler 1 und 2 (Vier gewinnt) */
+export const ASSETS = {
+};
+export const asset = key => ASSETS[key] || null;

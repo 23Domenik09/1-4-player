@@ -1,0 +1,14 @@
+.ludo { border-radius: var(--radius-m); background: var(--board-bg); }
+.ludo-field { fill: var(--board-field); stroke: var(--board-line); stroke-width: 4; }
+.ludo-field.bench { fill: var(--board-mark); }
+.ludo-field.own { stroke: var(--player); stroke-width: 9; }
+.ludo-field.own.bench { fill: var(--player); fill-opacity: .35; }
+.ludo-field.goal.own { fill: var(--player); fill-opacity: .2; }
+.ludo-piece { transform: translate(var(--x), var(--y)); transition: transform var(--speed-fast) ease-out; outline: none; }
+.ludo-piece .touch { fill: transparent; }
+.ludo-piece .body { fill: var(--player); stroke: var(--player-edge); stroke-width: 4; }
+.ludo-piece .head { fill: var(--surface); fill-opacity: .55; }
+.ludo-piece.can { cursor: pointer; }
+.ludo-piece.can .touch { fill: none; stroke: var(--highlight); stroke-width: 9; pointer-events: all; animation: ludo-pulse 1s ease-in-out infinite alternate; }
+.ludo-piece.can:focus-visible .touch { stroke-width: 16; }
+@keyframes ludo-pulse { to { stroke-opacity: .3; } }

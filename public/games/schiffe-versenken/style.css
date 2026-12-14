@@ -1,0 +1,20 @@
+.sea-boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); width: min(100%, 130vh); }
+.sea-boards.single { grid-template-columns: minmax(0, 1fr); max-width: 520px; }
+.sea-box { display: grid; gap: var(--space-2); justify-items: center; align-content: start; }
+.sea { display: grid; grid-template-columns: 1.5em repeat(10, minmax(0, 1fr)); gap: 2px; width: 100%; }
+.sea-label { display: grid; place-items: center; min-height: 1.4em; color: var(--text-muted); font-size: var(--text-s); }
+.sea-cell { position: relative; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 3px; background: var(--sea); }
+.sea-cell.ship { background: var(--ship); }
+.sea-cell.spot { cursor: pointer; box-shadow: inset 0 0 0 2px var(--board-mark); }
+.sea-cell.picked { background: var(--highlight); cursor: pointer; }
+.sea-cell.can { cursor: crosshair; }
+.sea-cell.can:hover { box-shadow: inset 0 0 0 3px var(--highlight); }
+.sea-cell.last { outline: 3px solid var(--win); outline-offset: -1px; z-index: 1; }
+/* Wasser = Punkt, Treffer = Kreuz, versenkt = Kreuz auf Schiff */
+.sea-cell.miss::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: var(--miss); }
+.sea-cell.hit::after, .sea-cell.sunk::after { content: ""; position: absolute; inset: 14%; background: linear-gradient(45deg, transparent 40%, var(--hit) 40% 60%, transparent 60%), linear-gradient(-45deg, transparent 40%, var(--hit) 40% 60%, transparent 60%); }
+.sea-cell.sunk { background: var(--ship); }
+@media (max-width: 700px) {
+  .sea-boards { grid-template-columns: minmax(0, 1fr); }
+  .sea-boards:not(.single) .sea-box:last-child { width: 62%; justify-self: center; }
+}

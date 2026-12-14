@@ -1,0 +1,12 @@
+.v4-back { fill: var(--board-field); }
+.v4-board { fill: var(--board-mark); }
+.v4-disc circle { fill: var(--player); stroke: var(--player-edge); stroke-width: 2; }
+.v4-disc .v4-ring { fill: none; stroke: var(--surface); stroke-width: 7; }
+.v4-disc.drop { animation: v4-drop .45s cubic-bezier(.5, 0, .9, .6); }
+@keyframes v4-drop { from { transform: translateY(var(--from)); } }
+.v4-hint { fill: var(--player); opacity: .35; }
+.v4-col { fill: transparent; }
+.v4-col.can { cursor: pointer; }
+.v4-col.can:hover { fill: var(--highlight); fill-opacity: .12; }
+.v4-last, .v4-win { fill: none; stroke: var(--win); stroke-width: 4; }
+.v4-win { stroke-width: 12; }

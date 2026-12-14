@@ -1,0 +1,17 @@
+# Online-Server bei Cloudflare
+name = "brettspiele-server"
+main = "server/worker.js"
+compatibility_date = "2026-06-01"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "RoomObject"
+
+# Gratis-Tarif: Durable Objects nur mit SQLite-Speicher
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RoomObject"]
+
+[vars]
+# Erlaubte Webseiten, durch Komma getrennt, z. B. "https://name.github.io". Leer = alle.
+ORIGINS = ""

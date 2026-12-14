@@ -1,0 +1,20 @@
+{
+  "id": "schiffe-versenken",
+  "order": 1,
+  "name": "Schiffe versenken",
+  "symbol": "⚓",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": true,
+  "short": "Die versteckte Flotte finden und versenken",
+  "rules": [
+    "Stellt zuerst eure Flotte auf. Schiffe liegen waagrecht oder senkrecht.",
+    "Danach schiesst ihr abwechselnd auf ein Feld des gegnerischen Meeres und erfahrt: Wasser, Treffer oder versenkt.",
+    "Wer zuerst die ganze gegnerische Flotte versenkt, gewinnt."
+  ],
+  "options": [
+    { "key": "fleet", "label": "Flotte", "type": "choice", "default": "gross", "choices": [["gross", "10 Schiffe (5, 4, 4, 3, 3, 3, 2, 2, 2, 2)"], ["klein", "5 Schiffe (5, 4, 3, 3, 2)"]] },
+    { "key": "touch", "label": "Schiffe dürfen sich berühren", "type": "toggle", "default": false },
+    { "key": "again", "label": "Nach einem Treffer nochmals schiessen", "type": "toggle", "default": true }
+  ]
+}

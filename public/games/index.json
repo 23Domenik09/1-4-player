@@ -1,0 +1,67 @@
+[
+{
+  "id": "schiffe-versenken",
+  "order": 1,
+  "name": "Schiffe versenken",
+  "symbol": "⚓",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": true,
+  "short": "Die versteckte Flotte finden und versenken",
+  "rules": [
+    "Stellt zuerst eure Flotte auf. Schiffe liegen waagrecht oder senkrecht.",
+    "Danach schiesst ihr abwechselnd auf ein Feld des gegnerischen Meeres und erfahrt: Wasser, Treffer oder versenkt.",
+    "Wer zuerst die ganze gegnerische Flotte versenkt, gewinnt."
+  ],
+  "options": [
+    { "key": "fleet", "label": "Flotte", "type": "choice", "default": "gross", "choices": [["gross", "10 Schiffe (5, 4, 4, 3, 3, 3, 2, 2, 2, 2)"], ["klein", "5 Schiffe (5, 4, 3, 3, 2)"]] },
+    { "key": "touch", "label": "Schiffe dürfen sich berühren", "type": "toggle", "default": false },
+    { "key": "again", "label": "Nach einem Treffer nochmals schiessen", "type": "toggle", "default": true }
+  ]
+},
+{
+  "id": "aergere-dich-nicht",
+  "order": 2,
+  "name": "Ärgere-dich-nicht",
+  "symbol": "♟",
+  "categories": ["brett", "wuerfel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "short": "Alle vier Figuren ins Ziel würfeln",
+  "rules": [
+    "Bringe deine vier Figuren einmal um das Brett und ins Ziel. Wer das zuerst schafft, gewinnt.",
+    "Klassisch: Mit einer 6 kommt eine Figur aus dem Haus aufs Startfeld. Nach einer 6 darfst du nochmals würfeln. Ist keine Figur beweglich, hast du drei Versuche.",
+    "Klassisch: Landest du auf einer gegnerischen Figur, muss sie zurück ins Haus. Das eigene Startfeld muss frei gemacht werden, solange noch Figuren im Haus sind.",
+    "Klassisch: Eigene Figuren blockieren das Feld. Ins Ziel kommt man nur mit passender Augenzahl.",
+    "Eile mit Weile: grösseres Brett mit 68 Feldern. Mit einer 5 kommt eine Figur heraus. Eine 6 zählt 12 Felder, und du würfelst nochmals.",
+    "Eile mit Weile: Auf den Bänken (markierte Felder) ist man sicher. Zwei gleiche Figuren auf einer Bank sperren sie für alle anderen. Wer herauskommt, schlägt gegnerische Figuren auf der eigenen Startbank.",
+    "Eile mit Weile: Bei drei Sechsern in Folge müssen alle eigenen Figuren, die noch nicht auf der Himmelsleiter sind, zurück ins Haus.",
+    "Wird nach dem ersten Platz nicht weitergespielt, zählt für die Rangliste der Fortschritt der Figuren."
+  ],
+  "options": [
+    { "key": "variant", "label": "Variante", "type": "choice", "default": "klassisch", "choices": [["klassisch", "Klassisch"], ["eile", "Eile mit Weile"]] },
+    { "key": "mustHit", "label": "Schlagzwang", "type": "toggle", "default": false },
+    { "key": "goalJump", "label": "Im Ziel überspringen erlaubt (klassisch)", "type": "toggle", "default": false },
+    { "key": "passHit", "label": "Überholen schlägt (Eile mit Weile)", "type": "toggle", "default": true },
+    { "key": "playOut", "label": "Bis zum letzten Platz weiterspielen", "type": "toggle", "default": false }
+  ]
+},
+{
+  "id": "vier-gewinnt",
+  "order": 3,
+  "name": "Vier gewinnt",
+  "symbol": "●",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Vier Steine in eine Reihe bringen",
+  "rules": [
+    "Ihr lasst abwechselnd einen Stein in eine Spalte fallen. Er landet auf dem untersten freien Feld.",
+    "Wer zuerst vier eigene Steine waagrecht, senkrecht oder diagonal in einer Reihe hat, gewinnt.",
+    "Ist das Brett voll, ohne dass jemand vier in einer Reihe hat, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": "7x6", "choices": [["7x6", "7 × 6 (klassisch)"], ["8x7", "8 × 7"], ["9x7", "9 × 7"]] }
+  ]
+}
+]
