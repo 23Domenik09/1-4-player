@@ -1,6 +1,6 @@
 # 1-4 Player
 
-Klassische Brett-, Karten- und Würfelspiele im Browser: gegen Bots, lokal am gleichen Gerät oder online mit Raumcode.
+20 klassische Brett-, Karten-, Würfel- und Rätselspiele im Browser: gegen Bots, lokal am gleichen Gerät oder online mit Raumcode.
 
 ## Auf dem eigenen PC testen (ohne Installation)
 
@@ -35,6 +35,15 @@ Ohne Schritt 2 funktionieren Bots und lokales Spiel, der Online-Modus meldet „
 | `server/` | Cloudflare-Server, nutzt dieselben `rules.js` und `bot.js` |
 | `test/` | Tests für Regeln, Bots und Online-Raum |
 
-In `meta.json` verlängert `pace` (Millisekunden) die Pause der Bots bei Spielen mit langen Bewegungen, `teams` kennzeichnet Spiele mit festen Partnern und `note` ist ein Hinweis beim Einrichten.
+In `meta.json` verlängert `pace` (Millisekunden) die Pause der Bots bei Spielen mit langen Bewegungen, `teams` kennzeichnet Spiele mit festen Partnern, `note` ist ein Hinweis beim Einrichten und `data` nennt eine JSON-Datei mit Inhalten, die beim Laden an `rules.js` übergeben wird.
+
+## Fragen und Wörter ergänzen
+
+- Quizfragen: `public/games/wissensquiz/fragen.json`. Pro Gebiet eine Liste, jede Frage mit `stufe` (1 leicht, 2 mittel, 3 schwer), `frage`, `richtig` und drei Antworten unter `falsch`. Die Reihenfolge wird im Spiel gemischt.
+- Wörter: `public/games/galgenmaennchen/woerter.json`. Pro Thema eine Liste mit Wörtern von 3 bis 16 Buchstaben, ohne Leerzeichen und Bindestriche.
+
+Die Tests prüfen, ob beide Dateien vollständig sind und nichts doppelt vorkommt.
+
+## Neues Spiel
 
 Für ein neues Spiel einen Ordner mit diesen fünf Dateien unter `public/games/` anlegen. `build.mjs` trägt es auf GitHub automatisch in `games/index.json` und `server/games.js` ein.

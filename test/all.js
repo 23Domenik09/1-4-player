@@ -6,6 +6,7 @@ import * as ludo from '../public/games/aergere-dich-nicht/rules.js';
 import * as ships from '../public/games/schiffe-versenken/rules.js';
 import { boardTests } from './brettspiele.js';
 import { cardTests } from './karten.js';
+import { puzzleTests } from './raetsel.js';
 
 const ok = (x, m) => { if (!x) throw new Error(m || 'Erwartung nicht erfüllt'); };
 const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m || 'Wert'}: ${JSON.stringify(a)} statt ${JSON.stringify(b)}`);
@@ -118,6 +119,7 @@ export function tests(games) {
 
   boardTests({ t, ok, eq, bad, make, games });
   cardTests({ t, ok, eq, bad, make, games });
+  puzzleTests({ t, ok, eq, bad, make, games });
 
   /* ---------- Alle Spiele ---------- */
   for (const [id, g] of Object.entries(games)) {
@@ -133,7 +135,8 @@ export function tests(games) {
           ok(view.rs === undefined, 'Zufallsstand ist sichtbar');
           const l = g.rules.legal(view, p); eq(l, g.rules.legal(s, p), 'Züge aus der Spielersicht');
           const a = g.bot.act(view, p, lv, { rand, online: true });
-          if (l.length) ok(l.some(x => JSON.stringify(x) === JSON.stringify(a)), 'Bot-Zug nicht erlaubt: ' + JSON.stringify(a));
+          /* «solve» (ganzes Wort raten) steht nicht in der Liste, apply prüft es */
+          if (l.length && a.type !== 'solve') ok(l.some(x => JSON.stringify(x) === JSON.stringify(a)), 'Bot-Zug nicht erlaubt: ' + JSON.stringify(a));
           s = g.rules.apply(s, p, a); ok(++steps < 20000, 'Partie endet nicht');
         }
         eq(g.rules.result(s).places.flat().sort(), Array.from({ length: n }, (_, i) => i), 'Rangliste');
@@ -176,6 +179,15 @@ export function tests(games) {
       for (let i = 0; i < 120 && r.d.status === 'play'; i++) { const s = r.d.state, p = s.cur, a = games[id].bot.act(games[id].rules.view(s, p), p, 'normal', { rand: () => .5 }); if (p < 2) r.receive('ab'[p], { t: 'act', a }); else r.apply(p, a); }
       ok(r.d.state.v > 60, 'Partie läuft nicht');
       for (const [c, q] of [['a', 0], ['b', 1]]) ok(out[c].filter(m => m.view && m.view.phase !== 'end').every(m => m.view.rs === undefined && m.view.hands.every((h, p) => p === q || h.every(x => x === null)) && (m.view.stock || []).every(x => x === null)), id + ': verdeckte Karten verschickt');
+    }
+  });
+  t('Raum: Codes, Wörter und Lösungen werden nie verschickt', () => {
+    const open = { farbcode: (m, q) => m.view.codes[1 - q] !== null, galgenmaennchen: (m, q) => m.view.word !== null && m.view.setter !== q, wissensquiz: m => m.view.list !== undefined || m.view.q.r !== undefined, 'paare-finden': m => m.view.cards.some((x, c) => x !== null && m.view.owner[c] === null && !m.view.up.includes(c)) };
+    for (const [id, opts] of [['farbcode', {}], ['galgenmaennchen', {}], ['galgenmaennchen', { source: 'spieler' }], ['wissensquiz', {}], ['wissensquiz', { mode: 'buzzer' }], ['paare-finden', {}]]) {
+      const { r, out, join } = setup(id, { n: 2, opts }), rand = prng(3); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+      for (let i = 0; i < 80 && r.d.status === 'play'; i++) { const s = r.d.state, p = games[id].rules.actors(s)[0]; r.receive('ab'[p], { t: 'act', a: games[id].bot.act(games[id].rules.view(s, p), p, 'normal', { rand }) }); }
+      ok(r.d.state.v > 8, id + ': Partie läuft nicht');
+      for (const [c, q] of [['a', 0], ['b', 1]]) { ok(!out[c].some(m => m.t === 'err'), id + ': Fehler'); ok(out[c].filter(m => m.view && m.view.phase !== 'end').every(m => m.view.rs === undefined && !open[id](m, q)), id + ': Geheimnis verschickt'); }
     }
   });
   t('Raum: Platz wechseln', () => {

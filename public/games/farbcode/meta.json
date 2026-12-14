@@ -1,0 +1,23 @@
+{
+  "id": "farbcode",
+  "order": 18,
+  "name": "Farbcode knacken",
+  "symbol": "⁘",
+  "categories": ["raetsel"],
+  "players": [2],
+  "hidden": true,
+  "short": "Den geheimen Farbcode des anderen mit wenigen Versuchen erraten",
+  "rules": [
+    "Beide legen zuerst einen geheimen Farbcode fest. Danach versucht ihr abwechselnd, den Code des anderen zu knacken.",
+    "Nach jedem Versuch gibt es Hinweise. Ein voller Punkt bedeutet: eine Farbe stimmt und steht am richtigen Platz. Ein leerer Ring bedeutet: eine Farbe stimmt, steht aber am falschen Platz.",
+    "Die Hinweise verraten nicht, welche Farbe gemeint ist.",
+    "Wer den Code mit weniger Versuchen knackt, gewinnt. Knackt ihn der Spieler, der angefangen hat, bekommt der andere noch einen letzten Versuch.",
+    "Schaffen es beide gleich schnell oder keiner, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "pos", "label": "Länge des Codes", "type": "choice", "default": 4, "choices": [[4, "4 Farben"], [5, "5 Farben"]] },
+    { "key": "colors", "label": "Verfügbare Farben", "type": "choice", "default": 6, "choices": [[6, "6"], [8, "8"]] },
+    { "key": "tries", "label": "Versuche", "type": "choice", "default": 10, "choices": [[8, "8"], [10, "10"], [12, "12"]] },
+    { "key": "repeat", "label": "Gleiche Farbe darf mehrmals vorkommen", "type": "toggle", "default": true }
+  ]
+}

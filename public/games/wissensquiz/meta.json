@@ -1,0 +1,24 @@
+{
+  "id": "wissensquiz",
+  "order": 20,
+  "name": "Wissensquiz",
+  "symbol": "?",
+  "categories": ["raetsel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "data": "fragen.json",
+  "pace": 300,
+  "short": "Fragen aus allen Gebieten, gleichzeitig, reihum oder mit Buzzer",
+  "rules": [
+    "Zu jeder Frage gibt es vier Antworten, genau eine ist richtig. Leichte Fragen geben einen Punkt, mittlere zwei und schwere drei.",
+    "Alle antworten: Jeder wählt für sich eine Antwort. Die Lösung erscheint, sobald alle geantwortet haben.",
+    "Buzzer: Wer zuerst drückt, darf antworten. Ist die Antwort falsch, kostet das einen Punkt und die anderen dürfen weiter buzzern. Am gleichen Gerät hat jeder seinen eigenen Buzzer.",
+    "Reihum: Jeder bekommt gleich viele eigene Fragen.",
+    "Mit «Weiss nicht» verzichtest du ohne Abzug auf die Frage. Am Schluss gewinnt, wer am meisten Punkte hat."
+  ],
+  "options": [
+    { "key": "mode", "label": "Spielart", "type": "choice", "default": "alle", "choices": [["alle", "Alle antworten"], ["buzzer", "Buzzer"], ["reihum", "Reihum"]] },
+    { "key": "count", "label": "Anzahl Fragen (reihum: pro Spieler)", "type": "choice", "default": 10, "choices": [[5, "5"], [10, "10"], [20, "20"]] },
+    { "key": "level", "label": "Schwierigkeit", "type": "choice", "default": "alle", "choices": [["alle", "Gemischt"], ["leicht", "Nur leichte"], ["schwer", "Mittel und schwer"]] }
+  ]
+}

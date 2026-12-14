@@ -102,9 +102,10 @@ export class Room {
     d.deadline = d.timer && acts.some(i => !d.seats[i].bot && !d.seats[i].auto) ? now + d.timer * 1000 : 0;
   }
 
-  botMove(i, level) {
+  /* late: Die Zeit eines Menschen ist abgelaufen */
+  botMove(i, level, late = false) {
     const { rules, bot } = this.game, view = rules.view(this.d.state, i);
-    try { this.apply(i, bot.act(view, i, level, { rand: this.io.rand, online: true })); }
+    try { this.apply(i, bot.act(view, i, level, { rand: this.io.rand, online: true, late })); }
     catch (e) {
       console.error('Bot-Zug ungültig', this.d.game, e);
       const l = rules.legal(view, i);
@@ -144,7 +145,7 @@ export class Room {
         if (i !== undefined) this.botMove(i, d.seats[i].bot ? d.seats[i].level : 'normal'); else d.botAt = 0;
         changed = true;
       } else if (d.deadline && now >= d.deadline) {
-        acts.filter(i => !d.seats[i].bot && !d.seats[i].auto).forEach(i => { if (d.status === 'play' && this.game.rules.actors(d.state).includes(i)) this.botMove(i, 'easy'); });
+        acts.filter(i => !d.seats[i].bot && !d.seats[i].auto).forEach(i => { if (d.status === 'play' && this.game.rules.actors(d.state).includes(i)) this.botMove(i, 'easy', true); });
         changed = true;
       }
     }

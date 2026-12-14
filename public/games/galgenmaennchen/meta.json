@@ -1,0 +1,25 @@
+{
+  "id": "galgenmaennchen",
+  "order": 16,
+  "name": "Galgenmännchen",
+  "symbol": "A_C",
+  "categories": ["raetsel"],
+  "players": [2, 3, 4],
+  "hidden": true,
+  "data": "woerter.json",
+  "short": "Ein verdecktes Wort Buchstabe für Buchstabe erraten",
+  "rules": [
+    "Ratet reihum einen Buchstaben. Kommt er im Wort vor, gibt es pro Treffer einen Punkt und du bist nochmals dran.",
+    "Kommt er nicht vor, wird das Männchen weitergezeichnet und der Nächste ist dran.",
+    "Statt eines Buchstabens kannst du das ganze Wort raten. Ein falsches Wort zählt wie ein falscher Buchstabe.",
+    "Wer das Wort fertig löst, bekommt drei Punkte extra. Beim Raten des ganzen Wortes zählen die noch offenen Buchstaben ebenfalls.",
+    "Ist das Männchen fertig, bevor das Wort gelöst ist, ist die Runde verloren. Hat sich ein Spieler das Wort ausgedacht, bekommt er dafür fünf Punkte.",
+    "Ä, Ö und Ü sind eigene Buchstaben, statt ß steht SS. Am Schluss gewinnt, wer am meisten Punkte hat."
+  ],
+  "options": [
+    { "key": "source", "label": "Woher kommt das Wort?", "type": "choice", "default": "liste", "choices": [["liste", "Aus der Wortliste"], ["spieler", "Reihum ausgedacht"]] },
+    { "key": "rounds", "label": "Runden (ein Wort pro Spieler und Runde)", "type": "choice", "default": 2, "choices": [[1, "1"], [2, "2"], [3, "3"]] },
+    { "key": "lives", "label": "Erlaubte Fehler", "type": "choice", "default": 10, "choices": [[10, "10"], [8, "8"], [6, "6"]] },
+    { "key": "hint", "label": "Thema des Wortes anzeigen", "type": "toggle", "default": true }
+  ]
+}

@@ -1,8 +1,9 @@
 /* Spieltisch: gemeinsamer Rahmen für alle Spiele (Spielerleiste, Hinweis, Ton, Sichtschutz, Siegerbildschirm).
 
    Ein Spiel liefert view.js mit:
-     mount(root, ctx) → { update(neueEreignisse) }   Brett aufbauen und nachführen
-     prompt(ctx)                                     Hinweistext, wenn man selbst dran ist (optional)
+     mount(root, ctx) → { update(neueEreignisse) }   Brett aufbauen und nachführen; optional note(): Hinweis, solange
+                                                     noch eine Lösung gezeigt wird (danach ctx.refresh() aufrufen)
+     prompt(ctx)                                     Hinweistext, wenn man selbst dran ist (optional); { all: Text } = gilt für alle
      describe(ev, name, ctx)                         Verlaufstext zu einem Ereignis (optional)
      sound(ev)                                       Name eines Tons aus sound.js (optional) */
 import { $, html, esc, toast, dialog, closeDialog } from './util.js';
@@ -41,9 +42,13 @@ export async function openTable(root, session, { onHome }) {
     get view() { return session.view; }, get seat() { return session.seat; }, get canAct() { return session.canAct; }, get players() { return session.players; },
     /* Platz, dessen Seite unten liegen soll (am gemeinsamen Gerät bleibt das Brett stehen) */
     get home() { const h = session.players.flatMap((p, i) => p.bot ? [] : [i]); return session.online ? session.seat : h.length === 1 ? h[0] : 0; },
+    /* Mehrere Menschen schauen auf denselben Bildschirm */
+    get shared() { return !session.online && session.players.filter(p => !p.bot).length > 1; },
+    get online() { return session.online; },
+    refresh: () => prompt(),
     name, legal: () => session.legal(),
-    act(a) {
-      const err = session.act(a);
+    act(a, p) {
+      const err = session.act(a, p);
       if (err) { toast(err, true); Snd.bad(); return false; }
       if (session.online) render(); // Eingabe bis zur Antwort des Servers sperren
       return true;
@@ -78,21 +83,23 @@ export async function openTable(root, session, { onHome }) {
 
     const last = fresh.map(e => mod.describe && mod.describe(e, name, ctx)).filter(Boolean).at(-1);
     if (last) el.log.textContent = last;
-    prompt();
     view.update(fresh);
+    prompt();
     fresh.forEach(e => { const s = mod.sound && mod.sound(e); if (s) Snd[s](); });
 
     const mine = session.canAct;
     if (mine && !wasMine && !fresh.length && session.online) Snd.turn();
     wasMine = mine;
-    if (session.result && endT === null) endT = setTimeout(showEnd, fresh.length ? 1500 : 300);
+    if (session.result && endT === null) endT = setTimeout(showEnd, fresh.length ? Math.max(1500, v.pause || 0) : 300);
   }
 
   function prompt() {
     const acts = session.actors;
     let t;
+    const note = view.note && view.note();
     if (session.result) t = 'Partie beendet';
-    else if (session.canAct) t = (session.players.filter(p => !p.bot).length > 1 && !session.online ? name(session.seat) + ': ' : '') + ((mod.prompt && mod.prompt(ctx)) || 'Du bist dran.');
+    else if (note) t = note;
+    else if (session.canAct) { const x = (mod.prompt && mod.prompt(ctx)) || 'Du bist dran.'; t = x.all || (ctx.shared ? name(session.seat) + ': ' : '') + x; }
     else if (session.pending) t = '…';
     else t = acts.map(name).join(' und ') + (acts.length > 1 ? ' sind dran.' : ' ist dran.');
     if (session.deadline && !session.result) t += ` (${Math.max(0, Math.ceil((session.deadline - Date.now()) / 1000))} s)`;

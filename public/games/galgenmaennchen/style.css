@@ -1,0 +1,29 @@
+.hang-top { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: var(--space-4); width: min(100%, 860px); padding: var(--space-4); border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--shadow); }
+.hang-art { width: 100%; height: auto; }
+.hang-art path, .hang-art circle { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: opacity var(--speed); }
+.hang-wood { stroke: var(--ladder); stroke-width: 8; }
+.hang-man { stroke: var(--text); stroke-width: 5; }
+.hang-man:last-child { stroke-width: 2.5; }
+.hang-art .off { opacity: 0; }
+.hang-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; text-align: center; }
+.hang-topic { min-height: 1.4em; color: var(--text-muted); font-weight: 600; overflow-wrap: anywhere; }
+.hang-word { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) var(--space-1); }
+.hang-letter { display: grid; place-items: center; width: 34px; height: 44px; border-bottom: 4px solid var(--text); font: 700 var(--text-xl)/1 var(--font-title); }
+.hang-letter.missed { color: var(--bad); border-color: var(--bad); }
+.hang-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); width: min(100%, 620px); }
+.hang-key { width: 48px; padding: 0; }
+.hang-key.hit:disabled { background: var(--ok); border-color: var(--ok); color: var(--accent-text); opacity: 1; }
+.hang-key.miss:disabled { background: var(--surface-2); text-decoration: line-through; }
+.hang-form { display: flex; gap: var(--space-2); width: min(100%, 460px); }
+.hang-form .input { text-transform: uppercase; }
+.hang-form .input::placeholder { text-transform: none; }
+@media (max-width: 520px) {
+  .hang-top { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-2); padding: var(--space-3); }
+  .hang-art { width: 150px; }
+  .hang-side { gap: var(--space-2); width: 100%; }
+  .hang-letter { flex: 0 1 34px; min-width: 0; height: 36px; font-size: var(--text-l); }
+  .hang-word { flex-wrap: nowrap; }
+  .hang-word.long { gap: 3px; }
+  .hang-word.long .hang-letter { font-size: var(--text-m); }
+  .hang-key { width: calc((100% - 6 * var(--space-1)) / 7); }
+}

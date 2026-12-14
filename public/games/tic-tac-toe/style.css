@@ -1,0 +1,17 @@
+.ttt-board { fill: var(--surface); }
+.ttt-grid { fill: none; stroke: var(--board-line); stroke-width: 5; stroke-linecap: round; }
+.ttt-sign { fill: none; stroke: var(--player); stroke-width: 13; stroke-linecap: round; animation: piece-new .2s ease-out; transform-box: fill-box; transform-origin: center; }
+.ttt-cell { outline: none; }
+.ttt-cell .area { fill: transparent; }
+.ttt-cell.can { cursor: pointer; }
+.ttt-cell.can:hover .area, .ttt-cell.can:focus-visible .area { fill: var(--highlight); fill-opacity: .2; }
+.ttt-cell.last .area { fill: var(--highlight); fill-opacity: .16; }
+.ttt-strike { stroke: var(--win); stroke-width: 8; stroke-linecap: round; }
+.ultimate .ttt-strike { stroke-width: 26; }
+.ttt-small .ttt-board { stroke: transparent; stroke-width: 8; }
+.ttt-small.open .ttt-board { stroke: var(--player); }
+.ttt-small.won .ttt-board { fill: var(--player); fill-opacity: .18; }
+.ttt-small.draw .ttt-board { fill: var(--board-mark); }
+.ttt-small.won .ttt-cell, .ttt-small.draw .ttt-cell, .ttt-small.won .ttt-grid { opacity: .3; }
+.ttt-over { pointer-events: none; }
+.ttt-over .ttt-sign { animation: none; }

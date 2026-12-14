@@ -1,0 +1,17 @@
+.paare { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 92vh); }
+.paare.n16 { --cols: 4; width: min(100%, 62vh); }
+.paare.n36 { width: min(100%, 66vh); }
+.paare.n48 { --cols: 8; }
+.paare-card { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-m); background: none; transform-style: preserve-3d; transition: transform var(--speed); container-type: inline-size; }
+.paare-card.open { transform: rotateY(180deg); }
+.paare-card.can { cursor: pointer; }
+.paare-card.can:hover .paare-back { filter: brightness(1.15); }
+.paare-face, .paare-back { position: absolute; inset: 0; display: grid; place-items: center; border: 2px solid var(--card-edge); border-radius: inherit; backface-visibility: hidden; overflow: hidden; }
+.paare-back { background: repeating-linear-gradient(45deg, var(--card-back) 0 8px, var(--card-back-2) 8px 16px); }
+.paare-face { transform: rotateY(180deg); background: var(--card-bg); font-size: 60cqw; line-height: 1; }
+.paare-card.found .paare-face { border-color: var(--player); border-width: 4px; }
+.paare-face img, .paare-back img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 520px) {
+  .paare { --cols: 4; }
+  .paare.n36, .paare.n48 { --cols: 6; gap: var(--space-1); }
+}

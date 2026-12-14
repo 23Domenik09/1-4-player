@@ -7,7 +7,7 @@
 /* Dieselben Tests wie test/run.mjs, ohne Node.js im Browser */
 import { tests } from './all.js';
 const metas = await (await fetch('../public/games/index.json')).json(), games = {}, out = document.getElementById('out');
-for (const meta of metas) { const g = id => import(`../public/games/${meta.id}/${id}.js`); games[meta.id] = { meta, rules: (await g('rules')).default, bot: (await g('bot')).default }; }
+for (const meta of metas) { const g = id => import(`../public/games/${meta.id}/${id}.js`); games[meta.id] = { meta, rules: (await g('rules')).default, bot: (await g('bot')).default }; if (meta.data) games[meta.id].rules.load(await (await fetch(`../public/games/${meta.id}/${meta.data}`)).json()); }
 let failed = 0; const lines = [];
 for (const [name, fn] of tests(games)) { const t = performance.now(); try { fn(); lines.push(`✓ ${name} (${Math.round(performance.now() - t)} ms)`); } catch (e) { failed++; lines.push(`✗ ${name}\n   ${e.stack}`); } }
 out.textContent = lines.join('\n') + '\n\n' + (failed ? failed + ' Fehler' : 'ALLES OK');

@@ -7,7 +7,9 @@
      places(s)         Rangliste als Gruppen, z. B. [[1], [0]] oder [[0, 1]] bei Unentschieden
      actors(s)         wer handeln darf (Standard: nur s.cur)
      mask(v, p)        verdeckte Infos für Spieler p entfernen (p = null: Zuschauer)
-   s.pause (ms) lässt Bots vor dem nächsten Zug länger warten, z. B. nach einem Stich. */
+     load(daten)       Inhalt der Datei aus meta.data übernehmen (z. B. Fragen oder Wörter), vor der ersten Partie
+   s.pause (ms) lässt Bots vor dem nächsten Zug länger warten, z. B. nach einem Stich.
+   s.public = true: Der Bildschirm zeigt gerade nichts Geheimes, am gleichen Gerät braucht es keinen Sichtschutz. */
 
 export class RuleError extends Error {}
 export const fail = msg => { throw new RuleError(msg); };
@@ -38,7 +40,7 @@ export function makeRules(def) {
       def.setup(s);
       return s;
     },
-    actors,
+    actors, load: def.load,
     legal: (s, p) => actors(s).includes(p) ? def.legal(s, p) : [],
     apply(s0, p, a) {
       if (s0.phase === 'end') fail('Die Partie ist beendet.');

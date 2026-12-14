@@ -185,8 +185,9 @@ function setSeat(seats, i, key, value) {
 }
 
 root.addEventListener('submit', e => {
-  e.preventDefault();
   const f = e.target;
+  if (!f.dataset.form) return; // Formulare der Spiele
+  e.preventDefault();
   A.name = cleanName($('[data-set=name]', f).value); store.set('name', A.name);
   if (!A.name) return needName();
   if (f.dataset.form === 'name') return route();

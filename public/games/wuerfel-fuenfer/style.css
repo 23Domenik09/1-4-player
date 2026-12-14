@@ -1,0 +1,19 @@
+.dice-bar { position: sticky; z-index: 1; top: 0; display: grid; justify-items: center; gap: var(--space-2); width: 100%; padding-bottom: var(--space-2); background: var(--bg); }
+.dice-row { flex-wrap: nowrap; justify-content: center; width: 100%; padding-top: var(--space-2); }
+.die-button { flex: 0 1 72px; min-width: 0; padding: 4px; border: 0; border-radius: var(--radius-m); background: none; cursor: pointer; transition: translate var(--speed-fast); }
+.die-button:disabled { cursor: default; }
+.die-button .die { width: 100%; height: auto; }
+.die-button.held { background: var(--highlight); translate: 0 -8px; }
+.sheets { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); align-items: start; width: 100%; }
+.sheet { width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--surface); border-radius: var(--radius-m); box-shadow: var(--shadow); overflow: hidden; }
+.sheet th, .sheet td { height: 38px; padding: 2px var(--space-1); border: 1px solid var(--surface-2); text-align: center; overflow: hidden; }
+.sheet tr > :first-child { width: 36%; padding-left: var(--space-2); text-align: left; font-size: var(--text-s); line-height: 1.2; }
+.sheet .active { background: var(--surface-2); }
+.sheet .dot { display: inline-block; width: 12px; height: 12px; margin-right: 4px; }
+.sheet-name { font-size: var(--text-s); overflow-wrap: anywhere; line-height: 1.1; }
+.sheet .last { background: var(--highlight); color: var(--accent-text); font-weight: 700; }
+.sheet .sum > * { background: var(--surface-2); font-weight: 700; }
+.sheet .total > * { font-size: var(--text-m); }
+.sheet-pick { width: 100%; height: 100%; min-height: 34px; padding: 0; border: 2px solid var(--highlight); border-radius: var(--radius-s); background: var(--surface); font-weight: 700; cursor: pointer; }
+.sheet-pick.zero { border-color: var(--border); color: var(--text-muted); font-weight: 400; }
+.sheet-pick:hover { background: var(--surface-2); }

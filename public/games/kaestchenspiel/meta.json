@@ -1,0 +1,20 @@
+{
+  "id": "kaestchenspiel",
+  "order": 13,
+  "name": "Kästchenspiel",
+  "symbol": "⊞",
+  "categories": ["raetsel", "brett"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 700,
+  "short": "Linien ziehen und möglichst viele Kästchen schliessen",
+  "rules": [
+    "Zieht reihum eine Linie zwischen zwei benachbarten Punkten.",
+    "Wer die vierte Seite eines Kästchens zieht, bekommt das Kästchen und ist nochmals dran.",
+    "Mit einer Linie kann man auch zwei Kästchen auf einmal schliessen.",
+    "Sind alle Linien gezogen, gewinnt, wer am meisten Kästchen hat."
+  ],
+  "options": [
+    { "key": "size", "label": "Grösse", "type": "choice", "default": 5, "choices": [[4, "4 × 4"], [5, "5 × 5"], [6, "6 × 6"], [8, "8 × 8"]] }
+  ]
+}

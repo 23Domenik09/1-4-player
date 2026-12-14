@@ -17,12 +17,12 @@ export class LocalSession {
   begin() {
     const seed = crypto.getRandomValues(new Uint32Array(1))[0];
     this.state = this.game.rules.create(this.players.length, this.cfg.opts, seed, this.round++);
-    this.gen++; this.seat = null; this.cover = null;
+    this.gen++; this.seat = null; this.cover = null; this.handed = false;
   }
   get view() { return this.game.rules.view(this.state, this.seat); }
   get actors() { return this.game.rules.actors(this.state); }
   get result() { return this.game.rules.result(this.state); }
-  get canAct() { return this.cover === null && this.seat !== null && this.actors.includes(this.seat); }
+  get canAct() { return this.cover === null && !this.handing && this.seat !== null && this.actors.includes(this.seat); }
   get canRematch() { return true; }
   legal() { return this.canAct ? this.game.rules.legal(this.view, this.seat) : []; }
 
@@ -30,9 +30,10 @@ export class LocalSession {
   stop() { clearTimeout(this.botT); clearTimeout(this.coverT); this.onchange = () => {}; }
   rematch() { this.begin(); this.step(); }
 
-  act(a) {
-    if (!this.canAct) return 'Du bist gerade nicht dran.';
-    return this.apply(this.seat, a);
+  /* p: anderer Platz am gleichen Gerät, z. B. beim Buzzer, wo alle gleichzeitig dran sind */
+  act(a, p = this.seat) {
+    if (!this.canAct || this.players[p].bot) return 'Du bist gerade nicht dran.';
+    return this.apply(p, a);
   }
   apply(p, a) {
     try { this.state = this.game.rules.apply(this.state, p, a); }
@@ -49,16 +50,17 @@ export class LocalSession {
     store.set(key, { cfg: this.cfg, state: this.state, round: this.round, t: Date.now() });
 
     const acts = this.actors, human = acts.includes(this.seat) && !this.players[this.seat].bot ? this.seat : acts.find(i => !this.players[i].bot);
-    if (!this.meta.hidden || this.humans.length < 2) this.seat = human ?? this.seat ?? this.humans[0];
-    else if (human !== undefined && human !== this.seat) {
-      const show = () => { this.cover = human; this.onchange(); };
-      if (this.seat === null) this.cover = human; else this.coverT = setTimeout(show, LINGER); // letzten Zug noch kurz zeigen
+    this.handing = false;
+    if (!this.meta.hidden || this.humans.length < 2 || this.state.public) { this.seat = human ?? this.seat ?? this.humans[0]; this.handed = false; }
+    else if (human !== undefined && (human !== this.seat || !this.handed)) {
+      const show = () => { this.handing = false; this.cover = human; this.onchange(); };
+      if (this.seat === null) this.cover = human; else { this.handing = true; this.coverT = setTimeout(show, Math.max(LINGER, this.state.pause || 0)); } // letzten Zug noch kurz zeigen
     }
     const bot = acts.find(i => this.players[i].bot);
     if (bot !== undefined) this.botT = setTimeout(() => this.botMove(bot), (this.meta.pace || BOT_DELAY) + (this.state.pause || 0));
     this.onchange();
   }
-  uncover() { this.seat = this.cover; this.cover = null; this.onchange(); }
+  uncover() { this.seat = this.cover; this.cover = null; this.handed = true; this.onchange(); }
 
   botMove(i) {
     const { rules, bot } = this.game, v = rules.view(this.state, i);

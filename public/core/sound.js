@@ -28,6 +28,7 @@ export const Snd = {
   splash() { this.noise(0.3, 0.12, 0, 500); },
   hit() { this.tone(110, 0.3, 'sawtooth', 0.12); this.noise(0.25, 0.25, 0, 200); },
   turn() { this.tone(660, 0.18, 'sine', 0.12); this.tone(880, 0.25, 'sine', 0.12, 0.12); },
+  good() { this.tone(660, 0.14, 'triangle', 0.18); this.tone(990, 0.3, 'triangle', 0.18, 0.1); },
   bad() { this.tone(220, 0.3, 'sawtooth', 0.06); },
   win() { [523, 659, 784, 1047, 784, 1047].forEach((f, i) => this.tone(f, 0.35, 'triangle', 0.15, i * 0.14)); }
 };

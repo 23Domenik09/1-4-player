@@ -263,6 +263,65 @@
   ]
 },
 {
+  "id": "paare-finden",
+  "order": 12,
+  "name": "Paare finden",
+  "symbol": "🂠",
+  "categories": ["karten", "raetsel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "short": "Verdeckte Kartenpaare finden und sich die Plätze merken",
+  "rules": [
+    "Alle Karten liegen verdeckt auf dem Tisch. Jedes Bild gibt es genau zweimal.",
+    "Decke reihum zwei Karten auf. Zeigen sie dasselbe Bild, gehört das Paar dir und du bist nochmals dran.",
+    "Passen die Karten nicht zusammen, werden sie wieder verdeckt und der nächste Spieler ist dran.",
+    "Sind alle Paare gefunden, gewinnt, wer am meisten Paare hat."
+  ],
+  "options": [
+    { "key": "pairs", "label": "Anzahl Paare", "type": "choice", "default": 12, "choices": [[8, "8"], [12, "12"], [18, "18"], [24, "24"]] },
+    { "key": "again", "label": "Nach einem Paar nochmals aufdecken", "type": "toggle", "default": true }
+  ]
+},
+{
+  "id": "kaestchenspiel",
+  "order": 13,
+  "name": "Kästchenspiel",
+  "symbol": "⊞",
+  "categories": ["raetsel", "brett"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 700,
+  "short": "Linien ziehen und möglichst viele Kästchen schliessen",
+  "rules": [
+    "Zieht reihum eine Linie zwischen zwei benachbarten Punkten.",
+    "Wer die vierte Seite eines Kästchens zieht, bekommt das Kästchen und ist nochmals dran.",
+    "Mit einer Linie kann man auch zwei Kästchen auf einmal schliessen.",
+    "Sind alle Linien gezogen, gewinnt, wer am meisten Kästchen hat."
+  ],
+  "options": [
+    { "key": "size", "label": "Grösse", "type": "choice", "default": 5, "choices": [[4, "4 × 4"], [5, "5 × 5"], [6, "6 × 6"], [8, "8 × 8"]] }
+  ]
+},
+{
+  "id": "tic-tac-toe",
+  "order": 14,
+  "name": "Tic-Tac-Toe",
+  "symbol": "⨯",
+  "categories": ["brett", "raetsel"],
+  "players": [2],
+  "hidden": false,
+  "short": "Drei in einer Reihe, klassisch oder als grosse Variante «Ultimate»",
+  "rules": [
+    "Setzt abwechselnd euer Zeichen auf ein freies Feld. Wer drei in einer Reihe hat (waagrecht, senkrecht oder schräg), gewinnt. Ist alles voll, endet die Partie unentschieden.",
+    "Ultimate: Es gibt neun kleine Bretter in einem grossen. Wer auf einem kleinen Brett drei in einer Reihe hat, gewinnt dieses Brett.",
+    "Ultimate: Dein Feld bestimmt, wo der Gegner spielen muss. Setzt du zum Beispiel oben rechts, muss er auf dem Brett oben rechts setzen. Ist dieses Brett schon entschieden oder voll, darf er frei wählen.",
+    "Ultimate: Wer drei gewonnene Bretter in einer Reihe hat, gewinnt die Partie."
+  ],
+  "options": [
+    { "key": "variant", "label": "Variante", "type": "choice", "default": "klein", "choices": [["klein", "Klassisch 3 × 3"], ["ultimate", "Ultimate 9 × 9"]] }
+  ]
+},
+{
   "id": "reversi",
   "order": 15,
   "name": "Reversi",
@@ -279,6 +338,31 @@
   ],
   "options": [
     { "key": "size", "label": "Brettgrösse", "type": "choice", "default": 8, "choices": [[8, "8 × 8 (klassisch)"], [6, "6 × 6 (kurz)"]] }
+  ]
+},
+{
+  "id": "galgenmaennchen",
+  "order": 16,
+  "name": "Galgenmännchen",
+  "symbol": "A_C",
+  "categories": ["raetsel"],
+  "players": [2, 3, 4],
+  "hidden": true,
+  "data": "woerter.json",
+  "short": "Ein verdecktes Wort Buchstabe für Buchstabe erraten",
+  "rules": [
+    "Ratet reihum einen Buchstaben. Kommt er im Wort vor, gibt es pro Treffer einen Punkt und du bist nochmals dran.",
+    "Kommt er nicht vor, wird das Männchen weitergezeichnet und der Nächste ist dran.",
+    "Statt eines Buchstabens kannst du das ganze Wort raten. Ein falsches Wort zählt wie ein falscher Buchstabe.",
+    "Wer das Wort fertig löst, bekommt drei Punkte extra. Beim Raten des ganzen Wortes zählen die noch offenen Buchstaben ebenfalls.",
+    "Ist das Männchen fertig, bevor das Wort gelöst ist, ist die Runde verloren. Hat sich ein Spieler das Wort ausgedacht, bekommt er dafür fünf Punkte.",
+    "Ä, Ö und Ü sind eigene Buchstaben, statt ß steht SS. Am Schluss gewinnt, wer am meisten Punkte hat."
+  ],
+  "options": [
+    { "key": "source", "label": "Woher kommt das Wort?", "type": "choice", "default": "liste", "choices": [["liste", "Aus der Wortliste"], ["spieler", "Reihum ausgedacht"]] },
+    { "key": "rounds", "label": "Runden (ein Wort pro Spieler und Runde)", "type": "choice", "default": 2, "choices": [[1, "1"], [2, "2"], [3, "3"]] },
+    { "key": "lives", "label": "Erlaubte Fehler", "type": "choice", "default": 10, "choices": [[10, "10"], [8, "8"], [6, "6"]] },
+    { "key": "hint", "label": "Thema des Wortes anzeigen", "type": "toggle", "default": true }
   ]
 },
 {
@@ -304,6 +388,29 @@
   ]
 },
 {
+  "id": "farbcode",
+  "order": 18,
+  "name": "Farbcode knacken",
+  "symbol": "⁘",
+  "categories": ["raetsel"],
+  "players": [2],
+  "hidden": true,
+  "short": "Den geheimen Farbcode des anderen mit wenigen Versuchen erraten",
+  "rules": [
+    "Beide legen zuerst einen geheimen Farbcode fest. Danach versucht ihr abwechselnd, den Code des anderen zu knacken.",
+    "Nach jedem Versuch gibt es Hinweise. Ein voller Punkt bedeutet: eine Farbe stimmt und steht am richtigen Platz. Ein leerer Ring bedeutet: eine Farbe stimmt, steht aber am falschen Platz.",
+    "Die Hinweise verraten nicht, welche Farbe gemeint ist.",
+    "Wer den Code mit weniger Versuchen knackt, gewinnt. Knackt ihn der Spieler, der angefangen hat, bekommt der andere noch einen letzten Versuch.",
+    "Schaffen es beide gleich schnell oder keiner, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "pos", "label": "Länge des Codes", "type": "choice", "default": 4, "choices": [[4, "4 Farben"], [5, "5 Farben"]] },
+    { "key": "colors", "label": "Verfügbare Farben", "type": "choice", "default": 6, "choices": [[6, "6"], [8, "8"]] },
+    { "key": "tries", "label": "Versuche", "type": "choice", "default": 10, "choices": [[8, "8"], [10, "10"], [12, "12"]] },
+    { "key": "repeat", "label": "Gleiche Farbe darf mehrmals vorkommen", "type": "toggle", "default": true }
+  ]
+},
+{
   "id": "kalaha",
   "order": 19,
   "name": "Kalaha",
@@ -324,6 +431,30 @@
   "options": [
     { "key": "seeds", "label": "Kugeln pro Mulde", "type": "choice", "default": 4, "choices": [[3, "3"], [4, "4"], [5, "5"], [6, "6"]] },
     { "key": "capture", "label": "Fangen erlaubt", "type": "toggle", "default": true }
+  ]
+},
+{
+  "id": "wissensquiz",
+  "order": 20,
+  "name": "Wissensquiz",
+  "symbol": "?",
+  "categories": ["raetsel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "data": "fragen.json",
+  "pace": 300,
+  "short": "Fragen aus allen Gebieten, gleichzeitig, reihum oder mit Buzzer",
+  "rules": [
+    "Zu jeder Frage gibt es vier Antworten, genau eine ist richtig. Leichte Fragen geben einen Punkt, mittlere zwei und schwere drei.",
+    "Alle antworten: Jeder wählt für sich eine Antwort. Die Lösung erscheint, sobald alle geantwortet haben.",
+    "Buzzer: Wer zuerst drückt, darf antworten. Ist die Antwort falsch, kostet das einen Punkt und die anderen dürfen weiter buzzern. Am gleichen Gerät hat jeder seinen eigenen Buzzer.",
+    "Reihum: Jeder bekommt gleich viele eigene Fragen.",
+    "Mit «Weiss nicht» verzichtest du ohne Abzug auf die Frage. Am Schluss gewinnt, wer am meisten Punkte hat."
+  ],
+  "options": [
+    { "key": "mode", "label": "Spielart", "type": "choice", "default": "alle", "choices": [["alle", "Alle antworten"], ["buzzer", "Buzzer"], ["reihum", "Reihum"]] },
+    { "key": "count", "label": "Anzahl Fragen (reihum: pro Spieler)", "type": "choice", "default": 10, "choices": [[5, "5"], [10, "10"], [20, "20"]] },
+    { "key": "level", "label": "Schwierigkeit", "type": "choice", "default": "alle", "choices": [["alle", "Gemischt"], ["leicht", "Nur leichte"], ["schwer", "Mittel und schwer"]] }
   ]
 }
 ]

@@ -1,0 +1,20 @@
+{
+  "id": "paare-finden",
+  "order": 12,
+  "name": "Paare finden",
+  "symbol": "🂠",
+  "categories": ["karten", "raetsel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "short": "Verdeckte Kartenpaare finden und sich die Plätze merken",
+  "rules": [
+    "Alle Karten liegen verdeckt auf dem Tisch. Jedes Bild gibt es genau zweimal.",
+    "Decke reihum zwei Karten auf. Zeigen sie dasselbe Bild, gehört das Paar dir und du bist nochmals dran.",
+    "Passen die Karten nicht zusammen, werden sie wieder verdeckt und der nächste Spieler ist dran.",
+    "Sind alle Paare gefunden, gewinnt, wer am meisten Paare hat."
+  ],
+  "options": [
+    { "key": "pairs", "label": "Anzahl Paare", "type": "choice", "default": 12, "choices": [[8, "8"], [12, "12"], [18, "18"], [24, "24"]] },
+    { "key": "again", "label": "Nach einem Paar nochmals aufdecken", "type": "toggle", "default": true }
+  ]
+}

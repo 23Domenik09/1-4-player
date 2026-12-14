@@ -89,6 +89,16 @@
   --suit-line: #5a4312;
   --suit-leaf: #3f7d4e;
 
+  /* Farbcode knacken */
+  --code-1: #c8443a;
+  --code-2: #2f6fbf;
+  --code-3: #2f8a57;
+  --code-4: #f0c93a;
+  --code-5: #7d4aa8;
+  --code-6: #ef8a34;
+  --code-7: #5cc7cf;
+  --code-8: #6f4a2c;
+
   /* Bewegung */
   --speed-fast: .14s;
   --speed-move: .18s;

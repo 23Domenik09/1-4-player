@@ -19,6 +19,7 @@ ${metas.map((m, i) => `import rules${i} from '../public/games/${m.id}/rules.js';
 export const GAMES = {
 ${metas.map((m, i) => `  '${m.id}': { meta: ${JSON.stringify(m)}, rules: rules${i}, bot: bot${i} }`).join(',\n')}
 };
+${metas.flatMap((m, i) => m.data ? [`rules${i}.load(${JSON.stringify(JSON.parse(readFileSync(new URL(`${m.id}/${m.data}`, games), 'utf8')))});`] : []).join('\n')}
 `);
 
 if (process.env.SERVER_URL) {

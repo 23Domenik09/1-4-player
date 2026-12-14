@@ -1,0 +1,19 @@
+{
+  "id": "tic-tac-toe",
+  "order": 14,
+  "name": "Tic-Tac-Toe",
+  "symbol": "⨯",
+  "categories": ["brett", "raetsel"],
+  "players": [2],
+  "hidden": false,
+  "short": "Drei in einer Reihe, klassisch oder als grosse Variante «Ultimate»",
+  "rules": [
+    "Setzt abwechselnd euer Zeichen auf ein freies Feld. Wer drei in einer Reihe hat (waagrecht, senkrecht oder schräg), gewinnt. Ist alles voll, endet die Partie unentschieden.",
+    "Ultimate: Es gibt neun kleine Bretter in einem grossen. Wer auf einem kleinen Brett drei in einer Reihe hat, gewinnt dieses Brett.",
+    "Ultimate: Dein Feld bestimmt, wo der Gegner spielen muss. Setzt du zum Beispiel oben rechts, muss er auf dem Brett oben rechts setzen. Ist dieses Brett schon entschieden oder voll, darf er frei wählen.",
+    "Ultimate: Wer drei gewonnene Bretter in einer Reihe hat, gewinnt die Partie."
+  ],
+  "options": [
+    { "key": "variant", "label": "Variante", "type": "choice", "default": "klein", "choices": [["klein", "Klassisch 3 × 3"], ["ultimate", "Ultimate 9 × 9"]] }
+  ]
+}
