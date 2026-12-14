@@ -21,13 +21,16 @@ const countHTML = (meta, n, off) => meta.players.length > 1 ? choices('n', 'Spie
 const noteHTML = meta => meta.note ? `<p class="muted">${esc(meta.note)}</p>` : '';
 const nameHTML = name => `<label class="field">Dein Spitzname<input class="input" data-set="name" maxlength="18" autocomplete="nickname" value="${esc(name)}"></label>`;
 
-export function homeHTML({ metas, filter, saves, name }) {
+const SAVES = 3; // so viele angefangene Partien sind sofort sichtbar
+const savesHTML = l => `<ul class="seats">${l.map(s => `<li class="seat"><span class="name">${esc(s.meta.name)}<br><span class="muted">${esc(s.players.join(', '))}</span></span><button class="btn" type="button" data-act="resume" data-id="${s.meta.id}">Fortsetzen</button></li>`).join('')}</ul>`;
+
+export function homeHTML({ metas, filter, saves, name, onlineReady }) {
   const list = metas.filter(m => (!filter.n || m.players.includes(filter.n)) && (!filter.cat || m.categories.includes(filter.cat)));
   return `<header class="bar"><h1>${esc(APP.name)}</h1><button class="btn" type="button" data-act="sound">${soundLabel()}</button></header>
-  <section class="home-tools">
-    <form class="panel" data-form="join"><h2>Online-Raum beitreten</h2>${nameHTML(name)}
-      <label class="field" for="code">Raumcode</label><div class="join"><input class="input code-input" id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="K7P2"><button class="btn primary">Beitreten</button></div></form>
-    ${saves.length ? `<div class="panel"><h2>Partie fortsetzen</h2><ul class="seats">${saves.map(s => `<li class="seat"><span class="name">${esc(s.meta.name)}<br><span class="muted">${esc(s.players.join(', '))}</span></span><button class="btn" type="button" data-act="resume" data-id="${s.meta.id}">Fortsetzen</button></li>`).join('')}</ul></div>` : ''}
+  <section class="home-tools" ${onlineReady || saves.length ? '' : 'hidden'}>
+    ${onlineReady ? `<form class="panel" data-form="join"><h2>Online-Raum beitreten</h2>${nameHTML(name)}
+      <label class="field" for="code">Raumcode</label><div class="join"><input class="input code-input" id="code" name="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="K7P2"><button class="btn primary">Beitreten</button></div></form>` : ''}
+    ${saves.length ? `<div class="panel"><h2>Partie fortsetzen</h2>${savesHTML(saves.slice(0, SAVES))}${saves.length > SAVES ? `<details class="more"><summary>${saves.length - SAVES} weitere anzeigen</summary>${savesHTML(saves.slice(SAVES))}</details>` : ''}</div>` : ''}
   </section>
   <section class="panel">${choices('filter.n', 'Spielerzahl', [[0, 'Alle'], [2, '2'], [3, '3'], [4, '4']], filter.n)}${choices('filter.cat', 'Kategorie', [['', 'Alle'], ...CATEGORIES], filter.cat)}</section>
   <ul class="games">${list.map(m => `<li><button class="game-tile" type="button" data-act="game" data-id="${m.id}">

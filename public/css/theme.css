@@ -12,6 +12,7 @@
 
   /* Flächen und Text */
   --bg: #f2f3f5;
+  --bg-image: none; /* z. B. url(../img/hintergrund.webp) */
   --surface: #ffffff;
   --surface-2: #e8eaee;
   --border: #c9cdd4;

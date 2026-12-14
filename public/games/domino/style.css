@@ -1,4 +1,4 @@
-.domino-table { display: block; width: 100%; max-height: 60vh; border-radius: var(--radius-m); background: var(--board-bg); }
+.domino-table { display: block; width: 100%; max-height: max(60vh, 260px); border-radius: var(--radius-m); background: var(--board-bg); }
 .domino rect { fill: var(--tile-bg); stroke: var(--player); stroke-width: 4; }
 .domino path { fill: none; stroke: var(--board-line); stroke-width: 4; }
 .domino circle { fill: var(--tile-pip); }

@@ -1,7 +1,7 @@
 /* Aufbau der Seite. Farben, Schriften und Abstände kommen aus theme.css. */
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-m)/1.45 var(--font-body); -webkit-tap-highlight-color: transparent; }
+body { margin: 0; min-height: 100dvh; background: var(--bg) var(--bg-image) center / cover fixed; color: var(--text); font: var(--text-m)/1.45 var(--font-body); -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, p, ul, ol { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1 { font: 700 var(--text-xl)/1.2 var(--font-title); }
@@ -46,13 +46,14 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---------- Startseite ---------- */
 .home-tools { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
+.more > summary { min-height: 44px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-weight: 600; cursor: pointer; }
 .join { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); }
 .code-input { text-transform: uppercase; letter-spacing: .2em; }
 .games { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); }
 .game-tile { display: grid; gap: var(--space-1); align-content: start; width: 100%; height: 100%; padding: 0 0 var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-m); overflow: hidden; background: var(--surface); text-align: left; cursor: pointer; }
 .game-tile:hover { border-color: var(--accent); }
 .game-tile > :not(.game-art) { padding: 0 var(--space-3); }
-.game-art { display: grid; place-items: center; height: 110px; margin-bottom: var(--space-2); background: var(--board-bg); color: var(--accent); font-size: 3rem; }
+.game-art { display: grid; grid-template: 100% / 100%; place-items: center; height: 110px; overflow: hidden; margin-bottom: var(--space-2); background: var(--board-bg); color: var(--accent); font-size: 3rem; }
 .game-art img { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- Einrichten und Warteraum ---------- */
@@ -74,7 +75,7 @@ button, input, select { font: inherit; color: inherit; }
 .prompt { min-height: 1.4em; text-align: center; font: 700 var(--text-l)/1.3 var(--font-title); }
 .log { min-height: 1.4em; text-align: center; color: var(--text-muted); }
 .board { display: grid; justify-items: center; gap: var(--space-3); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.board svg.surface { width: min(100%, 68vh); min-width: 0; height: auto; display: block; }
+.board svg.surface { width: min(100%, max(68vh, 340px)); min-width: 0; height: auto; display: block; }
 .score { font-weight: 600; text-align: center; }
 .emojis { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); }
 .cover { position: fixed; inset: 0; z-index: 10; display: grid; place-content: center; justify-items: center; gap: var(--space-4); padding: var(--space-4); background: var(--bg); text-align: center; }

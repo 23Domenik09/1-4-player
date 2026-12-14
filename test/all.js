@@ -205,6 +205,32 @@ export function tests(games) {
     r.disconnect('a'); eq(last('b').room.seats[0].online, false); wait(GRACE.play - 1000); eq(r.d.state.last, null, 'zu früh übernommen'); wait(5000); ok(r.d.state.last !== null && r.d.seats[0].auto, 'Bot übernimmt'); eq(last('b').room.host, 1, 'Gastgeber wechselt');
     join('a2', 'a'); eq([last('a2').me, last('a2').room.seats[0].auto], [0, false]);
   });
+  t('Raum: Neuladen verlängert die Bedenkzeit nicht', () => {
+    const { r, join, wait } = setup('vier-gewinnt', { n: 2, timer: 30 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    wait(20000); r.disconnect('a'); join('a2', 'a'); wait(9000); eq(r.d.state.last, null); wait(2000); ok(r.d.state.last !== null, 'Zeit wurde verlängert');
+  });
+  t('Raum: wer zurückkommt, wird Gastgeber, wenn der alte gegangen ist', () => {
+    const { r, last, join, wait } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    r.disconnect('b'); wait(GRACE.play + 1000); r.receive('a', { t: 'leave' }); ok(r.d.emptyAt); wait(60000); join('b2', 'b'); eq([last('b2').me, last('b2').room.host], [1, 1]);
+    const v = r.d.state.v; wait(5000); ok(r.d.state.v > v, 'Bot übernimmt nicht'); join('a2', 'a'); eq(last('a2').room.host, 1, 'Gastgeber bleibt');
+  });
+  t('Raum: eine Verbindung belegt nur einen Platz, Emojis sind begrenzt', () => {
+    const { r, out, join, wait } = setup('aergere-dich-nicht', { n: 3 }); join('a'); join('a', 'x'); join('b'); eq(r.d.seats.map(s => !!s), [true, true, false]);
+    const n = () => out.b.filter(m => m.t === 'emoji').length; for (let i = 0; i < 9; i++) r.receive('a', { t: 'emoji', e: '👍' }); eq(n(), 1); wait(1000); r.receive('a', { t: 'emoji', e: '🎉' }); r.receive('a', { t: 'emoji', e: '<b>' }); eq(n(), 2);
+  });
+  t('Raum: gleiche Spitznamen werden nummeriert', () => {
+    const { r } = setup('aergere-dich-nicht', { n: 4 }); ['Anna', 'anna', 'Anna', ''].forEach((name, i) => r.receive('c' + i, { t: 'hello', token: 'token_' + String(i).repeat(16), name }));
+    eq(r.d.seats.map(s => s.name), ['Anna', 'anna 2', 'Anna 3', 'Spieler 4']); r.receive('c3', { t: 'name', name: 'Anna' }); eq(r.d.seats[3].name, 'Anna 4');
+  });
+  t('Raum: alle Spiele überstehen Abbruch und Rückkehr mitten in der Partie', () => {
+    for (const [id, g] of Object.entries(games)) {
+      const n = g.meta.players.at(-1), { r, last, join, wait } = setup(id, { n, bots: n - 2, level: 'easy' }), rand = prng(9); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+      const play = (k, who) => { for (let i = 0; i < k && r.d.status === 'play'; i++) { const p = g.rules.actors(r.d.state).find(x => x in who); if (p === undefined) wait(4000); else r.receive(who[p], { t: 'act', a: g.bot.act(g.rules.view(r.d.state, p), p, 'easy', { rand, online: true }) }); } };
+      play(6, ['a', 'b']); r.disconnect('b'); wait(GRACE.play + 1000); const v = r.d.state.v; for (let i = 0; i < 12; i++) { play(1, ['a']); wait(4000); }
+      ok(r.d.state.v > v || r.d.status === 'end', id + ': bleibt stehen'); if (r.d.status === 'play') ok(r.d.seats[1].auto, id + ': Bot übernimmt nicht');
+      join('b2', 'b'); eq([last('b2').me, r.d.seats[1].auto], [1, false], id); const w = r.d.state.v; play(8, ['a', 'b2']); ok(r.d.state.v > w || r.d.status === 'end', id + ': geht nach der Rückkehr nicht weiter');
+    }
+  });
   t('Raum: stumme Verbindung wird erkannt', () => {
     const { r, last, join, wait, kill } = setup('vier-gewinnt', { n: 2 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
     kill('a'); wait(60000); ok(r.d.seats[0].conn, 'zu früh getrennt'); wait(40000); eq(last('b').room.seats[0].online, false); wait(60000); ok(r.d.state.last !== null, 'Bot übernimmt nicht'); ok(r.d.seats[1].conn, 'falscher Spieler getrennt');

@@ -9,6 +9,7 @@ export const EMPTY_TTL = 6 * 3600e3;                 // leere Räume verfallen
 export const BOT_DELAY = 900;
 export const TIMERS = [0, 30, 60, 120];              // Sekunden pro Zug, 0 = aus
 export const EMOJIS = ['👍', '👏', '😂', '😮', '😢', '😡', '🍀', '🎉'];
+const EMOJI_GAP = 600;                               // höchstens ein Emoji in dieser Zeit
 const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export const newCode = rand => Array.from({ length: 4 }, () => CODE[Math.floor(rand() * CODE.length)]).join('');
@@ -46,21 +47,30 @@ export class Room {
   hello(conn, m) {
     const d = this.d;
     if (typeof m.token !== 'string' || !/^[\w-]{16,64}$/.test(m.token)) return this.refuse(conn, 'Ungültige Anmeldung.');
-    let i = d.seats.findIndex(s => s && s.token === m.token);
+    let i = d.seats.findIndex(s => s && s.token === m.token), wake = !!d.emptyAt;
+    if (d.seats.some((s, k) => s && s.conn === conn && k !== i)) return; // eine Verbindung, ein Platz
     if (i >= 0) {
-      const s = d.seats[i];
+      const s = d.seats[i]; wake = wake || s.auto;
       if (s.conn && s.conn !== conn) this.refuse(s.conn, 'Diese Partie wurde in einem anderen Fenster geöffnet.');
       Object.assign(s, { conn, lostAt: 0, auto: false });
     } else {
       if (d.status !== 'lobby') return this.refuse(conn, 'Diese Partie läuft bereits.');
       i = d.seats.indexOf(null);
       if (i < 0) return this.refuse(conn, 'Dieser Raum ist voll.');
-      d.seats[i] = { pid: ++d.pidN, token: m.token, name: cleanName(m.name) || 'Spieler ' + (i + 1), ready: false, conn, lostAt: 0, auto: false, bot: false };
+      d.seats[i] = { pid: ++d.pidN, token: m.token, name: this.freeName(cleanName(m.name) || 'Spieler ' + (i + 1), i), ready: false, conn, lostAt: 0, auto: false, bot: false };
     }
     d.emptyAt = 0; d.checkAt = d.checkAt || this.io.now() + CHECK;
-    if (this.hostSeat() < 0) d.host = d.seats[i].pid;
-    if (d.status === 'play') this.schedule();
+    const h = d.seats[this.hostSeat()];
+    if (!h || (h.auto && !h.conn)) d.host = d.seats[i].pid; // Gastgeber ist gegangen
+    if (d.status === 'play' && wake) this.schedule(); // blosses Neuladen verlängert die Bedenkzeit nicht
     this.broadcast();
+  }
+
+  /* Gleiche Spitznamen nummerieren: Anna, Anna 2 */
+  freeName(name, i) {
+    const used = this.d.seats.filter((s, k) => s && k !== i).map(s => s.name.toLowerCase());
+    let x = name; for (let k = 2; used.includes(x.toLowerCase()); k++) x = name.slice(0, 16) + ' ' + k;
+    return x;
   }
 
   refuse(conn, msg) { this.io.send(conn, { t: 'gone', m: msg }); this.io.close(conn); }
@@ -185,7 +195,7 @@ const seatArg = (r, m) => { if (!Number.isInteger(m.seat) || m.seat < 0 || m.sea
 
 const OPS = {
   ready(r, i, m) { inLobby(r); r.d.seats[i].ready = !!m.ready; r.broadcast(); },
-  name(r, i, m) { inLobby(r); const n = cleanName(m.name); if (n) r.d.seats[i].name = n; r.broadcast(); },
+  name(r, i, m) { inLobby(r); const n = cleanName(m.name); if (n) r.d.seats[i].name = r.freeName(n, i); r.broadcast(); },
   addBot(r, i, m) {
     hostOnly(r, i); inLobby(r); const k = seatArg(r, m), s = r.d.seats[k];
     if (s && !s.bot) no('Dieser Platz ist besetzt.');
@@ -228,7 +238,12 @@ const OPS = {
   },
   act(r, i, m) { if (r.d.status !== 'play') no('Die Partie läuft nicht.'); r.apply(i, m.a); r.broadcast(); },
   rematch(r, i) { hostOnly(r, i); if (r.d.status !== 'end') no('Die Partie läuft noch.'); r.start(); r.broadcast(); },
-  emoji(r, i, m) { if (EMOJIS.includes(m.e)) r.d.seats.forEach(s => { if (s && s.conn) r.io.send(s.conn, { t: 'emoji', seat: i, e: m.e }); }); },
+  emoji(r, i, m) {
+    const me = r.d.seats[i], now = r.io.now();
+    if (!EMOJIS.includes(m.e) || now - (me.emojiAt || 0) < EMOJI_GAP) return;
+    me.emojiAt = now;
+    r.d.seats.forEach(s => { if (s && s.conn) r.io.send(s.conn, { t: 'emoji', seat: i, e: m.e }); });
+  },
   leave(r, i) {
     const s = r.d.seats[i], conn = s.conn;
     s.conn = null; s.lostAt = r.io.now();

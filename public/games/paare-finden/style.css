@@ -1,6 +1,6 @@
-.paare { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-2); width: min(100%, 92vh); }
-.paare.n16 { --cols: 4; width: min(100%, 62vh); }
-.paare.n36 { width: min(100%, 66vh); }
+.paare { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--space-2); width: min(100%, max(92vh, 480px)); }
+.paare.n16 { --cols: 4; width: min(100%, max(62vh, 300px)); }
+.paare.n36 { width: min(100%, max(66vh, 400px)); }
 .paare.n48 { --cols: 8; }
 .paare-card { position: relative; aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-m); background: none; transform-style: preserve-3d; transition: transform var(--speed); container-type: inline-size; }
 .paare-card.open { transform: rotateY(180deg); }

@@ -42,9 +42,14 @@ async function tokenFor(code) {
 /* ---------- Verbindung mit automatischem Wiederverbinden ---------- */
 function openSocket(code, cb) {
   const ws = new WebSocket(APP.server.replace(/^http/, 'ws') + '/rooms/' + code);
-  let seen = Date.now(), done = false;
-  const end = () => { if (done) return; done = true; clearInterval(beat); try { ws.close(); } catch (e) { /* schon zu */ } cb.close(); };
-  const beat = setInterval(() => { if (Date.now() - seen > 45000) return end(); if (ws.readyState === 1) ws.send('ping'); }, 15000);
+  let seen = Date.now(), asked = 0, done = false;
+  const end = () => { if (done) return; done = true; clearInterval(beat); document.removeEventListener('visibilitychange', wake); try { ws.close(); } catch (e) { /* schon zu */ } cb.close(); };
+  /* Lebenszeichen: Wer auf das letzte «ping» nicht geantwortet hat, gilt als getrennt. Im Hintergrund laufen Zeitgeber langsamer. */
+  const silent = () => asked > seen && Date.now() - asked > 3500;
+  const ping = () => { if (silent()) return end(); if (ws.readyState === 1) { asked = Date.now(); ws.send('ping'); } else if (Date.now() - seen > 20000) end(); };
+  const beat = setInterval(ping, 15000);
+  const wake = () => { if (document.hidden) return; ping(); setTimeout(() => { if (!done && silent()) end(); }, 4000); };
+  document.addEventListener('visibilitychange', wake);
   ws.onopen = () => cb.open();
   ws.onmessage = e => { seen = Date.now(); if (e.data !== 'pong') cb.msg(JSON.parse(e.data)); };
   ws.onclose = ws.onerror = end;
@@ -55,7 +60,7 @@ function openSocket(code, cb) {
 export function connect(code, name, { onMsg, onStatus }) {
   let link = null, stopped = false, retry = null, delay = 800;
   const dial = async () => {
-    clearTimeout(retry);
+    clearTimeout(retry); retry = null;
     const [token, open] = [await tokenFor(code), testMode ? (await local()).open : openSocket];
     if (stopped) return;
     const l = link = open(code, {
@@ -64,7 +69,10 @@ export function connect(code, name, { onMsg, onStatus }) {
       close: () => { if (stopped || link !== l) return; onStatus(false); retry = setTimeout(dial, delay); delay = Math.min(delay * 1.7, 10000); }
     });
   };
-  const stop = () => { stopped = true; clearTimeout(retry); onStatus(true); if (link) link.close(); };
+  /* Handy entsperrt oder wieder im Netz: nicht auf den nächsten Versuch warten */
+  const now = () => { if (retry && !document.hidden) { delay = 800; dial(); } };
+  document.addEventListener('visibilitychange', now); addEventListener('online', now);
+  const stop = () => { stopped = true; clearTimeout(retry); document.removeEventListener('visibilitychange', now); removeEventListener('online', now); onStatus(true); if (link) link.close(); };
   dial();
   return { send: m => !!link && link.send(m), close: stop };
 }

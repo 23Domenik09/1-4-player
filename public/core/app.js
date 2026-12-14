@@ -42,8 +42,8 @@ const netbar = ok => { const b = $('#netbar'); b.hidden = ok; b.textContent = ok
 const loadSave = id => { const s = store.get('save_' + id, null); return s && s.state && s.cfg ? s : null; };
 function showHome() {
   document.title = APP.name;
-  const saves = A.metas.map(meta => ({ meta, s: loadSave(meta.id) })).filter(x => x.s).map(x => ({ meta: x.meta, players: x.s.cfg.players.map(p => p.name) }));
-  draw(homeHTML({ metas: A.metas, filter: A.filter, saves, name: A.name }));
+  const saves = A.metas.map(meta => ({ meta, s: loadSave(meta.id) })).filter(x => x.s).sort((a, b) => (b.s.t || 0) - (a.s.t || 0)).map(x => ({ meta: x.meta, players: x.s.cfg.players.map(p => p.name) }));
+  draw(homeHTML({ metas: A.metas, filter: A.filter, saves, name: A.name, onlineReady }));
   if (A.notice) { dialog(`<h2>Online-Raum</h2><p>${esc(A.notice)}</p>`); A.notice = null; }
 }
 
