@@ -63,5 +63,186 @@
   "options": [
     { "key": "size", "label": "Brettgrösse", "type": "choice", "default": "7x6", "choices": [["7x6", "7 × 6 (klassisch)"], ["8x7", "8 × 7"], ["9x7", "9 × 7"]] }
   ]
+},
+{
+  "id": "dame",
+  "order": 4,
+  "name": "Dame",
+  "symbol": "⛁",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Alle gegnerischen Steine schlagen oder blockieren",
+  "rules": [
+    "Steine ziehen ein Feld schräg vorwärts auf ein freies dunkles Feld.",
+    "Steht schräg vor einem Stein ein gegnerischer Stein und das Feld dahinter ist frei, wird er übersprungen und geschlagen. Kann derselbe Stein weiterschlagen, geht der Zug weiter.",
+    "Schlagzwang: Wer schlagen kann, muss schlagen. Ohne Schlagzwang darfst du frei wählen und eine Schlagfolge auch abbrechen.",
+    "Ein Stein, der die letzte Reihe erreicht, wird zur Dame. Damit endet der Zug.",
+    "Die Dame zieht und schlägt schräg in alle Richtungen, je nach Einstellung beliebig weit oder nur ein Feld.",
+    "Wer keine Steine mehr hat oder nicht mehr ziehen kann, verliert.",
+    "Wird 40 Züge lang weder geschlagen noch ein einfacher Stein bewegt, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "mustHit", "label": "Schlagzwang", "type": "toggle", "default": true },
+    { "key": "backHit", "label": "Steine schlagen auch rückwärts", "type": "toggle", "default": false },
+    { "key": "king", "label": "Die Dame zieht", "type": "choice", "default": "weit", "choices": [["weit", "Beliebig weit"], ["kurz", "Nur ein Feld"]] },
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": 8, "choices": [[8, "8 × 8"], [10, "10 × 10"]] }
+  ]
+},
+{
+  "id": "schach",
+  "order": 5,
+  "name": "Schach",
+  "symbol": "♞",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Den gegnerischen König matt setzen",
+  "rules": [
+    "Ziel ist Schachmatt: Der gegnerische König ist angegriffen und kann dem Angriff nicht mehr entkommen. Weiss beginnt.",
+    "Bauern ziehen ein Feld vorwärts, aus der Grundstellung auch zwei, und schlagen schräg. Turm zieht gerade, Läufer schräg, Dame in beide Richtungen, der König ein Feld weit. Der Springer springt zwei Felder gerade und eines zur Seite.",
+    "Rochade: Haben König und Turm noch nicht gezogen und ist der Weg frei, zieht der König zwei Felder zum Turm. Er darf dabei nicht im Schach stehen und kein angegriffenes Feld überqueren. Ziehe dazu den König zwei Felder weit.",
+    "En passant: Zieht ein Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn im nächsten Zug so schlagen, als wäre er nur ein Feld gezogen.",
+    "Umwandlung: Erreicht ein Bauer die letzte Reihe, wählst du Dame, Turm, Läufer oder Springer.",
+    "Remis: Patt, dreimal dieselbe Stellung, 50 Züge ohne Schlagen und Bauernzug oder zu wenig Figuren zum Mattsetzen."
+  ],
+  "options": [
+    { "key": "hints", "label": "Mögliche Züge anzeigen", "type": "toggle", "default": true }
+  ]
+},
+{
+  "id": "muehle",
+  "order": 6,
+  "name": "Mühle",
+  "symbol": "▣",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Drei Steine in eine Reihe bringen und schlagen",
+  "rules": [
+    "Setzen: Beide legen abwechselnd ihre neun Steine auf freie Punkte.",
+    "Ziehen: Danach schiebst du pro Zug einen Stein entlang einer Linie auf den nächsten freien Punkt.",
+    "Springen: Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen (abschaltbar).",
+    "Drei eigene Steine auf einer Linie sind eine Mühle. Wer eine Mühle schliesst, nimmt einen gegnerischen Stein vom Brett.",
+    "Steine in einer Mühle sind geschützt, ausser der Gegner hat nur noch Steine in Mühlen.",
+    "Wer weniger als drei Steine hat oder nicht mehr ziehen kann, verliert.",
+    "Wird 50 Züge lang kein Stein geschlagen, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "fly", "label": "Springen mit drei Steinen", "type": "toggle", "default": true },
+    { "key": "double", "label": "Doppelte Mühle nimmt zwei Steine", "type": "toggle", "default": false }
+  ]
+},
+{
+  "id": "sternhalma",
+  "order": 7,
+  "name": "Sternhalma",
+  "symbol": "✶",
+  "categories": ["brett"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 1300,
+  "short": "Mit weiten Sprüngen in die gegenüberliegende Ecke",
+  "rules": [
+    "Bringe alle deine Steine in die gegenüberliegende Ecke des Sterns. Wer das zuerst schafft, gewinnt.",
+    "Pro Zug bewegst du einen Stein: entweder ein Feld weit auf ein freies Nachbarfeld oder mit Sprüngen.",
+    "Ein Sprung führt gerade über einen benachbarten Stein (eigen oder fremd) auf das freie Feld dahinter. Du darfst beliebig viele Sprünge aneinanderreihen. Geschlagen wird nie.",
+    "Steine, die im Ziel sind, dürfen es nicht mehr verlassen. In fremden Ecken darfst du nicht stehen bleiben, aber hindurchspringen.",
+    "Blockiert ein fremder Stein dein Ziel, genügt es, wenn alle Zielfelder besetzt sind und mehr als die Hälfte der Steine dir gehört.",
+    "Wer nicht ziehen kann, setzt automatisch aus. Nach 150 Runden endet die Partie, dann zählt für die Rangliste, wer näher am Ziel ist."
+  ],
+  "options": [
+    { "key": "stones", "label": "Steine pro Person", "type": "choice", "default": 10, "choices": [[10, "10 (klassisch)"], [6, "6 (kurz)"]] },
+    { "key": "playOut", "label": "Bis zum letzten Platz weiterspielen", "type": "toggle", "default": false }
+  ]
+},
+{
+  "id": "leiterspiel",
+  "order": 8,
+  "name": "Leiterspiel",
+  "symbol": "☷",
+  "categories": ["brett", "wuerfel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 2300,
+  "short": "Leitern hoch, Schlangen hinunter, zuerst auf Feld 100",
+  "rules": [
+    "Würfle und ziehe deine Figur so viele Felder vorwärts. Wer zuerst auf Feld 100 ankommt, gewinnt.",
+    "Landest du am Fuss einer Leiter, kletterst du sofort hinauf.",
+    "Landest du auf dem Kopf einer Schlange, rutschst du hinunter bis zu ihrem Schwanz.",
+    "Mehrere Figuren dürfen auf demselben Feld stehen.",
+    "Das Ziel: Je nach Einstellung prallst du bei zu hoher Augenzahl von Feld 100 zurück, bleibst stehen oder kommst trotzdem an.",
+    "Hier entscheidet nur der Würfel. Die Stärke der Bots spielt deshalb keine Rolle."
+  ],
+  "options": [
+    { "key": "board", "label": "Brett", "type": "choice", "default": "ruhig", "choices": [["ruhig", "Ausgeglichen"], ["wild", "Viele Schlangen"]] },
+    { "key": "goal", "label": "Zu hohe Augenzahl am Ziel", "type": "choice", "default": "bounce", "choices": [["bounce", "Zurückprallen"], ["wait", "Stehen bleiben"], ["free", "Trotzdem ankommen"]] },
+    { "key": "again", "label": "Bei einer 6 nochmals würfeln", "type": "toggle", "default": true },
+    { "key": "playOut", "label": "Bis zum letzten Platz weiterspielen", "type": "toggle", "default": false }
+  ]
+},
+{
+  "id": "reversi",
+  "order": 15,
+  "name": "Reversi",
+  "symbol": "◐",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Steine einschliessen und umdrehen",
+  "rules": [
+    "Lege abwechselnd einen Stein auf ein freies Feld. Er muss mindestens einen gegnerischen Stein einschliessen.",
+    "Eingeschlossen sind gegnerische Steine, die in gerader Linie (waagrecht, senkrecht oder schräg) lückenlos zwischen dem neuen und einem eigenen Stein liegen. Sie werden alle umgedreht und gehören dann dir.",
+    "Wer keinen Stein legen kann, setzt automatisch aus.",
+    "Kann niemand mehr legen, gewinnt, wer mehr Steine auf dem Brett hat."
+  ],
+  "options": [
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": 8, "choices": [[8, "8 × 8 (klassisch)"], [6, "6 × 6 (kurz)"]] }
+  ]
+},
+{
+  "id": "domino",
+  "order": 17,
+  "name": "Domino",
+  "symbol": "⚅",
+  "categories": ["brett"],
+  "players": [2, 3, 4],
+  "hidden": true,
+  "short": "Steine mit gleicher Augenzahl anlegen",
+  "rules": [
+    "Es gibt 28 Steine mit 0 bis 6 Augen pro Hälfte. Zu zweit bekommt jeder sieben, sonst fünf Steine. Der Rest bildet den verdeckten Vorrat.",
+    "Wer den höchsten Doppelstein hat (sonst den höchsten Stein), beginnt die erste Runde damit.",
+    "Lege reihum einen Stein an ein Ende der Kette. Die Augenzahlen, die sich berühren, müssen gleich sein.",
+    "Wer nicht anlegen kann, zieht so lange vom Vorrat, bis es passt. Ist der Vorrat leer oder das Ziehen ausgeschaltet, passt man.",
+    "Die Runde gewinnt, wer zuerst alle Steine los ist. Können alle nur noch passen, gewinnt, wer am wenigsten Augen auf der Hand hat.",
+    "Wird auf Punkte gespielt, bekommt man für eine gewonnene Runde die Augen aller anderen Hände, abzüglich der eigenen. Die nächste Runde beginnt, wer die letzte gewonnen hat."
+  ],
+  "options": [
+    { "key": "target", "label": "Spielen bis", "type": "choice", "default": 0, "choices": [[0, "Eine Runde"], [50, "50 Punkte"], [100, "100 Punkte"]] },
+    { "key": "draw", "label": "Vom Vorrat ziehen", "type": "toggle", "default": true }
+  ]
+},
+{
+  "id": "kalaha",
+  "order": 19,
+  "name": "Kalaha",
+  "symbol": "⁙",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "pace": 1900,
+  "short": "Kugeln verteilen und im eigenen Speicher sammeln",
+  "rules": [
+    "Jeder hat sechs Mulden und rechts davon einen Speicher. Leere eine deiner Mulden und verteile die Kugeln einzeln gegen den Uhrzeigersinn.",
+    "Dabei kommt auch in deinen eigenen Speicher eine Kugel, der gegnerische Speicher wird übersprungen.",
+    "Landet die letzte Kugel in deinem Speicher, bist du nochmals dran.",
+    "Landet die letzte Kugel in einer leeren eigenen Mulde und liegen gegenüber Kugeln, fängst du diese samt deiner letzten Kugel.",
+    "Sind alle Mulden einer Seite leer, endet die Partie. Die übrigen Kugeln gehören dem, auf dessen Seite sie liegen.",
+    "Wer mehr Kugeln im Speicher hat, gewinnt."
+  ],
+  "options": [
+    { "key": "seeds", "label": "Kugeln pro Mulde", "type": "choice", "default": 4, "choices": [[3, "3"], [4, "4"], [5, "5"], [6, "6"]] },
+    { "key": "capture", "label": "Fangen erlaubt", "type": "toggle", "default": true }
+  ]
 }
 ]

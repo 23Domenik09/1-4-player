@@ -51,6 +51,19 @@
   --highlight: #1f7ae0;
   --win: #111418;
 
+  /* Karierte Bretter und Schachfiguren */
+  --square-light: #eef0f3;
+  --square-dark: #a9b3bf;
+  --piece-light: #ffffff;
+  --piece-dark: #2b3038;
+
+  /* Leiterspiel, Kalaha, Domino */
+  --ladder: #a9803f;
+  --snake: #5f9a63;
+  --seed: #7a5a34;
+  --tile-bg: #fdfcf8;
+  --tile-pip: #22262c;
+
   /* Meer (Schiffe versenken) */
   --sea: #d5e3ee;
   --ship: #5d6773;
@@ -67,6 +80,7 @@
 
   /* Bewegung */
   --speed-fast: .14s;
+  --speed-move: .18s;
   --speed: .35s;
 }
 

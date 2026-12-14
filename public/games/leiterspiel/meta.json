@@ -1,0 +1,25 @@
+{
+  "id": "leiterspiel",
+  "order": 8,
+  "name": "Leiterspiel",
+  "symbol": "☷",
+  "categories": ["brett", "wuerfel"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 2300,
+  "short": "Leitern hoch, Schlangen hinunter, zuerst auf Feld 100",
+  "rules": [
+    "Würfle und ziehe deine Figur so viele Felder vorwärts. Wer zuerst auf Feld 100 ankommt, gewinnt.",
+    "Landest du am Fuss einer Leiter, kletterst du sofort hinauf.",
+    "Landest du auf dem Kopf einer Schlange, rutschst du hinunter bis zu ihrem Schwanz.",
+    "Mehrere Figuren dürfen auf demselben Feld stehen.",
+    "Das Ziel: Je nach Einstellung prallst du bei zu hoher Augenzahl von Feld 100 zurück, bleibst stehen oder kommst trotzdem an.",
+    "Hier entscheidet nur der Würfel. Die Stärke der Bots spielt deshalb keine Rolle."
+  ],
+  "options": [
+    { "key": "board", "label": "Brett", "type": "choice", "default": "ruhig", "choices": [["ruhig", "Ausgeglichen"], ["wild", "Viele Schlangen"]] },
+    { "key": "goal", "label": "Zu hohe Augenzahl am Ziel", "type": "choice", "default": "bounce", "choices": [["bounce", "Zurückprallen"], ["wait", "Stehen bleiben"], ["free", "Trotzdem ankommen"]] },
+    { "key": "again", "label": "Bei einer 6 nochmals würfeln", "type": "toggle", "default": true },
+    { "key": "playOut", "label": "Bis zum letzten Platz weiterspielen", "type": "toggle", "default": false }
+  ]
+}

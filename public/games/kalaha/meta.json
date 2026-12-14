@@ -1,0 +1,23 @@
+{
+  "id": "kalaha",
+  "order": 19,
+  "name": "Kalaha",
+  "symbol": "⁙",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "pace": 1900,
+  "short": "Kugeln verteilen und im eigenen Speicher sammeln",
+  "rules": [
+    "Jeder hat sechs Mulden und rechts davon einen Speicher. Leere eine deiner Mulden und verteile die Kugeln einzeln gegen den Uhrzeigersinn.",
+    "Dabei kommt auch in deinen eigenen Speicher eine Kugel, der gegnerische Speicher wird übersprungen.",
+    "Landet die letzte Kugel in deinem Speicher, bist du nochmals dran.",
+    "Landet die letzte Kugel in einer leeren eigenen Mulde und liegen gegenüber Kugeln, fängst du diese samt deiner letzten Kugel.",
+    "Sind alle Mulden einer Seite leer, endet die Partie. Die übrigen Kugeln gehören dem, auf dessen Seite sie liegen.",
+    "Wer mehr Kugeln im Speicher hat, gewinnt."
+  ],
+  "options": [
+    { "key": "seeds", "label": "Kugeln pro Mulde", "type": "choice", "default": 4, "choices": [[3, "3"], [4, "4"], [5, "5"], [6, "6"]] },
+    { "key": "capture", "label": "Fangen erlaubt", "type": "toggle", "default": true }
+  ]
+}

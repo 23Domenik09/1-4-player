@@ -1,0 +1,23 @@
+{
+  "id": "sternhalma",
+  "order": 7,
+  "name": "Sternhalma",
+  "symbol": "✶",
+  "categories": ["brett"],
+  "players": [2, 3, 4],
+  "hidden": false,
+  "pace": 1300,
+  "short": "Mit weiten Sprüngen in die gegenüberliegende Ecke",
+  "rules": [
+    "Bringe alle deine Steine in die gegenüberliegende Ecke des Sterns. Wer das zuerst schafft, gewinnt.",
+    "Pro Zug bewegst du einen Stein: entweder ein Feld weit auf ein freies Nachbarfeld oder mit Sprüngen.",
+    "Ein Sprung führt gerade über einen benachbarten Stein (eigen oder fremd) auf das freie Feld dahinter. Du darfst beliebig viele Sprünge aneinanderreihen. Geschlagen wird nie.",
+    "Steine, die im Ziel sind, dürfen es nicht mehr verlassen. In fremden Ecken darfst du nicht stehen bleiben, aber hindurchspringen.",
+    "Blockiert ein fremder Stein dein Ziel, genügt es, wenn alle Zielfelder besetzt sind und mehr als die Hälfte der Steine dir gehört.",
+    "Wer nicht ziehen kann, setzt automatisch aus. Nach 150 Runden endet die Partie, dann zählt für die Rangliste, wer näher am Ziel ist."
+  ],
+  "options": [
+    { "key": "stones", "label": "Steine pro Person", "type": "choice", "default": 10, "choices": [[10, "10 (klassisch)"], [6, "6 (kurz)"]] },
+    { "key": "playOut", "label": "Bis zum letzten Platz weiterspielen", "type": "toggle", "default": false }
+  ]
+}

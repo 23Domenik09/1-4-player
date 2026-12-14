@@ -1,0 +1,23 @@
+{
+  "id": "muehle",
+  "order": 6,
+  "name": "Mühle",
+  "symbol": "▣",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Drei Steine in eine Reihe bringen und schlagen",
+  "rules": [
+    "Setzen: Beide legen abwechselnd ihre neun Steine auf freie Punkte.",
+    "Ziehen: Danach schiebst du pro Zug einen Stein entlang einer Linie auf den nächsten freien Punkt.",
+    "Springen: Wer nur noch drei Steine hat, darf auf jeden freien Punkt springen (abschaltbar).",
+    "Drei eigene Steine auf einer Linie sind eine Mühle. Wer eine Mühle schliesst, nimmt einen gegnerischen Stein vom Brett.",
+    "Steine in einer Mühle sind geschützt, ausser der Gegner hat nur noch Steine in Mühlen.",
+    "Wer weniger als drei Steine hat oder nicht mehr ziehen kann, verliert.",
+    "Wird 50 Züge lang kein Stein geschlagen, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "fly", "label": "Springen mit drei Steinen", "type": "toggle", "default": true },
+    { "key": "double", "label": "Doppelte Mühle nimmt zwei Steine", "type": "toggle", "default": false }
+  ]
+}

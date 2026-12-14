@@ -1,0 +1,4 @@
+.star { border-radius: var(--radius-m); background: var(--board-bg); }
+.star-lines { fill: none; stroke: var(--board-mark); stroke-width: 5; }
+.star-hole { fill: var(--board-field); stroke: var(--board-line); stroke-width: 4; }
+.star-hole.own { fill: var(--player); fill-opacity: .22; stroke: var(--player); }

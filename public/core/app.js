@@ -159,7 +159,7 @@ root.addEventListener('click', e => { const b = e.target.closest('[data-act]'); 
 
 root.addEventListener('change', e => {
   const c = e.target, key = c.dataset.set; if (!key) return;
-  const value = c.type === 'checkbox' ? c.checked : ['n', 'bots', 'timer', 'filter.n'].includes(key) ? +c.value : c.value;
+  const value = c.type === 'checkbox' ? c.checked : key.startsWith('opt.') ? optionValue(key.slice(4), c.value) : ['n', 'bots', 'timer', 'filter.n'].includes(key) ? +c.value : c.value;
   if (key === 'name') { A.name = cleanName(value); return store.set('name', A.name); }
   if (key.startsWith('filter.')) { A.filter[key.slice(7)] = value; return showHome(); }
   if (A.room) {
@@ -173,6 +173,8 @@ root.addEventListener('change', e => {
   store.set('setup_' + A.meta.id, cfg);
   if (d !== 'name') drawSetup();
 });
+/* Auswahlfelder liefern Text; zurück auf den Wert aus meta.json (der auch eine Zahl sein kann) */
+const optionValue = (key, text) => A.meta.options.find(o => o.key === key).choices.find(c => String(c[0]) === text)[0];
 function setSeat(seats, i, key, value) {
   const s = seats[i];
   if (key === 'name') { s.name = cleanName(value) || 'Spieler ' + (i + 1); return; }

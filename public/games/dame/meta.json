@@ -1,0 +1,25 @@
+{
+  "id": "dame",
+  "order": 4,
+  "name": "Dame",
+  "symbol": "⛁",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Alle gegnerischen Steine schlagen oder blockieren",
+  "rules": [
+    "Steine ziehen ein Feld schräg vorwärts auf ein freies dunkles Feld.",
+    "Steht schräg vor einem Stein ein gegnerischer Stein und das Feld dahinter ist frei, wird er übersprungen und geschlagen. Kann derselbe Stein weiterschlagen, geht der Zug weiter.",
+    "Schlagzwang: Wer schlagen kann, muss schlagen. Ohne Schlagzwang darfst du frei wählen und eine Schlagfolge auch abbrechen.",
+    "Ein Stein, der die letzte Reihe erreicht, wird zur Dame. Damit endet der Zug.",
+    "Die Dame zieht und schlägt schräg in alle Richtungen, je nach Einstellung beliebig weit oder nur ein Feld.",
+    "Wer keine Steine mehr hat oder nicht mehr ziehen kann, verliert.",
+    "Wird 40 Züge lang weder geschlagen noch ein einfacher Stein bewegt, endet die Partie unentschieden."
+  ],
+  "options": [
+    { "key": "mustHit", "label": "Schlagzwang", "type": "toggle", "default": true },
+    { "key": "backHit", "label": "Steine schlagen auch rückwärts", "type": "toggle", "default": false },
+    { "key": "king", "label": "Die Dame zieht", "type": "choice", "default": "weit", "choices": [["weit", "Beliebig weit"], ["kurz", "Nur ein Feld"]] },
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": 8, "choices": [[8, "8 × 8"], [10, "10 × 10"]] }
+  ]
+}

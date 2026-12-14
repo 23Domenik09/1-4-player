@@ -98,7 +98,7 @@ export class Room {
   /* Nächsten Bot-Zug und Zeitlimit planen */
   schedule() {
     const d = this.d, now = this.io.now(), acts = this.game.rules.actors(d.state);
-    d.botAt = acts.some(i => d.seats[i].bot || d.seats[i].auto) ? now + BOT_DELAY : 0;
+    d.botAt = acts.some(i => d.seats[i].bot || d.seats[i].auto) ? now + (this.game.meta.pace || BOT_DELAY) : 0;
     d.deadline = d.timer && acts.some(i => !d.seats[i].bot && !d.seats[i].auto) ? now + d.timer * 1000 : 0;
   }
 

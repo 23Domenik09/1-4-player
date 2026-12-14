@@ -1,0 +1,8 @@
+.chessman { stroke-width: 3; stroke-linejoin: round; }
+.chessman.light { fill: var(--piece-light); stroke: var(--piece-dark); }
+.chessman.dark { fill: var(--piece-dark); stroke: var(--piece-light); }
+.chessman .foot { fill: var(--player); }
+.square-note { fill: var(--text-muted); font: 600 18px var(--font-body); }
+.square-note.file { text-anchor: end; }
+.chess-check { fill: var(--bad); fill-opacity: .45; }
+.no-hints .spot.to .aim, .no-hints .spot.to.full .ring { visibility: hidden; }

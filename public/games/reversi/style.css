@@ -1,0 +1,2 @@
+.reversi-back { fill: var(--board-bg); }
+.reversi-lines { fill: none; stroke: var(--board-line); stroke-width: 3; }

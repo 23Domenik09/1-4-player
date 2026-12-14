@@ -1,0 +1,3 @@
+.mill { border-radius: var(--radius-m); background: var(--board-bg); }
+.mill-line { fill: none; stroke: var(--board-line); stroke-width: 6; }
+.mill-dot { fill: var(--board-line); }

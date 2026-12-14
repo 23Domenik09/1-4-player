@@ -1,0 +1,19 @@
+{
+  "id": "reversi",
+  "order": 15,
+  "name": "Reversi",
+  "symbol": "◐",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Steine einschliessen und umdrehen",
+  "rules": [
+    "Lege abwechselnd einen Stein auf ein freies Feld. Er muss mindestens einen gegnerischen Stein einschliessen.",
+    "Eingeschlossen sind gegnerische Steine, die in gerader Linie (waagrecht, senkrecht oder schräg) lückenlos zwischen dem neuen und einem eigenen Stein liegen. Sie werden alle umgedreht und gehören dann dir.",
+    "Wer keinen Stein legen kann, setzt automatisch aus.",
+    "Kann niemand mehr legen, gewinnt, wer mehr Steine auf dem Brett hat."
+  ],
+  "options": [
+    { "key": "size", "label": "Brettgrösse", "type": "choice", "default": 8, "choices": [[8, "8 × 8 (klassisch)"], [6, "6 × 6 (kurz)"]] }
+  ]
+}

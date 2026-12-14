@@ -39,6 +39,8 @@ export async function openTable(root, session, { onHome }) {
   const name = i => session.players[i].name;
   const ctx = {
     get view() { return session.view; }, get seat() { return session.seat; }, get canAct() { return session.canAct; }, get players() { return session.players; },
+    /* Platz, dessen Seite unten liegen soll (am gemeinsamen Gerät bleibt das Brett stehen) */
+    get home() { const h = session.players.flatMap((p, i) => p.bot ? [] : [i]); return session.online ? session.seat : h.length === 1 ? h[0] : 0; },
     name, legal: () => session.legal(),
     act(a) {
       const err = session.act(a);

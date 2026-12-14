@@ -1,0 +1,22 @@
+{
+  "id": "domino",
+  "order": 17,
+  "name": "Domino",
+  "symbol": "⚅",
+  "categories": ["brett"],
+  "players": [2, 3, 4],
+  "hidden": true,
+  "short": "Steine mit gleicher Augenzahl anlegen",
+  "rules": [
+    "Es gibt 28 Steine mit 0 bis 6 Augen pro Hälfte. Zu zweit bekommt jeder sieben, sonst fünf Steine. Der Rest bildet den verdeckten Vorrat.",
+    "Wer den höchsten Doppelstein hat (sonst den höchsten Stein), beginnt die erste Runde damit.",
+    "Lege reihum einen Stein an ein Ende der Kette. Die Augenzahlen, die sich berühren, müssen gleich sein.",
+    "Wer nicht anlegen kann, zieht so lange vom Vorrat, bis es passt. Ist der Vorrat leer oder das Ziehen ausgeschaltet, passt man.",
+    "Die Runde gewinnt, wer zuerst alle Steine los ist. Können alle nur noch passen, gewinnt, wer am wenigsten Augen auf der Hand hat.",
+    "Wird auf Punkte gespielt, bekommt man für eine gewonnene Runde die Augen aller anderen Hände, abzüglich der eigenen. Die nächste Runde beginnt, wer die letzte gewonnen hat."
+  ],
+  "options": [
+    { "key": "target", "label": "Spielen bis", "type": "choice", "default": 0, "choices": [[0, "Eine Runde"], [50, "50 Punkte"], [100, "100 Punkte"]] },
+    { "key": "draw", "label": "Vom Vorrat ziehen", "type": "toggle", "default": true }
+  ]
+}

@@ -1,0 +1,16 @@
+.domino-table { display: block; width: 100%; max-height: 60vh; border-radius: var(--radius-m); background: var(--board-bg); }
+.domino rect { fill: var(--tile-bg); stroke: var(--player); stroke-width: 4; }
+.domino path { fill: none; stroke: var(--board-line); stroke-width: 4; }
+.domino circle { fill: var(--tile-pip); }
+.domino.newest rect { stroke-width: 8; }
+.domino.fresh { animation: domino-in .3s ease-out; }
+@keyframes domino-in { from { opacity: 0; } }
+.domino.open { cursor: pointer; outline: none; }
+.domino.open rect { fill: var(--highlight); fill-opacity: .3; stroke: var(--highlight); stroke-width: 10; }
+.domino.open:focus-visible rect { fill-opacity: .5; }
+.domino-hand { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.domino-tile { width: 50px; padding: 2px; border: 3px solid transparent; border-radius: var(--radius-m); background: none; cursor: pointer; }
+.domino-tile svg { display: block; width: 100%; }
+.domino-tile:disabled { opacity: .55; cursor: not-allowed; }
+.domino-tile:not(:disabled) { border-color: var(--highlight); }
+.domino-tile.sel { background: var(--highlight); translate: 0 -6px; }

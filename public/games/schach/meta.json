@@ -1,0 +1,21 @@
+{
+  "id": "schach",
+  "order": 5,
+  "name": "Schach",
+  "symbol": "♞",
+  "categories": ["brett"],
+  "players": [2],
+  "hidden": false,
+  "short": "Den gegnerischen König matt setzen",
+  "rules": [
+    "Ziel ist Schachmatt: Der gegnerische König ist angegriffen und kann dem Angriff nicht mehr entkommen. Weiss beginnt.",
+    "Bauern ziehen ein Feld vorwärts, aus der Grundstellung auch zwei, und schlagen schräg. Turm zieht gerade, Läufer schräg, Dame in beide Richtungen, der König ein Feld weit. Der Springer springt zwei Felder gerade und eines zur Seite.",
+    "Rochade: Haben König und Turm noch nicht gezogen und ist der Weg frei, zieht der König zwei Felder zum Turm. Er darf dabei nicht im Schach stehen und kein angegriffenes Feld überqueren. Ziehe dazu den König zwei Felder weit.",
+    "En passant: Zieht ein Bauer zwei Felder und landet neben deinem Bauern, darfst du ihn im nächsten Zug so schlagen, als wäre er nur ein Feld gezogen.",
+    "Umwandlung: Erreicht ein Bauer die letzte Reihe, wählst du Dame, Turm, Läufer oder Springer.",
+    "Remis: Patt, dreimal dieselbe Stellung, 50 Züge ohne Schlagen und Bauernzug oder zu wenig Figuren zum Mattsetzen."
+  ],
+  "options": [
+    { "key": "hints", "label": "Mögliche Züge anzeigen", "type": "toggle", "default": true }
+  ]
+}

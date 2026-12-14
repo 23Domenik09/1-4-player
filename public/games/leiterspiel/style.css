@@ -1,0 +1,14 @@
+.ladders { border-radius: var(--radius-m); background: var(--board-bg); }
+.ladders .square { fill: var(--board-field); stroke: var(--board-line); stroke-width: 2; }
+.ladders .square.dark { fill: var(--square-light); }
+.ladders .square.goal { fill: var(--highlight); fill-opacity: .25; }
+.field-number { fill: var(--text-muted); font: 600 20px var(--font-body); }
+.start-note { fill: var(--text-muted); font: 600 30px var(--font-body); text-anchor: end; }
+.ladder { fill: none; stroke: var(--ladder); stroke-width: 9; stroke-linecap: round; opacity: .85; }
+.snake { fill: none; stroke: var(--snake); stroke-width: 20; stroke-linecap: round; opacity: .8; }
+.snake-head { fill: var(--snake); }
+.snake-eye { fill: var(--surface); }
+.walker { transform: translate(var(--x), var(--y)); transition: transform var(--speed-fast) ease-out; }
+.walker.slide { transition-duration: .5s; }
+.walker .body { fill: var(--player); stroke: var(--surface); stroke-width: 5; }
+.walker-number { fill: var(--surface); font: 700 30px var(--font-title); text-anchor: middle; dominant-baseline: central; }

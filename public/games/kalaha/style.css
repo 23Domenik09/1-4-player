@@ -1,0 +1,10 @@
+.kalaha { display: block; width: min(100%, 900px); height: auto; }
+.kalaha-back { fill: var(--board-bg); }
+.pit { outline: none; }
+.pit-hole { fill: var(--board-field); stroke: var(--player); stroke-width: 4; stroke-opacity: .6; }
+.pit-count { fill: var(--text); font: 700 24px var(--font-title); text-anchor: middle; dominant-baseline: middle; }
+.seed { fill: var(--seed); stroke: var(--player-edge); stroke-width: 1.5; }
+.pit.can { cursor: pointer; }
+.pit.can .pit-hole { stroke: var(--highlight); stroke-width: 6; stroke-opacity: 1; }
+.pit.can:hover .pit-hole, .pit.can:focus-visible .pit-hole { fill: var(--highlight); fill-opacity: .18; }
+.pit.hot .pit-hole { fill: var(--board-mark); }

@@ -4,11 +4,15 @@ import { RuleError, cleanOpts, LEVELS } from '../public/core/rules-kit.js';
 import { Room, GRACE, EMPTY_TTL } from '../public/core/room.js';
 import * as ludo from '../public/games/aergere-dich-nicht/rules.js';
 import * as ships from '../public/games/schiffe-versenken/rules.js';
+import { boardTests } from './brettspiele.js';
 
 const ok = (x, m) => { if (!x) throw new Error(m || 'Erwartung nicht erfüllt'); };
 const eq = (a, b, m) => ok(JSON.stringify(a) === JSON.stringify(b), `${m || 'Wert'}: ${JSON.stringify(a)} statt ${JSON.stringify(b)}`);
 const bad = (fn, m) => { try { fn(); } catch (e) { if (e instanceof RuleError) return; throw e; } throw new Error(m || 'Ungültiger Zug wurde erlaubt'); };
 const prng = seed => () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+
+/* Bei diesen Spielen rechnet die schwere Stufe lange; ganze Partien laufen hier nur mit leicht und mittel */
+const SLOW = ['vier-gewinnt', 'dame', 'schach', 'muehle', 'reversi', 'kalaha'];
 
 export function tests(games) {
   const T = [], t = (name, fn) => T.push([name, fn]);
@@ -111,6 +115,8 @@ export function tests(games) {
     s = S.apply(S.apply(s, 0, { type: 'shoot', c: 80 }), 0, { type: 'shoot', c: 81 }); eq(S.view(s, 0).fleets[1], [line[4]]);
   });
 
+  boardTests({ t, ok, eq, bad, make, games });
+
   /* ---------- Alle Spiele ---------- */
   for (const [id, g] of Object.entries(games)) {
     t(`${g.meta.name}: Bots spielen ganze Partien (alle Spielerzahlen und Einstellungen)`, () => {
@@ -121,7 +127,7 @@ export function tests(games) {
       for (const n of g.meta.players) variants.forEach((opts, k) => {
         let s = g.rules.create(n, cleanOpts(g.meta, opts), 1000 + k, k), steps = 0;
         while (s.phase !== 'end') {
-          const p = g.rules.actors(s)[0], lv = LEVELS[(p + k) % (id === 'vier-gewinnt' ? 2 : 3)][0], view = g.rules.view(s, p);
+          const p = g.rules.actors(s)[0], lv = LEVELS[(p + k) % (SLOW.includes(id) ? 2 : 3)][0], view = g.rules.view(s, p);
           ok(view.rs === undefined, 'Zufallsstand ist sichtbar');
           const l = g.rules.legal(view, p); eq(l, g.rules.legal(s, p), 'Züge aus der Spielersicht');
           const a = g.bot.act(view, p, lv, { rand });
@@ -155,6 +161,12 @@ export function tests(games) {
     const { r, out, join } = setup('schiffe-versenken', { n: 2, opts: { fleet: 'klein' } }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
     r.receive('b', { t: 'act', a: { type: 'place', ships: line } }); r.receive('a', { t: 'act', a: { type: 'place', ships: line } });
     ok(out.a.filter(m => m.view).every(m => !(m.view.fleets[1] || []).length && m.view.rs === undefined)); ok(out.b.filter(m => m.view).every(m => !(m.view.fleets[0] || []).length));
+  });
+  t('Raum: Domino-Hände und Vorrat werden nie verschickt', () => {
+    const { r, out, join } = setup('domino', { n: 2, opts: { target: 50 } }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    for (let i = 0; i < 60 && r.d.status === 'play'; i++) { const s = r.d.state, p = s.cur; r.receive('ab'[p], { t: 'act', a: games.domino.bot.act(games.domino.rules.view(s, p), p, 'normal', { rand: () => .5 }) }); }
+    ok(r.d.state.v > 20, 'Partie läuft nicht');
+    for (const [c, q] of [['a', 1], ['b', 0]]) ok(out[c].filter(m => m.view && m.view.phase !== 'end').every(m => m.view.rs === undefined && [...m.view.hands[q], ...m.view.stock].every(x => x === null)), 'verdeckte Steine verschickt');
   });
   t('Raum: Bots füllen Plätze, Gastgeber entfernt Spieler', () => {
     const { r, tail, last, join, wait } = setup('aergere-dich-nicht', { n: 4, bots: 1 }); join('a'); join('b'); r.receive('b', { t: 'kick', seat: 0 }); ok(r.d.seats[0]);

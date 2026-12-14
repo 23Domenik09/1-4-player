@@ -28,11 +28,11 @@ Ohne Schritt 2 funktionieren Bots und lokales Spiel, der Online-Modus meldet „
 
 | Ordner | Inhalt |
 |---|---|
-| `public/core/` | Gemeinsame Teile: Ablauf, Spieltisch, Online-Raum (`room.js`), Ton, Würfel |
+| `public/core/` | Gemeinsame Teile: Ablauf, Spieltisch, Online-Raum (`room.js`), Ton, Würfel, Brett mit Figuren (`board.js`), Suche für Bots (`search.js`) |
 | `public/games/<spiel>/` | `meta.json` (Name, Regeln, Einstellungen), `rules.js`, `bot.js`, `view.js`, `style.css` |
 | `public/css/theme.css` | Alle Farben, Schriften, Abstände und Rundungen |
 | `public/assets.js` | Eigene Grafiken für Kacheln, Figuren und Würfel |
 | `server/` | Cloudflare-Server, nutzt dieselben `rules.js` und `bot.js` |
 | `test/` | Tests für Regeln, Bots und Online-Raum |
 
-Neues Spiel: Ordner unter `public/games/` anlegen. `build.mjs` trägt es auf GitHub automatisch in `games/index.json` und `server/games.js` ein.
+In `meta.json` verlängert `pace` (Millisekunden) die Pause der Bots bei Spielen mit langen Bewegungen. unter `public/games/` anlegen. `build.mjs` trägt es auf GitHub automatisch in `games/index.json` und `server/games.js` ein.
