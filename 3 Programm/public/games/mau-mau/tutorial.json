@@ -1,0 +1,10 @@
+{
+  "seed": 8, "n": 2,
+  "steps": [
+    { "t": "Unten siehst du deine Karten. Wer sie zuerst los ist, gewinnt. Legen darfst du, was in Farbe oder Wert zur obersten Karte der Ablage passt." },
+    { "t": "Die passenden Karten sind hervorgehoben. Tippe auf eine davon.", "w": "play" },
+    { "t": "Bei einer 7 muss der Nächste zwei Karten ziehen, ausser er legt selbst eine 7. Bei einer 8 setzt er aus." },
+    { "t": "Ein Bube passt auf fast alles, und du wünschst dir damit eine Farbe. Lege wieder eine Karte. Passt keine, tippe auf «Karte ziehen».", "w": ["play", "draw"] },
+    { "t": "Wichtig: Hast du noch zwei Karten, tippe zuerst auf «Mau» und lege dann. Wer es vergisst, zieht zwei Strafkarten." }
+  ]
+}

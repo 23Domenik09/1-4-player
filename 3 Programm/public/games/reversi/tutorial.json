@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Du schliesst gegnerische Steine zwischen zwei eigenen ein. Dann werden sie umgedreht und gehören dir." },
+    { "t": "Die möglichen Felder sind markiert. Tippe auf eines davon.", "w": "place" },
+    { "t": "Eingeschlossen wird waagrecht, senkrecht und schräg, auch in mehrere Richtungen gleichzeitig. Wer nicht legen kann, setzt aus." },
+    { "t": "Viele Steine am Anfang sind nicht wichtig, sie wechseln noch oft die Farbe. Lege noch einen Stein.", "w": "place" },
+    { "t": "Steine in den Ecken können nie mehr umgedreht werden. Hole sie dir und meide die Felder direkt daneben. Am Schluss zählt, wer mehr Steine hat." }
+  ]
+}

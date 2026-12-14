@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Dir gehören die sechs Mulden unten und der grosse Speicher rechts. Wer am Schluss mehr Kugeln im Speicher hat, gewinnt." },
+    { "t": "Tippe auf die dritte Mulde von links. Ihre Kugeln werden einzeln auf die nächsten Mulden verteilt.", "w": "sow" },
+    { "t": "Landet die letzte Kugel genau in deinem Speicher, bist du nochmals dran. Wähle die nächste Mulde, sobald du an der Reihe bist.", "w": "sow" },
+    { "t": "Endet dein Zug in einer leeren eigenen Mulde, fängst du alle Kugeln gegenüber. Im gegnerischen Speicher landet nie eine Kugel von dir." },
+    { "t": "Ist eine Seite leer, endet die Partie. Zähle vor jedem Zug die Kugeln: So findest du Züge, die im Speicher enden." }
+  ]
+}

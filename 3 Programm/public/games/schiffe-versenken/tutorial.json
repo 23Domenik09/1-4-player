@@ -1,0 +1,10 @@
+{
+  "seed": 1, "opts": { "fleet": "klein" },
+  "steps": [
+    { "t": "Stelle zuerst deine Flotte auf. Tippe auf ein Schiff und dann auf ein freies Feld. Nochmals tippen dreht es. Passt alles, tippe auf «Flotte ist bereit».", "w": "place" },
+    { "t": "Jetzt suchst du die gegnerische Flotte. Tippe auf ein beliebiges Feld im Meer deines Gegners.", "w": "shoot" },
+    { "t": "Wasser heisst daneben, dann schiesst dein Gegner. Bei einem Treffer darfst du gleich nochmals schiessen." },
+    { "t": "Schiess nochmals. Tipp: Nach einem Treffer liegt der Rest des Schiffs direkt daneben, waagrecht oder senkrecht.", "w": "shoot" },
+    { "t": "Schiffe berühren sich nie. Rund um ein versenktes Schiff ist also überall Wasser. Wer zuerst alle Schiffe versenkt, gewinnt." }
+  ]
+}

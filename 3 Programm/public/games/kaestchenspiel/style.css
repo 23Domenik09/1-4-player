@@ -1,0 +1,13 @@
+.boxes-back { fill: var(--surface); }
+.box rect { fill: transparent; }
+.box text { text-anchor: middle; font: 700 44px var(--font-title); fill: var(--player-text, var(--accent-text)); }
+.box.won rect { fill: var(--player); animation: piece-new .25s ease-out; transform-origin: 50px 50px; }
+.box-line { outline: none; }
+.box-line .area { fill: transparent; }
+.box-line line { stroke: var(--board-line); stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; pointer-events: none; }
+.box-line.can { cursor: pointer; }
+.box-line.can:hover line, .box-line.can:focus-visible line { stroke: var(--highlight); stroke-width: 12; stroke-dasharray: none; }
+.box-line.drawn line { stroke: var(--player); stroke-width: 12; stroke-dasharray: none; }
+.box-line.drawn .area { pointer-events: none; }
+.box-line.last line { stroke-width: 20; }
+.box-dot { fill: var(--text); pointer-events: none; }

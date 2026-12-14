@@ -1,0 +1,11 @@
+{
+  "seed": 41, "n": 2,
+  "steps": [
+    { "t": "Bringe deine vier Figuren vom Haus einmal rund um das Brett ins Ziel. Tippe auf «Würfeln».", "w": "roll" },
+    { "t": "Eine 6! Nur damit kommt eine Figur aus dem Haus. Tippe auf eine deiner markierten Figuren.", "w": "move" },
+    { "t": "Deine Figur steht auf dem Startfeld. Nach einer 6 darfst du nochmals würfeln.", "w": "roll" },
+    { "t": "Tippe auf deine Figur. Sie zieht so viele Felder vorwärts, wie der Würfel zeigt.", "w": "move" },
+    { "t": "Landest du genau auf einer gegnerischen Figur, muss sie zurück ins Haus. Das kann auch dir passieren." },
+    { "t": "Ist keine Figur unterwegs, hast du drei Versuche für eine 6. Wer zuerst alle vier Figuren im Ziel hat, gewinnt." }
+  ]
+}

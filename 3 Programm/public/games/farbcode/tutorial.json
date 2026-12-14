@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Lege zuerst deinen eigenen Geheimcode fest: Tippe unten auf vier Farben und dann auf «Code festlegen». Dein Gegner versucht, ihn zu knacken.", "w": "set" },
+    { "t": "Jetzt rätst du den Code des Gegners. Wähle vier Farben, zum Beispiel zweimal zwei gleiche, und tippe auf «Prüfen».", "w": "guess" },
+    { "t": "Neben deinem Versuch stehen Hinweise. Voller Punkt: richtige Farbe am richtigen Platz. Leerer Ring: richtige Farbe am falschen Platz." },
+    { "t": "Die Reihenfolge der Punkte verrät nicht, welche Farbe gemeint ist. Ändere deinen Versuch so, dass er zu den Hinweisen passt.", "w": "guess" },
+    { "t": "Wer den Code mit weniger Versuchen knackt, gewinnt. Tipp: Behalte, was schon gestimmt hat, und teste pro Versuch nur wenig Neues." }
+  ]
+}

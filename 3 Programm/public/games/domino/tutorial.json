@@ -1,0 +1,10 @@
+{
+  "seed": 1, "n": 2,
+  "steps": [
+    { "t": "Du hast den höchsten Doppelstein und beginnst. Tippe auf den hervorgehobenen Stein.", "w": "play" },
+    { "t": "Reihum wird an einem der beiden Enden der Kette angelegt. Die Zahlen, die sich berühren, müssen gleich sein." },
+    { "t": "Tippe auf einen passenden Stein. Passt er an beide Enden, wählst du, wo er hinkommt. Passt keiner, ziehst du vom Vorrat.", "w": ["play", "draw"] },
+    { "t": "Wer zuerst alle Steine gelegt hat, gewinnt. Geht bei niemandem mehr etwas, gewinnt, wer am wenigsten Augen übrig hat." },
+    { "t": "Lege schwere Steine und Doppelsteine früh. Und behalte möglichst viele verschiedene Zahlen auf der Hand." }
+  ]
+}

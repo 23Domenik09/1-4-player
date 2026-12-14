@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Deine Steine liegen unten. Sie ziehen schräg vorwärts, immer ein Feld weit und nur auf dunkle Felder." },
+    { "t": "Tippe auf einen markierten Stein und dann auf das Zielfeld.", "w": "move" },
+    { "t": "Steht schräg vor dir ein gegnerischer Stein und ist das Feld dahinter frei, springst du darüber und schlägst ihn. Geht danach noch ein Sprung, schlägst du weiter." },
+    { "t": "Wer schlagen kann, muss schlagen. So kannst du den Gegner auch in eine Falle locken. Mache noch einen Zug.", "w": "move" },
+    { "t": "Erreicht ein Stein die letzte Reihe, wird er zur Dame. Sie zieht schräg in alle Richtungen und beliebig weit. Wer keinen Zug mehr hat, verliert." }
+  ]
+}

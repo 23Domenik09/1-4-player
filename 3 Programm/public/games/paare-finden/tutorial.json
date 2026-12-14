@@ -1,0 +1,10 @@
+{
+  "seed": 1, "n": 2, "opts": { "pairs": 8 },
+  "steps": [
+    { "t": "Jedes Bild liegt zweimal verdeckt auf dem Tisch. Tippe auf eine Karte, um sie aufzudecken.", "w": "flip" },
+    { "t": "Merke dir das Bild und seinen Platz. Decke jetzt eine zweite Karte auf.", "w": "flip" },
+    { "t": "Passen beide zusammen, gehört das Paar dir und du bist nochmals dran. Sonst werden sie wieder verdeckt." },
+    { "t": "Schau auch dem Gegner zu und merke dir seine Karten. Decke die nächste Karte auf, sobald du dran bist.", "w": "flip" },
+    { "t": "Tipp: Decke zuerst eine unbekannte Karte auf. Kennst du ihr Gegenstück schon, hast du ein sicheres Paar. Wer am meisten Paare hat, gewinnt." }
+  ]
+}

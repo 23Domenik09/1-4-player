@@ -1,0 +1,11 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Du spielst Weiss und beginnst. Tippe auf den Bauern vor deinem König und dann auf das Feld zwei Reihen weiter vorne.", "w": "move" },
+    { "t": "Beim Antippen siehst du immer, wohin eine Figur ziehen darf. Turm: gerade. Läufer: schräg. Dame: beides. König: ein Feld weit." },
+    { "t": "Der Springer springt zwei Felder gerade und eines zur Seite, auch über andere Figuren. Ziehe jetzt einen Springer Richtung Mitte.", "w": "move" },
+    { "t": "Du schlägst, indem du auf das Feld einer gegnerischen Figur ziehst. Nur Bauern schlagen anders, als sie ziehen: schräg nach vorne." },
+    { "t": "Wird dein König angegriffen, steht er im Schach. Du musst ihn wegziehen, schützen oder den Angreifer schlagen. Geht nichts davon, ist er matt und die Partie verloren." },
+    { "t": "Bringe am Anfang Springer und Läufer ins Spiel und sichere deinen König mit der Rochade: Ziehe ihn dazu zwei Felder zum Turm." }
+  ]
+}

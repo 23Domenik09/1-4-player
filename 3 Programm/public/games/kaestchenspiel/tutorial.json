@@ -1,0 +1,10 @@
+{
+  "seed": 1, "n": 2, "opts": { "size": 4 },
+  "steps": [
+    { "t": "Tippe zwischen zwei benachbarte Punkte, um eine Linie zu ziehen.", "w": "line" },
+    { "t": "Abwechselnd kommt eine Linie dazu. Wer die vierte Seite eines Kästchens zieht, bekommt es. Ziehe noch eine Linie.", "w": "line" },
+    { "t": "Nach einem Kästchen bist du gleich nochmals dran. So kannst du mehrere hintereinander schliessen." },
+    { "t": "Vorsicht: Hat ein Kästchen schon drei Linien, schliesst es der Gegner. Ziehe darum möglichst keine dritte Linie.", "w": "line" },
+    { "t": "Sind alle Linien gezogen, gewinnt, wer mehr Kästchen hat." }
+  ]
+}

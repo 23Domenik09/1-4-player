@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Bringe drei eigene Zeichen in eine Reihe: waagrecht, senkrecht oder schräg. Beginne mit dem Feld in der Mitte.", "w": "place" },
+    { "t": "Die Mitte gehört zu vier möglichen Reihen und ist darum das beste Feld. Setze dein zweites Zeichen.", "w": "place" },
+    { "t": "Hat der Gegner zwei in einer Reihe, setze auf das dritte Feld. Sonst baue deine eigene Reihe weiter.", "w": "place" },
+    { "t": "Gut gespielt endet es oft unentschieden. Mehr zu überlegen gibt es bei «Ultimate 9 × 9»: neun kleine Bretter in einem grossen." },
+    { "t": "Dort bestimmt dein Feld, auf welchem Brett der Gegner als Nächstes setzen muss. Du findest diese Variante unter den Hausregeln." }
+  ]
+}

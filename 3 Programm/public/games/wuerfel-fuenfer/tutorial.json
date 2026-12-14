@@ -1,0 +1,11 @@
+{
+  "seed": 6, "n": 2,
+  "steps": [
+    { "t": "Sammle mit fünf Würfeln möglichst viele Punkte. Tippe auf «Würfeln».", "w": "roll" },
+    { "t": "Tippe die drei gleichen Würfel an, um sie zu behalten. Würfle dann die anderen nochmals.", "w": "roll" },
+    { "t": "Du darfst dreimal würfeln, musst aber nicht. Trage dann dein Ergebnis ein: Tippe in deiner Spalte auf eine der Punktzahlen.", "w": "score" },
+    { "t": "Jedes Feld darfst du nur einmal benutzen. Passt ein Wurf nirgends, musst du ein Feld mit 0 Punkten streichen." },
+    { "t": "Oben zählen nur die Würfel mit der passenden Zahl. Kommst du dort auf 63 Punkte, gibt es 35 dazu. Das schaffst du mit drei Gleichen pro Feld." },
+    { "t": "Sind alle 13 Felder voll, gewinnt die höchste Summe. «Chance» passt immer und ist gut für einen schlechten Wurf." }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "seed": 141, "opts": { "target": 0 },
+  "steps": [
+    { "t": "Du spielst mit dem Partner gegenüber gegen die zwei anderen. Das Team, das in den Stichen mehr Punkte sammelt, gewinnt." },
+    { "t": "Du darfst ansagen. Wähle als Trumpf die Farbe, von der du viele Karten hast. Oder schiebe, dann wählt dein Partner.", "w": ["trump", "push"] },
+    { "t": "Trumpf sticht alle anderen Farben. Spiele jetzt eine Karte aus, zum Beispiel ein Ass.", "w": "play" },
+    { "t": "Alle legen eine Karte, die stärkste gewinnt den Stich. Wer ihn macht, spielt als Nächster aus." },
+    { "t": "Die ausgespielte Farbe musst du angeben, wenn du sie hast. Stechen mit Trumpf darfst du immer. Spielbare Karten sind hervorgehoben.", "w": "play" },
+    { "t": "Die stärksten Karten im Trumpf sind der Under (20 Punkte) und die Neun (14). Obenabe sticht die höchste Karte der Farbe, Undenufe die tiefste." }
+  ]
+}

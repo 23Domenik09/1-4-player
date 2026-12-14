@@ -1,0 +1,10 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Bringe vier eigene Steine in eine Reihe. Tippe auf eine Spalte, zum Beispiel in der Mitte. Dein Stein fällt bis ganz nach unten.", "w": "drop" },
+    { "t": "Nun legt dein Gegner. Lege danach deinen zweiten Stein neben oder auf den ersten.", "w": "drop" },
+    { "t": "Es zählen Reihen waagrecht, senkrecht und schräg. Steine in der Mitte passen in die meisten Reihen." },
+    { "t": "Schau vor jedem Zug: Hat dein Gegner schon drei in einer Reihe? Dann versperre ihm das vierte Feld. Lege noch einen Stein.", "w": "drop" },
+    { "t": "Am stärksten ist eine Stellung, in der du an zwei Orten gewinnen kannst. Der Gegner kann nur einen davon versperren." }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 5, "n": 2, "opts": { "rounds": 1 },
+  "steps": [
+    { "t": "Gesucht ist ein Wort. Jeder Strich steht für einen Buchstaben, darüber siehst du das Thema." },
+    { "t": "Tippe auf einen Buchstaben. Tipp: E, N, I, R und S kommen in deutschen Wörtern am häufigsten vor.", "w": "letter" },
+    { "t": "Jeder Treffer bringt einen Punkt, und du bist nochmals dran. Kommt der Buchstabe nicht vor, wächst das Männchen und der Nächste rät." },
+    { "t": "Rate weiter. Kennst du das Wort schon? Dann tippe es unten ins Feld und wähle «Raten».", "w": ["letter", "solve"] },
+    { "t": "Wer das Wort löst, bekommt drei Punkte extra. Ist das Männchen fertig, bevor das Wort gelöst ist, geht die Runde verloren." }
+  ]
+}

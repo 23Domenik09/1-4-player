@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Tests</title>
+<pre id="out">Läuft …</pre>
+<script type="module">
+/* Dieselben Tests wie test/run.mjs, ohne Node.js im Browser */
+import { tests } from './all.js';
+import { ASSETS } from '../public/assets.js';
+const metas = await (await fetch('../public/games/index.json')).json(), games = {}, out = document.getElementById('out');
+for (const meta of metas) { const g = id => import(`../public/games/${meta.id}/${id}.js`); games[meta.id] = { meta, rules: (await g('rules')).default, bot: (await g('bot')).default }; games[meta.id].tutorial = await (await fetch(`../public/games/${meta.id}/tutorial.json`)).json(); if (meta.data) games[meta.id].rules.load(await (await fetch(`../public/games/${meta.id}/${meta.data}`)).json()); }
+let failed = 0; const lines = [];
+for (const [name, fn] of tests(games)) { const t = performance.now(); try { await fn(); lines.push(`✓ ${name} (${Math.round(performance.now() - t)} ms)`); } catch (e) { failed++; lines.push(`✗ ${name}\n   ${e.stack}`); } }
+const missing = (await Promise.all(Object.values(ASSETS).map(async f => (await fetch('../public/' + f)).ok ? '' : f))).filter(Boolean);
+if (missing.length) { failed++; lines.push('✗ Bilder fehlen: ' + missing.join(', ')); } else lines.push('✓ Alle eingetragenen Bilder sind da');
+out.textContent = lines.join('\n') + '\n\n' + (failed ? failed + ' Fehler' : 'ALLES OK');
+</script>
+</html>

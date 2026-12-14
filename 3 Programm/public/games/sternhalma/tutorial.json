@@ -1,0 +1,10 @@
+{
+  "seed": 1, "n": 2, "opts": { "stones": 6 },
+  "steps": [
+    { "t": "Deine Steine starten unten. Bringe sie alle in die Ecke gegenüber, bevor es dem Gegner gelingt." },
+    { "t": "Tippe auf einen deiner vorderen Steine und dann auf ein markiertes Feld.", "w": "move" },
+    { "t": "Statt ein Feld weit zu ziehen, darfst du über einen benachbarten Stein springen, egal wem er gehört. Geschlagen wird nie." },
+    { "t": "Mehrere Sprünge hintereinander zählen als ein Zug. Suche einen Stein, der springen kann, und ziehe ihn.", "w": "move" },
+    { "t": "Baue eine Leiter aus Steinen, über die du weit springst. Und lass keinen Stein allein hinten zurück." }
+  ]
+}

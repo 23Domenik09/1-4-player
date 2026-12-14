@@ -1,0 +1,11 @@
+{
+  "seed": 1,
+  "steps": [
+    { "t": "Das Spiel beginnt mit dem Setzen. Tippe auf einen freien Punkt, um deinen ersten Stein zu legen.", "w": "place" },
+    { "t": "Drei eigene Steine auf einer Linie sind eine Mühle. Setze deinen zweiten Stein auf dieselbe Linie.", "w": "place" },
+    { "t": "Schliesst du eine Mühle, nimmst du einen gegnerischen Stein vom Brett. Setze den dritten Stein, oder versperre dem Gegner seine Mühle.", "w": "place" },
+    { "t": "Steine in einer Mühle sind geschützt. Tippe nach deiner Mühle einfach auf einen der markierten Steine." },
+    { "t": "Haben beide neun Steine gesetzt, schiebst du pro Zug einen Stein auf den nächsten freien Punkt. Mit nur noch drei Steinen darfst du springen." },
+    { "t": "Wer weniger als drei Steine hat oder nicht mehr ziehen kann, verliert. Tipp: Eine Mühle kannst du öffnen und wieder schliessen." }
+  ]
+}

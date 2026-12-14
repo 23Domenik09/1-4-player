@@ -1,0 +1,10 @@
+{
+  "seed": 2, "n": 2, "opts": { "count": 5, "level": "leicht" },
+  "steps": [
+    { "t": "Lies die Frage und tippe auf die richtige Antwort. Nur eine stimmt.", "w": ["answer", "pass"] },
+    { "t": "Haben alle geantwortet, erscheint die Lösung. Leichte Fragen geben einen Punkt, mittlere zwei und schwere drei." },
+    { "t": "Weiter geht es mit der nächsten Frage. Mit «Weiss nicht» verzichtest du auf die Antwort.", "w": ["answer", "pass"] },
+    { "t": "Beim Einrichten kannst du die Spielart ändern. «Buzzer»: Wer zuerst drückt, antwortet, aber falsch kostet einen Punkt. «Reihum»: Jeder bekommt eigene Fragen." },
+    { "t": "Wer am Schluss am meisten Punkte hat, gewinnt." }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "seed": 1, "n": 2,
+  "steps": [
+    { "t": "Wer zuerst auf Feld 100 steht, gewinnt. Tippe auf «Würfeln», deine Figur zieht von selbst.", "w": "roll" },
+    { "t": "Glück gehabt: Feld 4 ist der Fuss einer Leiter. Du kletterst sofort hinauf bis Feld 25." },
+    { "t": "Würfle wieder, sobald du an der Reihe bist. Bei einer 6 darfst du gleich nochmals.", "w": "roll" },
+    { "t": "Landest du auf dem Kopf einer Schlange, rutschst du hinunter bis zu ihrem Schwanz." },
+    { "t": "Auf Feld 100 musst du genau landen. Ist die Zahl zu hoch, prallst du am Ziel ab und gehst wieder zurück." }
+  ]
+}
