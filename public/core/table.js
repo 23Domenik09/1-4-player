@@ -10,11 +10,13 @@ import { $, html, esc, toast, dialog, closeDialog } from './util.js';
 import { Snd } from './sound.js';
 import { loadView } from './games.js';
 import { EMOJIS } from './room.js';
+import { preload } from '../assets.js';
 
 export const soundLabel = () => Snd.on ? 'Ton: an' : 'Ton: aus';
 export const rulesHTML = meta => `<h2>${esc(meta.name)} – Regeln</h2><ul class="rules">${meta.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`;
 
-export async function openTable(root, session, { onHome }) {
+export async function openTable(root, session, { onHome, coach }) {
+  preload(session.meta.id);
   const mod = await loadView(session.meta.id);
   let view = null, gen = -1, lastEv = 0, wasMine = false, endT = null;
 
@@ -29,6 +31,7 @@ export async function openTable(root, session, { onHome }) {
     <div class="cover" hidden></div></section>`;
   const el = { players: $('.players', root), prompt: $('.prompt', root), board: $('.board', root), log: $('.log', root), cover: $('.cover', root), sound: $('[data-t=sound]', root) };
   el.sound.textContent = soundLabel();
+  if (coach) el.players.after(coach.el);
   root.firstElementChild.addEventListener('click', e => {
     const b = e.target.closest('[data-t],[data-emoji]'); if (!b) return;
     if (b.dataset.emoji) session.emoji(b.dataset.emoji);
@@ -50,6 +53,7 @@ export async function openTable(root, session, { onHome }) {
     act(a, p) {
       const err = session.act(a, p);
       if (err) { toast(err, true); Snd.bad(); return false; }
+      if (coach) coach.done(a.type);
       if (session.online) render(); // Eingabe bis zur Antwort des Servers sperren
       return true;
     }
@@ -112,9 +116,9 @@ export async function openTable(root, session, { onHome }) {
     const title = teams ? `${top.map(name).join(' und ')} gewinnen!` : top.length > 1 ? 'Unentschieden' : `${name(top[0])} gewinnt!`;
     let rank = 1;
     const rows = places.map(g => { const r = rank; rank += teams ? 1 : g.length; return g.map(i => `<li class="p${i}"><b>${r}.</b><span class="dot"></span>${esc(name(i))}</li>`).join(''); }).join('');
-    const btns = [['Brett ansehen'], ['Zurück zur Übersicht', onHome]];
+    const btns = session.practice ? [['Richtige Partie starten', onHome, 'primary'], ['Brett ansehen']] : [['Brett ansehen'], ['Zurück zur Übersicht', onHome]];
     if (session.canRematch) btns.unshift(['Revanche', () => session.rematch(), 'primary']);
-    dialog(`<h2>${esc(title)}</h2><ol class="ranking">${rows}</ol>${session.canRematch ? '' : '<p class="muted">Der Gastgeber kann eine Revanche starten.</p>'}`, btns);
+    dialog(`<h2>${esc(title)}</h2><ol class="ranking">${rows}</ol>${session.canRematch || session.practice ? '' : '<p class="muted">Der Gastgeber kann eine Revanche starten.</p>'}`, btns);
     Snd.win();
   }
 

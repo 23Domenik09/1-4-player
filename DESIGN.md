@@ -1,6 +1,6 @@
 # Neues Design für 1-4 Player
 
-Diese Anleitung ist für die Überarbeitung mit ChatGPT (oder einem anderen Werkzeug) gedacht. Das Aussehen ist vom Spielablauf getrennt: Für ein neues Design muss keine Spielregel angefasst werden.
+Diese Anleitung ist für die Überarbeitung mit ChatGPT (oder einem anderen Werkzeug) gedacht. Fertige Prompts für den Stil und jedes einzelne Bild stehen in [DESIGN-PROMPTS.md](DESIGN-PROMPTS.md). Das Aussehen ist vom Spielablauf getrennt: Für ein neues Design muss keine Spielregel angefasst werden.
 
 ## In drei Schritten
 
@@ -14,11 +14,12 @@ Diese Anleitung ist für die Überarbeitung mit ChatGPT (oder einem anderen Werk
 |---|---|---|
 | `public/css/theme.css` | ja, zuerst | alle Farben, Schriften, Abstände, Rundungen, Schatten, Tempo |
 | `public/assets.js` | ja | Liste der eigenen Bilder |
-| `public/img/` | ja (neu anlegen) | Bilddateien |
+| `public/img/` | ja | Bilddateien (`svg/` Figuren, Steine, Würfel; `karten/` Spielkarten) |
 | `public/css/layout.css` | ja | Aufbau der Seite und gemeinsame Bausteine |
 | `public/games/*/style.css` | ja | Aussehen eines einzelnen Spiels |
 | `public/config.js` | nur `name` | Name der Seite |
 | `public/games/*/meta.json` | nur `symbol`, `short` | Zeichen und Kurztext auf der Kachel |
+| `public/games/*/tutorial.json` | nur die Texte unter `t` | Schritte des Tutorials |
 | `rules.js`, `bot.js`, `view.js`, `core/`, `server/`, `test/` | **nein** | Spielablauf, Bots, Online, Tests |
 
 ## Feste Regeln
@@ -40,9 +41,9 @@ Damit nach dem Redesign alles weiter funktioniert:
 | Gruppe | Variablen |
 |---|---|
 | Schrift | `--font-body`, `--font-title`, `--text-s`, `--text-m`, `--text-l`, `--text-xl` |
-| Flächen und Text | `--bg`, `--bg-image`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--accent`, `--accent-text`, `--ok`, `--bad`, `--overlay` |
+| Flächen und Text | `--bg`, `--bg-image`, `--bg-text`, `--bg-text-muted` (Schrift direkt auf dem Hintergrund), `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--accent`, `--accent-text`, `--ok`, `--bad`, `--overlay` |
 | Abstände, Form | `--space-1` bis `--space-6`, `--radius-s`, `--radius-m`, `--radius-pill`, `--shadow`, `--focus` |
-| Spieler | `--player1-color` bis `--player4-color`, `--player-edge` |
+| Spieler | `--player1-color` bis `--player4-color`, `--player-edge`, `--player-text` (Schrift auf der Spielerfarbe) |
 | Alle Bretter | `--board-bg`, `--board-line`, `--board-field`, `--board-mark`, `--highlight`, `--win` |
 | Dame, Schach | `--square-light`, `--square-dark`, `--piece-light`, `--piece-dark` |
 | Leiterspiel, Kalaha, Domino | `--ladder`, `--snake`, `--seed`, `--tile-bg`, `--tile-pip` |
@@ -61,17 +62,13 @@ Gut zu wissen:
 
 ## Eigene Bilder
 
-In `public/assets.js` eintragen, Pfad ab dem Ordner `public`:
+Alle Bilder sind in `public/assets.js` eingetragen. Ein Bild austauschen: neue Datei mit demselben Namen nach `public/img/` legen, fertig. Ganze Reihen trägt dort eine Zeile `row(…)` ein; der Dateiname ist der Schlüssel mit Bindestrichen (`schach.weiss.dame` → `schach-weiss-dame.svg`). Ein einzelnes Bild mit anderem Namen:
 
 ```js
-export const ASSETS = {
-  'spiel.schach': 'img/kachel-schach.webp',
-  'figur.1': 'img/figur-rot.svg',
-  'karte.rueckseite': 'img/karte-rueckseite.webp'
-};
+ASSETS['figur.1'] = 'img/meine-figur.webp'; // Pfad ab dem Ordner public
 ```
 
-Fehlt ein Eintrag, zeichnet die Seite die einfache Form. Man kann also Bild für Bild umstellen.
+Fehlt ein Eintrag, zeichnet die Seite die einfache Form. Ist ein Eintrag da, aber die Datei fehlt, meldet das der Test.
 
 | Schlüssel | Anzahl | Format | Verwendung |
 |---|---|---|---|
@@ -97,7 +94,8 @@ Am besten eignen sich SVG oder WebP, möglichst unter 100 KB pro Bild. Nur eigen
 | Knöpfe, Felder | `.btn` (`.primary`, `.big`, `.icon`), `.input`, `.select`, `.choice`, `.toggle`, `.tag` |
 | Flächen | `.app`, `.panel`, `.narrow`, `.bar`, `.row` |
 | Startseite | `.home-tools`, `.join`, `.more`, `.games`, `.game-tile`, `.game-art` |
-| Einrichten, Warteraum | `.seats`, `.seat`, `.room-code` |
+| Einrichten, Warteraum | `.coach-offer` (Tutorial starten), `.seats`, `.seat`, `.room-code` |
+| Tutorial | `.coach` (`.waiting` = wartet auf einen Zug), `.coach-text`, `.coach-count` |
 | Spieltisch | `.table`, `.players`, `.player` (`.active` = ist dran), `.prompt`, `.board`, `.score`, `.log`, `.emojis`, `.bubble`, `.cover` (Gerät weitergeben) |
 | Bretter mit Figuren | `.field-board`, `.square`, `.piece`, `.stone`, `.spot` (`.from` = wählbar, `.sel` = gewählt, `.to` = Ziel), `.last` (letzter Zug) |
 | Würfel, Karten | `.die`, `.card` (`.back`, `.sel`), `.suit`, `.hand` |

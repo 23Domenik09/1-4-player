@@ -4,25 +4,27 @@
 
   /* Schriften */
   --font-body: system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-title: var(--font-body);
+  --font-title: "Palatino Linotype", Palatino, "Book Antiqua", "Times New Roman", serif;
   --text-s: .875rem;
   --text-m: 1rem;
   --text-l: 1.25rem;
   --text-xl: 1.75rem;
 
   /* Flächen und Text */
-  --bg: #f2f3f5;
-  --bg-image: none; /* z. B. url(../img/hintergrund.webp) */
-  --surface: #ffffff;
-  --surface-2: #e8eaee;
-  --border: #c9cdd4;
-  --text: #22262c;
-  --text-muted: #5b636e;
-  --accent: #3b5b7a;
+  --bg: #2d4a3a;
+  --bg-image: linear-gradient(rgba(24, 46, 34, .5), rgba(24, 46, 34, .5)), url(../img/hintergrund.webp); /* dunkler Schleier, damit die Schrift lesbar bleibt */
+  --bg-text: #fbf3e0; /* Schrift direkt auf dem Hintergrund */
+  --bg-text-muted: #e6dcc2;
+  --surface: #fbf6ea;
+  --surface-2: #efe3ca;
+  --border: #c9b592;
+  --text: #302b27;
+  --text-muted: #655443;
+  --accent: #7a4a24;
   --accent-text: #ffffff;
-  --ok: #2c7a4b;
-  --bad: #b3362b;
-  --overlay: rgba(20, 24, 30, .5);
+  --ok: #2b6b45;
+  --bad: #a5322a;
+  --overlay: rgba(24, 20, 14, .6);
 
   /* Abstände und Rundungen */
   --space-1: .25rem;
@@ -34,7 +36,7 @@
   --radius-s: 6px;
   --radius-m: 10px;
   --radius-pill: 999px;
-  --shadow: 0 1px 3px rgba(20, 24, 30, .18);
+  --shadow: 0 2px 6px rgba(30, 20, 10, .35);
   --focus: 3px solid #1f7ae0;
 
   /* Spieler */
@@ -45,47 +47,47 @@
   --player-edge: rgba(0, 0, 0, .45);
 
   /* Bretter */
-  --board-bg: #dfe2e7;
-  --board-line: #8b929d;
-  --board-field: #ffffff;
-  --board-mark: #b9c0ca;
+  --board-bg: #dcbb8a;
+  --board-line: #7a5634;
+  --board-field: #f8eeda;
+  --board-mark: #b48b5b;
   --highlight: #1f7ae0;
   --win: #111418;
 
   /* Karierte Bretter und Schachfiguren */
-  --square-light: #eef0f3;
-  --square-dark: #a9b3bf;
-  --piece-light: #ffffff;
-  --piece-dark: #2b3038;
+  --square-light: #f0dfbd;
+  --square-dark: #b5834f;
+  --piece-light: #f2ebdd;
+  --piece-dark: #302b27;
 
   /* Leiterspiel, Kalaha, Domino */
-  --ladder: #a9803f;
-  --snake: #5f9a63;
-  --seed: #7a5a34;
-  --tile-bg: #fdfcf8;
-  --tile-pip: #22262c;
+  --ladder: #8a5a2b;
+  --snake: #3f8750;
+  --seed: #8a2f2a;
+  --tile-bg: #f8f1e0;
+  --tile-pip: #302b27;
 
   /* Meer (Schiffe versenken) */
-  --sea: #d5e3ee;
-  --ship: #5d6773;
+  --sea: #b9d6e6;
+  --ship: #7b5837;
   --hit: #c8443a;
-  --miss: #6f8ba3;
+  --miss: #4b6f8c;
 
   /* Würfel und Karten */
-  --die-bg: #ffffff;
-  --die-pip: #22262c;
+  --die-bg: #f2ebdd;
+  --die-pip: #302b27;
   --card-bg: #ffffff;
   --card-w: 78px;
-  --card-edge: #9aa1ac;
-  --card-back: #3b5b7a;
-  --card-back-2: #4d7095;
+  --card-edge: #b9ab95;
+  --card-back: #365b49;
+  --card-back-2: #4a7560;
   --card-red: #b3362b;
   --card-black: #22262c;
-  --card-table: #d3ddd6;
+  --card-table: #3f6b54;
   --suit-rosen-color: #c8443a;
   --suit-schellen-color: #d39a1e;
-  --suit-schilten-color: #34506e;
-  --suit-eicheln-color: #8a6234;
+  --suit-schilten-color: #2f6fbf;
+  --suit-eicheln-color: #805638;
   --suit-gold: #e3b94a;
   --suit-line: #5a4312;
   --suit-leaf: #3f7d4e;
@@ -94,11 +96,11 @@
   --code-1: #c8443a;
   --code-2: #2f6fbf;
   --code-3: #2f8a57;
-  --code-4: #f0c93a;
-  --code-5: #7d4aa8;
-  --code-6: #ef8a34;
-  --code-7: #5cc7cf;
-  --code-8: #6f4a2c;
+  --code-4: #e0b52f;
+  --code-5: #8056a6;
+  --code-6: #e47b32;
+  --code-7: #35a6a0;
+  --code-8: #8a5a3b;
 
   /* Bewegung */
   --speed-fast: .14s;
@@ -113,3 +115,6 @@
 .p1 { --player: var(--player2-color); }
 .p2 { --player: var(--player3-color); }
 .p3 { --player: var(--player4-color); }
+/* Schrift auf der Spielerfarbe; Gold braucht dunkle Schrift */
+.p0, .p1, .p2 { --player-text: var(--accent-text); }
+.p3 { --player-text: var(--text); }

@@ -37,7 +37,7 @@ export function mount(root, ctx) {
   for (let n = 1; n <= 100; n++) { const [x, y] = spot(n); fields.push(svg('rect', { x: x - 50, y: y - 50, width: 100, height: 100, class: 'square' + ((x + y) % 200 ? ' dark' : '') + (n === 100 ? ' goal' : '') }), svg('text', { x: x - 43, y: y - 26, class: 'field-number' }, String(n))); }
   const men = ctx.view.pos.map((pos, p) => {
     const src = asset('figur.' + (p + 1));
-    const el = svg('g', { class: `walker p${p}` }, ...(src ? [svg('image', { href: src, x: -32, y: -32, width: 64, height: 64 })] : [svg('circle', { r: 27, class: 'body' }), svg('text', { class: 'walker-number' }, String(p + 1))]));
+    const el = svg('g', { class: `walker p${p}` }, ...(src ? [svg('image', { href: src, x: -40, y: -40, width: 80, height: 80 })] : [svg('circle', { r: 27, class: 'body' }), svg('text', { class: 'walker-number' }, String(p + 1))]));
     return { el, p, pos, run: 0 };
   });
   const put = (m, [x, y]) => { m.el.style.setProperty('--x', x + 'px'); m.el.style.setProperty('--y', y + 'px'); };

@@ -1,5 +1,5 @@
 /* Online-Raum – prüft alle Züge und schickt jedem Spieler nur seine eigene Sicht.
-   Bewusst ohne Wissen über den Anbieter: Cloudflare (server/worker.js) und der lokale Testraum (net-local.js)
+   Bewusst ohne Wissen über die Verbindung: Der Browser des Gastgebers (host.js) oder ein eigener Server (server/worker.js)
    rufen nur receive(), disconnect() und tick() auf und stellen io = { send(conn, msg), close(conn), seen(conn), now(), rand() }. */
 import { RuleError, cleanOpts, isLevel, BOT_NAMES } from './rules-kit.js';
 
@@ -84,6 +84,9 @@ export class Room {
 
   /* Nach einem Server-Neustart: Verbindungen, die es nicht mehr gibt, als getrennt markieren */
   reconcile(live) { for (const s of this.d.seats) if (s && s.conn && !live.includes(s.conn)) { s.conn = null; s.lostAt = this.io.now(); } this.checkEmpty(); }
+
+  /* Das Gerät des Gastgebers hat geschlafen: Alle laufenden Fristen um diese Zeit verschieben */
+  shift(ms) { for (const k of ['botAt', 'deadline', 'checkAt']) if (this.d[k]) this.d[k] += ms; for (const s of this.d.seats) if (s && s.lostAt) s.lostAt += ms; }
 
   checkEmpty() { if (!this.d.seats.some(s => s && s.conn)) this.d.emptyAt = this.d.emptyAt || this.io.now(); }
   hostSeat() { return this.d.seats.findIndex(s => s && !s.bot && s.pid === this.d.host); }

@@ -1,4 +1,4 @@
-.dice-bar { position: sticky; z-index: 1; top: 0; display: grid; justify-items: center; gap: var(--space-2); width: 100%; padding-bottom: var(--space-2); background: var(--bg); }
+.dice-bar { position: sticky; z-index: 1; top: 0; display: grid; justify-items: center; gap: var(--space-2); width: 100%; padding-bottom: var(--space-2); background: var(--surface); }
 .dice-row { flex-wrap: nowrap; justify-content: center; width: 100%; padding-top: var(--space-2); }
 .die-button { flex: 0 1 72px; min-width: 0; padding: 4px; border: 0; border-radius: var(--radius-m); background: none; cursor: pointer; transition: translate var(--speed-fast); }
 .die-button:disabled { cursor: default; }

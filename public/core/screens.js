@@ -47,10 +47,11 @@ export function setupHTML({ meta, cfg, name, onlineReady, saved }) {
       <input class="input" data-set="seat.${i}.name" maxlength="18" value="${esc(s.name)}" aria-label="Name von Spieler ${i + 1}">
       <select class="select" data-set="seat.${i}.bot" aria-label="Spieler ${i + 1} ist">${types.map(([v, l]) => `<option value="${v}" ${v === (s.bot || '') ? 'selected' : ''}>${l}</option>`).join('')}</select></li>`).join('')}</ul>`,
     online: () => onlineReady ? `${nameHTML(name)}${countHTML(meta, cfg.n)}${choices('bots', 'Plätze für Bots', bots.map(b => [b, String(b)]), Math.min(cfg.bots, cfg.n - 1))}${cfg.bots ? choices('level', 'Bot-Stärke', LEVELS, cfg.level) : ''}${timerHTML(cfg.timer)}`
-      : '<p>Der Online-Server ist noch nicht eingerichtet. Gegen Bots und lokal kannst du schon spielen.</p>'
+      : '<p>Online geht nur über eine sichere Adresse (https). Gegen Bots und lokal kannst du trotzdem spielen.</p>'
   };
   return `<div class="narrow"><header class="bar"><button class="btn" type="button" data-act="home">Zurück</button><h1>${esc(meta.name)}</h1><button class="btn" type="button" data-act="rules">Regeln</button></header>
   ${saved ? `<div class="panel"><p>Du hast eine angefangene Partie.</p><button class="btn" type="button" data-act="resume" data-id="${meta.id}">Fortsetzen</button></div>` : ''}
+  <div class="panel coach-offer"><p>Neu hier? Das Tutorial erklärt dir das Spiel Schritt für Schritt in einer Übungspartie.</p><button class="btn" type="button" data-act="tutorial">Tutorial starten</button></div>
   <section class="panel">${choices('mode', 'Spielmodus', MODES, cfg.mode)}${body[cfg.mode]()}${noteHTML(meta)}</section>
   ${meta.options.length ? `<section class="panel"><h2>Hausregeln</h2>${optionsHTML(meta, cfg.opts)}</section>` : ''}
   <button class="btn primary big" type="button" data-act="start" ${cfg.mode === 'online' && !onlineReady ? 'disabled' : ''}>${cfg.mode === 'online' ? 'Raum erstellen' : 'Spiel starten'}</button></div>`;
@@ -60,7 +61,9 @@ export function joinHTML(code, name) {
   return `<form class="narrow panel" data-form="name"><h1>Raum ${esc(code)} beitreten</h1>${nameHTML(name)}<div class="row"><button class="btn primary">Beitreten</button><button class="btn" type="button" data-act="home">Abbrechen</button></div></form>`;
 }
 
-export function lobbyHTML({ meta, room, me }) {
+export const waitHTML = (code, trouble) => `<div class="narrow panel"><h1>Raum ${esc(code)}</h1><p>${esc(trouble || 'Verbinde …')}</p>${trouble ? '<p class="muted">Stimmt der Code? Ist dort das Handy gesperrt, geht es weiter, sobald die Seite wieder offen ist.</p>' : ''}<button class="btn" type="button" data-act="home">Abbrechen</button></div>`;
+
+export function lobbyHTML({ meta, room, me, hosting }) {
   const host = room.host === me, free = room.seats.some(s => !s), waiting = room.seats.some((s, i) => s && !s.bot && i !== room.host && (!s.ready || !s.online));
   const seat = (s, i) => {
     const sit = meta.teams && (!s || s.bot) ? `<button class="btn" type="button" data-act="sit" data-seat="${i}">Hierhin setzen</button>` : '';
@@ -72,7 +75,8 @@ export function lobbyHTML({ meta, room, me }) {
   };
   const hint = free ? 'Es sind noch Plätze frei.' : waiting ? 'Warte, bis alle bereit sind.' : 'Alle sind bereit.';
   return `<div class="narrow"><header class="bar"><h1>${esc(meta.name)}: Warteraum</h1><button class="btn" type="button" data-act="rules">Regeln</button><button class="btn" type="button" data-act="leave">Verlassen</button></header>
-  <section class="panel"><h2>Raumcode</h2><p class="room-code">${esc(room.code)}</p><div class="row"><button class="btn" type="button" data-act="copy">Einladungslink kopieren</button><button class="btn" type="button" data-act="share" ${navigator.share ? '' : 'hidden'}>Teilen</button></div></section>
+  <section class="panel"><h2>Raumcode</h2><p class="room-code">${esc(room.code)}</p><div class="row"><button class="btn" type="button" data-act="copy">Einladungslink kopieren</button><button class="btn" type="button" data-act="share" ${navigator.share ? '' : 'hidden'}>Teilen</button></div>
+    ${hosting ? '<p class="muted">Lass dieses Fenster offen: Dein Browser führt die Partie. Nach dem Verschicken des Links kehre wieder hierher zurück.</p>' : ''}</section>
   <section class="panel"><h2>Spieler</h2>${noteHTML(meta)}<ul class="seats">${room.seats.map(seat).join('')}</ul>
   ${host ? `<p class="muted">${hint}</p><button class="btn primary big" type="button" data-act="startOnline" ${free || waiting ? 'disabled' : ''}>Spiel starten</button>`
     : `<button class="btn big ${room.seats[me].ready ? '' : 'primary'}" type="button" data-act="ready">${room.seats[me].ready ? 'Doch nicht bereit' : 'Ich bin bereit'}</button><p class="muted">Der Gastgeber startet, sobald alle bereit sind.</p>`}</section>

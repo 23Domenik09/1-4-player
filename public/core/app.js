@@ -1,5 +1,6 @@
 /* Ablauf der Seite. Die Adresse bestimmt den Bildschirm:
      #spiel-<id>    Spiel einrichten
+     #tutorial-<id> Übungspartie mit Erklärungen
      #partie-<id>   lokale Partie (wird nach dem Neuladen fortgesetzt)
      #raum-<CODE>   Online-Raum */
 import { $, esc, store, toast, dialog, closeDialog } from './util.js';
@@ -10,7 +11,8 @@ import { isCode, cleanName, TIMERS } from './room.js';
 import { LocalSession, OnlineSession } from './session.js';
 import { onlineReady, createRoom, connect } from './net.js';
 import { openTable, rulesHTML, soundLabel } from './table.js';
-import { homeHTML, setupHTML, joinHTML, lobbyHTML, MODES } from './screens.js';
+import { loadTutorial, practiceOf, createCoach } from './coach.js';
+import { homeHTML, setupHTML, joinHTML, waitHTML, lobbyHTML, MODES } from './screens.js';
 import { Snd } from './sound.js';
 
 const root = $('#app');
@@ -19,11 +21,12 @@ const go = hash => { if (location.hash.slice(1) === hash) route(); else location
 
 /* ---------- Bildschirme ---------- */
 async function route() {
-  const run = ++A.run, [, kind, id] = location.hash.match(/^#(spiel|partie|raum)-(.+)$/) || [];
+  const run = ++A.run, [, kind, id] = location.hash.match(/^#(spiel|tutorial|partie|raum)-(.+)$/) || [];
   leaveScreen();
   scrollTo(0, 0);
   try {
     if (kind === 'spiel' && find(id)) showSetup(find(id));
+    else if (kind === 'tutorial' && find(id)) await playTutorial(id, run);
     else if (kind === 'partie' && find(id)) await playLocal(id, run);
     else if (kind === 'raum' && isCode(id.toUpperCase())) showRoom(id.toUpperCase());
     else showHome();
@@ -35,9 +38,10 @@ function leaveScreen() {
   if (A.table) A.table.destroy();
   if (A.conn) A.conn.close();
   Object.assign(A, { table: null, conn: null, code: null, room: null, online: null, meta: null, cfg: null });
-  netbar(true);
+  netbar(null);
 }
-const netbar = ok => { const b = $('#netbar'); b.hidden = ok; b.textContent = ok ? '' : 'Verbindung verloren – verbinde neu …'; };
+const TROUBLE = { net: 'Keine Verbindung – verbinde neu …', host: 'Der Gastgeber ist gerade nicht erreichbar. Sein Fenster muss offen sein. Ich versuche es weiter …' };
+const netbar = why => { const b = $('#netbar'); b.hidden = !why; b.textContent = why ? TROUBLE[why] : ''; };
 
 const loadSave = id => { const s = store.get('save_' + id, null); return s && s.state && s.cfg ? s : null; };
 function showHome() {
@@ -76,8 +80,9 @@ async function start() {
   const { meta, cfg } = A;
   if (cfg.mode === 'online') {
     if (!A.name) return needName();
-    try { go('raum-' + await createRoom({ game: meta.id, n: cfg.n, bots: Math.min(cfg.bots, cfg.n - 1), level: cfg.level, timer: cfg.timer, opts: cfg.opts })); }
-    catch (e) { toast(e.message, true); }
+    const b = $('[data-act=start]', root), run = A.run; b.disabled = true; b.textContent = 'Raum wird erstellt …';
+    try { const code = await createRoom({ game: meta.id, n: cfg.n, bots: Math.min(cfg.bots, cfg.n - 1), level: cfg.level, timer: cfg.timer, opts: cfg.opts }); if (run === A.run) go('raum-' + code); }
+    catch (e) { toast(e.message, true); if (run === A.run) drawSetup(); }
     return;
   }
   const seats = cfg.mode === 'bot' ? Array.from({ length: cfg.n }, (_, i) => i ? { name: BOT_NAMES[i], bot: cfg.level } : { name: A.name || 'Spieler', bot: false })
@@ -100,16 +105,24 @@ async function playLocal(id, run) {
   if (run === A.run) A.table = t; else t.destroy();
 }
 
+async function playTutorial(id, run) {
+  const [game, tut] = await Promise.all([loadGame(id), loadTutorial(id)]), back = () => go('spiel-' + id);
+  if (run !== A.run) return;
+  document.title = `${game.meta.name}: Tutorial – ${APP.name}`;
+  const t = await openTable(root, new LocalSession(game, practiceOf(game.meta, tut, A.name || 'Spieler'), null, tut.seed), { onHome: back, coach: createCoach(tut.steps, back) });
+  if (run === A.run) A.table = t; else t.destroy();
+}
+
 /* ---------- Online ---------- */
 function showRoom(code) {
   A.code = code;
-  if (!onlineReady) { toast('Der Online-Server ist noch nicht eingerichtet.', true); return go(''); }
+  if (!onlineReady) { toast('Online geht nur über eine sichere Adresse (https).', true); return go(''); }
   if (!A.name) return draw(joinHTML(code, A.name));
-  draw(`<p class="loading">Verbinde mit Raum ${code} …</p>`);
+  draw(waitHTML(code));
   const run = A.run;
   let queue = Promise.resolve(); // Nachrichten der Reihe nach verarbeiten
   const conn = A.conn = connect(code, A.name, {
-    onStatus: ok => { if (A.conn === conn) netbar(ok); },
+    onStatus: why => { if (A.conn !== conn) return; if (A.room) netbar(why); else if (why) draw(waitHTML(code, TROUBLE[why])); },
     onMsg: m => { queue = queue.then(() => run === A.run ? onRoom(m, conn, run) : null).catch(e => { console.error(e); toast('Es ist ein Fehler aufgetreten. Bitte lade die Seite neu.', true); }); }
   });
 }
@@ -121,7 +134,7 @@ async function onRoom(m, conn, run) {
   A.room = m.room; A.me = m.me; A.meta = find(m.room.game);
   if (m.room.status === 'lobby') {
     document.title = `Raum ${A.code} – ${APP.name}`;
-    return draw(lobbyHTML({ meta: A.meta, room: m.room, me: m.me }));
+    return draw(lobbyHTML({ meta: A.meta, room: m.room, me: m.me, hosting: conn.hosting }));
   }
   if (A.online) return A.online.receive(m);
   const game = await loadGame(m.room.game);
@@ -129,7 +142,7 @@ async function onRoom(m, conn, run) {
   A.online = new OnlineSession(game, conn);
   A.online.receive(m);
   document.title = `${game.meta.name} – ${APP.name}`;
-  const t = await openTable(root, A.online, { onHome: () => m.room && A.room.status === 'end' ? leaveRoom() : dialog('<h2>Partie verlassen?</h2><p>Ein Bot spielt für dich weiter. Über den Einladungslink kannst du zurückkehren.</p>', [['Verlassen', leaveRoom, 'primary'], ['Weiterspielen']]) });
+  const t = await openTable(root, A.online, { onHome: () => m.room && A.room.status === 'end' ? leaveRoom() : dialog('<h2>Partie verlassen?</h2><p>Ein Bot spielt für dich weiter. Über den Einladungslink kannst du zurückkehren.</p>' + (conn.hosting ? '<p>Dein Browser führt diese Partie: Lass das Fenster offen, damit die anderen weiterspielen können.</p>' : ''), [['Verlassen', leaveRoom, 'primary'], ['Weiterspielen']]) });
   if (run === A.run) A.table = t; else t.destroy();
 }
 function leaveRoom() { if (A.conn) A.conn.send({ t: 'leave' }); go(''); }
@@ -144,6 +157,7 @@ const ACTIONS = {
   home: () => go(''),
   game: b => go('spiel-' + b.dataset.id),
   resume: b => go('partie-' + b.dataset.id),
+  tutorial: () => go('tutorial-' + A.meta.id),
   rules: () => dialog(rulesHTML(A.meta)),
   sound: b => { Snd.toggle(); b.textContent = soundLabel(); },
   start,

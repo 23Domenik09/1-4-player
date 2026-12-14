@@ -9,6 +9,11 @@ export const store = {
   del(k) { try { localStorage.removeItem('b14_' + k); } catch (e) { /* gesperrt */ } }
 };
 
+/* Sperre über alle Fenster dieses Browsers. Liefert eine Funktion zum Freigeben oder null, wenn ein anderes Fenster sie hat. */
+export const lock = name => navigator.locks
+  ? new Promise(res => { navigator.locks.request(name, { ifAvailable: true }, l => l ? new Promise(free => res(free)) : res(null)); })
+  : Promise.resolve(() => {});
+
 export function svg(tag, attrs = {}, ...kids) {
   const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
   for (const k in attrs) el.setAttribute(k, attrs[k]);

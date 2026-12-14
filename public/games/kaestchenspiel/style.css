@@ -1,6 +1,6 @@
 .boxes-back { fill: var(--surface); }
 .box rect { fill: transparent; }
-.box text { text-anchor: middle; font: 700 44px var(--font-title); fill: var(--accent-text); }
+.box text { text-anchor: middle; font: 700 44px var(--font-title); fill: var(--player-text, var(--accent-text)); }
 .box.won rect { fill: var(--player); animation: piece-new .25s ease-out; transform-origin: 50px 50px; }
 .box-line { outline: none; }
 .box-line .area { fill: transparent; }

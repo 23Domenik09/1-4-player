@@ -53,7 +53,7 @@ export function mount(root, ctx) {
   const pieces = v0.pieces.map((row, p) => row.map((pos, i) => {
     const src = asset('figur.' + (p + 1));
     const el = svg('g', { class: `ludo-piece p${p}`, role: 'button', 'aria-label': `Figur ${i + 1} von ${ctx.name(p)}` }, svg('circle', { r: 48 * big, class: 'touch' }),
-      ...(src ? [svg('image', { href: src, x: -36 * big, y: -36 * big, width: 72 * big, height: 72 * big })] : [svg('circle', { r: 32 * big, class: 'body' }), svg('circle', { r: 15 * big, class: 'head' })]));
+      ...(src ? [svg('image', { href: src, x: -46 * big, y: -48 * big, width: 92 * big, height: 92 * big })] : [svg('circle', { r: 32 * big, class: 'body' }), svg('circle', { r: 15 * big, class: 'head' })]));
     press(el, () => { if (ctx.legal().some(a => a.type === 'move' && a.i === i) && ctx.seat === p) ctx.act({ type: 'move', i }); });
     return { el, p, i, pos, run: 0 };
   }));

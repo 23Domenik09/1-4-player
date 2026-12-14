@@ -7,15 +7,16 @@ import { store } from './util.js';
 const BOT_DELAY = 900, LINGER = 1600;
 
 export class LocalSession {
-  /* cfg = { players: [{ name, bot: false | Stufe }], opts }, saved = gespeicherter Stand */
-  constructor(game, cfg, saved) {
-    Object.assign(this, { game, cfg, meta: game.meta, online: false, seat: null, cover: null, gen: 0, round: 0, onchange: () => {} });
+  /* cfg = { players: [{ name, bot: false | Stufe }], opts }, saved = gespeicherter Stand,
+     seed = Übungspartie (Tutorial): immer gleicher Anfang, wird nicht gespeichert */
+  constructor(game, cfg, saved, seed) {
+    Object.assign(this, { game, cfg, seed, practice: seed !== undefined, meta: game.meta, online: false, seat: null, cover: null, gen: 0, round: 0, onchange: () => {} });
     this.players = cfg.players.map(p => ({ name: p.name, bot: !!p.bot, level: p.bot, online: true, auto: false }));
     this.humans = this.players.map((p, i) => i).filter(i => !this.players[i].bot);
     if (saved) { this.round = saved.round; this.gen++; this.state = saved.state; } else this.begin();
   }
   begin() {
-    const seed = crypto.getRandomValues(new Uint32Array(1))[0];
+    const seed = this.practice ? this.seed : crypto.getRandomValues(new Uint32Array(1))[0];
     this.state = this.game.rules.create(this.players.length, this.cfg.opts, seed, this.round++);
     this.gen++; this.seat = null; this.cover = null; this.handed = false;
   }
@@ -23,7 +24,7 @@ export class LocalSession {
   get actors() { return this.game.rules.actors(this.state); }
   get result() { return this.game.rules.result(this.state); }
   get canAct() { return this.cover === null && !this.handing && this.seat !== null && this.actors.includes(this.seat); }
-  get canRematch() { return true; }
+  get canRematch() { return !this.practice; }
   legal() { return this.canAct ? this.game.rules.legal(this.view, this.seat) : []; }
 
   start() { this.step(); }
@@ -46,8 +47,8 @@ export class LocalSession {
   step() {
     clearTimeout(this.botT); clearTimeout(this.coverT);
     const key = 'save_' + this.meta.id;
-    if (this.state.phase === 'end') { store.del(key); if (this.seat === null) this.seat = this.humans[0]; return this.onchange(); }
-    store.set(key, { cfg: this.cfg, state: this.state, round: this.round, t: Date.now() });
+    if (this.state.phase === 'end') { if (!this.practice) store.del(key); if (this.seat === null) this.seat = this.humans[0]; return this.onchange(); }
+    if (!this.practice) store.set(key, { cfg: this.cfg, state: this.state, round: this.round, t: Date.now() });
 
     const acts = this.actors, human = acts.includes(this.seat) && !this.players[this.seat].bot ? this.seat : acts.find(i => !this.players[i].bot);
     this.handing = false;

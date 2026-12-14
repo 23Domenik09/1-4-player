@@ -1,7 +1,8 @@
 /* Tests für Regeln, Bots und Online-Raum. Läuft in Node (test/run.mjs) und im Browser (test/index.html).
-   games = { id: { meta, rules, bot } } */
+   games = { id: { meta, rules, bot, tutorial } } */
 import { RuleError, cleanOpts, LEVELS } from '../public/core/rules-kit.js';
 import { Room, GRACE, EMPTY_TTL } from '../public/core/room.js';
+import { serve, dial, TIMES } from '../public/core/relay.js';
 import * as ludo from '../public/games/aergere-dich-nicht/rules.js';
 import * as ships from '../public/games/schiffe-versenken/rules.js';
 import { boardTests } from './brettspiele.js';
@@ -20,6 +21,28 @@ export function tests(games) {
   const T = [], t = (name, fn) => T.push([name, fn]);
   const make = (id, n, opts, seed = 7) => games[id].rules.create(n, cleanOpts(games[id].meta, opts), seed);
 
+  /* ---------- Tutorials ---------- */
+  const lesson = id => { const g = games[id], t = g.tutorial; return { ...g, t, start: g.rules.create(t.n || g.meta.players[0], cleanOpts(g.meta, t.opts), t.seed) }; };
+  for (const id in games) t(`Tutorial ${id}: vollständig und durchspielbar`, () => {
+    const { rules, bot, t: tut, start, meta } = lesson(id), opts = cleanOpts(meta, tut.opts);
+    ok(Number.isInteger(tut.seed) && tut.seed > 0, 'seed'); for (const k in tut.opts || {}) eq(opts[k], tut.opts[k], 'Hausregel ' + k);
+    ok(!tut.n || meta.players.includes(tut.n), 'n'); ok(tut.steps.length >= 4 && tut.steps.length <= 6, 'Anzahl Schritte');
+    tut.steps.forEach(x => ok(typeof x.t === 'string' && x.t.length >= 30 && x.t.length <= 190 && !x.t.includes('ß'), 'Text: ' + x.t));
+    ok(tut.steps.some(x => x.w), 'ohne Mitmachen'); ok(!tut.steps.at(-1).w, 'letzter Schritt ist Text');
+    ok(rules.actors(start).includes(0), 'der Spieler beginnt');
+    /* Ein Bot spielt den Lernenden: Jede verlangte Aktion muss der Reihe nach vorkommen */
+    const want = tut.steps.filter(x => x.w).map(x => [].concat(x.w)); let s = start;
+    for (let k = 0; want.length && !rules.result(s) && k < 400; k++) { const p = rules.actors(s)[0], a = bot.act(rules.view(s, p), p, 'easy'); s = rules.apply(s, p, a); if (p === 0 && want[0].includes(a.type)) want.shift(); }
+    eq(want, [], 'nie verlangt');
+  });
+  t('Tutorials: der Anfang passt zum Text', () => {
+    let x = lesson('aergere-dich-nicht'), s = x.rules.apply(x.start, 0, { type: 'roll' }); eq(s.die, 6, 'Ärgere'); s = x.rules.apply(s, 0, { type: 'move', i: 0 }); s = x.rules.apply(s, 0, { type: 'roll' }); ok(s.die > 0 && s.die < 6, 'Ärgere: zweiter Wurf');
+    x = lesson('leiterspiel'); eq(x.rules.apply(x.start, 0, { type: 'roll' }).pos[0], 25, 'Leiter');
+    x = lesson('wuerfel-fuenfer'); const d = x.rules.apply(x.start, 0, { type: 'roll', keep: 0 }).dice; ok(d.some(a => d.filter(b => b === a).length === 3), 'drei Gleiche');
+    x = lesson('kalaha'); eq(x.rules.apply(x.start, 0, { type: 'sow', i: 2 }).cur, 0, 'Kalaha: nochmals dran');
+    x = lesson('domino'); const st = x.start.hands[0][x.start.must]; eq(st[0], st[1], 'Doppelstein');
+    x = lesson('mau-mau'); ok(x.rules.legal(x.start, 0).some(a => a.type === 'play'), 'Mau-Mau: Karte passt');
+  });
   /* ---------- Vier gewinnt ---------- */
   const V = games['vier-gewinnt'].rules, drops = (s, cols) => cols.reduce((x, col) => V.apply(x, x.cur, { type: 'drop', col }), s);
   t('Vier gewinnt: Stein fällt nach unten, Zug wechselt', () => { const s = drops(make('vier-gewinnt', 2), [3, 3]); eq([s.grid[38], s.grid[31], s.cur], [0, 1, 0]); });
@@ -221,6 +244,30 @@ export function tests(games) {
   t('Raum: gleiche Spitznamen werden nummeriert', () => {
     const { r } = setup('aergere-dich-nicht', { n: 4 }); ['Anna', 'anna', 'Anna', ''].forEach((name, i) => r.receive('c' + i, { t: 'hello', token: 'token_' + String(i).repeat(16), name }));
     eq(r.d.seats.map(s => s.name), ['Anna', 'anna 2', 'Anna 3', 'Spieler 4']); r.receive('c3', { t: 'name', name: 'Anna' }); eq(r.d.seats[3].name, 'Anna 4');
+  });
+  t('Raum: schläft das Gerät des Gastgebers, verschieben sich die Fristen', () => {
+    const { r, join, wait } = setup('vier-gewinnt', { n: 2, timer: 30 }); join('a'); join('b'); r.receive('b', { t: 'ready', ready: true }); r.receive('a', { t: 'start' });
+    r.disconnect('b'); const { deadline, checkAt } = r.d, lost = r.d.seats[1].lostAt; r.shift(60000); eq([r.d.deadline, r.d.checkAt, r.d.seats[1].lostAt, r.d.seats[0].lostAt, r.d.botAt], [deadline + 60000, checkAt + 60000, lost + 60000, 0, 0]);
+  });
+  /* Leitung über einen schlechten Bus: Pakete gehen verloren, kommen doppelt, verspätet und in falscher Reihenfolge an */
+  t('Leitung: verschlüsselt, vollständig und in der richtigen Reihenfolge', async () => {
+    const before = { ...TIMES }, rand = prng(5), subs = new Map(), log = [], sleep = ms => new Promise(f => setTimeout(f, ms));
+    Object.assign(TIMES, { knock: 60, ping: 80, resend: 40, silent: 5000, slow: 50 });
+    const bus = { ok: () => true, ready: async () => true, sub(x, f) { if (!subs.has(x)) subs.set(x, new Set()); subs.get(x).add(f); return () => subs.get(x).delete(f); },
+      pub(x, m) { const s = JSON.stringify(m); log.push([x, s]); for (let k = rand() < .25 ? 0 : rand() < .3 ? 2 : 1; k--;) setTimeout(() => (subs.get(x) || []).forEach(f => f(JSON.parse(s))), rand() * 40); return true; } };
+    const got = { h: [], c: [] }, links = new Map(), closed = [];
+    const h = await serve(bus, 'K7P2', { open: (c, l) => links.set(c, l), msg: (c, m) => got.h.push(m.n), seen() {}, close: c => closed.push(c) });
+    let up = 0, down = 0; const c = dial(bus, 'K7P2', { open: () => up++, msg: m => got.c.push(m.n), close: () => down++, status() {} });
+    for (let i = 0; i < 100 && !up; i++) await sleep(20); eq(up, 1, 'Anklopfen');
+    const want = Array.from({ length: 30 }, (_, n) => n), [id, l] = [...links][0]; for (const n of want) { c.send({ n, text: 'geheime-Karte' }); l.send({ n, text: 'geheime-Karte' }); }
+    for (let i = 0; i < 400 && got.h.length + got.c.length < 60; i++) await sleep(20);
+    eq([got.h, got.c], [want, want]); ok(!log.some(([x, s]) => (x + s).includes('geheim') || (x + s).includes('K7P2')), 'Klartext verschickt');
+    /* Ein Fremder kennt die Verbindung, aber nicht den Schlüssel */
+    const topic = log[0][0].split('/').slice(0, -1).join('/'), d = log.map(x => JSON.parse(x[1])).find(p => p.k === 'd');
+    for (let i = 0; i < 5; i++) bus.pub(topic + '/host', { k: 'd', id, s: 31, iv: d.iv, x: d.x }); await sleep(200); eq(got.h.length, 30, 'fremdes Paket angenommen');
+    c.send({ n: 'echt' }); for (let i = 0; i < 200 && got.h.length < 31; i++) await sleep(20); eq(got.h.at(-1), 'echt');
+    h.stop(); for (let i = 0; i < 100 && !down; i++) { await sleep(20); bus.pub(topic + '/' + id, { k: 'x' }); } eq([closed, down], [[id], 1]);
+    Object.assign(TIMES, before);
   });
   t('Raum: alle Spiele überstehen Abbruch und Rückkehr mitten in der Partie', () => {
     for (const [id, g] of Object.entries(games)) {
